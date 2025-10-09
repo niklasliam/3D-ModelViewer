@@ -26,7 +26,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\src\Viewport.h">
+    <ClInclude Include="..\includes\Viewport.h">
       <Filter>includes</Filter>
     </ClInclude>
   </ItemGroup>

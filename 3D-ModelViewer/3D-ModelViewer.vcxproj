@@ -24,7 +24,7 @@
     <ClCompile Include="..\src\Viewport.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\src\Viewport.h" />
+    <ClInclude Include="..\includes\Viewport.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
