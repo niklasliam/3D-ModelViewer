@@ -57,7 +57,6 @@ int CViewport::Run(void)
 		1, 2, 3    // second triangle
 	};
 
-
 	//Create the Vertex Buffer Objects
 	unsigned int VBO, VAO, EBO;
 	glGenVertexArrays(1, &VAO);

@@ -8,11 +8,13 @@ int32_t main(size_t a_iArgC, char* a_sArgV[])
 	if (pViewport == nullptr) pViewport = new CViewport();
 
 	if (pViewport != nullptr) pViewport->Initialize();
-	int result = pViewport->Run();
-	if (result != 0)
+
+	int iResult = pViewport->Run();
+	if (iResult != 0)
 	{
-		return result;
+		return iResult;
 	}
+
 	if (pViewport != nullptr) pViewport->Finalize();
 
 	if (pViewport != nullptr)
