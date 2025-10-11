@@ -1,6 +1,9 @@
 #ifndef VIEWPORT_H
 #define VIEWPORT_H
 
+#include "Window.h"
+#include "Shader.h"
+#include "Mesh.h"
 
 #pragma once
 class CViewport
@@ -13,6 +16,9 @@ public:
 private:
 	bool m_bIsRunning = false;
 	int m_iCheck = 0;
+	CWindow window;
+	CShader shader;
+	CMesh mesh;
 };
 
 #endif // !VIEWPORT_H

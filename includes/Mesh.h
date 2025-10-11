@@ -1,11 +1,21 @@
 #ifndef MESH_H
 #define MESH_H
 
+#include <vector>
+#include <glad/glad.h>
 
 #pragma once
 class CMesh
 {
+public:
+	void Initialize(void);
+	void Run(void);
+	void Finalize(void);
 
+private:
+	std::vector<float> m_fVertices;
+	std::vector<unsigned int> m_iIndices;
+	unsigned int VAO, VBO, EBO;
 };
 
 

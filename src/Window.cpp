@@ -15,44 +15,28 @@ void CWindow::Initialize(void)
 
 int32_t CWindow::Run(void)
 {
-	//Hauptfenster unserer 3D App
-	GLFWwindow* pWindow = glfwCreateWindow(1700, 900, "Ununited", nullptr, nullptr);
+    pWindow = glfwCreateWindow(1700, 900, "ProjectX", nullptr, nullptr);
+    if (pWindow == nullptr)
+    {
+        std::cerr << "ERROR 1: Window Creation failed!" << std::endl;
+        glfwTerminate();
+        return -1;
+    }
 
-	//Error Handling
-	if (pWindow == nullptr)
-	{
-		std::cerr << "ERROR 1: Window Creation failed!" << std::endl;
-		glfwTerminate();
-		return -1;
-	}
+    glfwMakeContextCurrent(pWindow);
+    if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
+    {
+        std::cerr << "ERROR 2: Glad Binding failed!" << std::endl;
+        glfwTerminate();
+        return -2;
+    }
 
-	//Erstelle Objekt ist definitiv unser Hauptfenster -> OpenGL wird informiert
-	glfwMakeContextCurrent(pWindow);
-
-	//Zugriff auf Windows OS über Glad, GLFW wird an Glad gebindet
-	if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
-	{
-		std::cerr << "ERROR 2: Glad Binding failed!" << std::endl;
-		glfwTerminate();
-		return -2;
-	}
-
-	while (!glfwWindowShouldClose(pWindow))
-	{
-		glfwPollEvents();
-
-		//Hintergrund
-		glClearColor(0.75f, 0.0f, 1.0f, 1.0f);
-		glClear(GL_COLOR_BUFFER_BIT);
-
-		glfwSwapBuffers(pWindow);
-	}
-	glfwDestroyWindow(pWindow);
-	return 0;
+    return 0;
 }
 
 int32_t CWindow::Finalize(void)
 {
+    glfwDestroyWindow(pWindow);
 	glfwTerminate(); //API Fin
 	return 0;
 }
