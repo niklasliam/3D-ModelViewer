@@ -15,6 +15,13 @@ int CViewport::Run(void)
     window.Initialize();
     if (window.Run() < 0) return -1;
 
+    if (!shader.LoadFromFiles("C:/Users/nikla/source/repos/3D-ModelViewer/shaders/default.vert",
+        "C:/Users/nikla/source/repos/3D-ModelViewer/shaders/default.frag"))
+    {
+        std::cerr << "Fehler beim Laden der Shader-Dateien!" << std::endl;
+        return -2;
+    }
+
     // 2. Shader & Mesh initialisieren
     shader.Initialize();
     shader.Run(); // Shader aktivieren
