@@ -29,6 +29,7 @@
   <ItemGroup>
     <ClInclude Include="..\includes\Mesh.h" />
     <ClInclude Include="..\includes\Shader.h" />
+    <ClInclude Include="..\includes\stb_image.h" />
     <ClInclude Include="..\includes\Viewport.h" />
     <ClInclude Include="..\includes\Window.h" />
   </ItemGroup>

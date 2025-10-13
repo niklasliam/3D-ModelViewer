@@ -15,6 +15,7 @@ public:
 	void Run(void);
 	bool LoadFromFiles(const std::string& vertexPath, const std::string& fragmentPath);
 	void Finalize(void);
+	unsigned int GetProgramID() const;
 
 private:
 	const char* m_cVertexShaderSource = "#version 330 core\n"
@@ -35,7 +36,6 @@ private:
 	int32_t m_iSuccess = 0;
 	char m_cInfoLog[512];
 	std::string LoadFile(const std::string& path);
-
 };
 
 

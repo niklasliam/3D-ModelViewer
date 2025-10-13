@@ -47,5 +47,8 @@
     <ClInclude Include="..\includes\Mesh.h">
       <Filter>includes</Filter>
     </ClInclude>
+    <ClInclude Include="..\includes\stb_image.h">
+      <Filter>includes</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
