@@ -8,15 +8,17 @@
 
 void CViewport::Initialize(void)
 {
+    //Check for program runtime
 	m_bIsRunning = true;
+
 	window.Initialize();
 }
 
 int CViewport::Run(void)
 {
-    /*window.Initialize();*/
     if (window.Run() < 0) return -1;
 
+    //Read vertex and fragment shader files and compile them
     if (!shader.LoadFromFiles("C:/Users/nikla/source/repos/3D-ModelViewer/shaders/default.vert",
         "C:/Users/nikla/source/repos/3D-ModelViewer/shaders/default.frag"))
     {
@@ -24,84 +26,85 @@ int CViewport::Run(void)
         return -2;
     }
 
-    // 2. Shader & Mesh initialisieren
     shader.Initialize();
-    //shader.Run(); // Shader aktivieren
+
     mesh.Initialize();
 
-    //Texture
+    //Create new texture and bind as active
     unsigned int texture;
     glGenTextures(1, &texture);
     glBindTexture(GL_TEXTURE_2D, texture);
 
-    // Wrapping und Filtering
+    //Wrapping and filtering configurations 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
-    // stb_image
+    //Load the image file (and rotate correctly)
     stbi_set_flip_vertically_on_load(true);
     int width, height, nrChannels;
     unsigned char* data = stbi_load("C:/Users/nikla/source/repos/3D-ModelViewer/textures/container.jpg", &width, &height, &nrChannels, 0);
 
     if (data)
     {
+        //Send image data to GPU
         glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
+
+        //Geneate Minimap
         glGenerateMipmap(GL_TEXTURE_2D);
     }
     else
     {
         std::cerr << "ERROR: Texture couldn't be loaded!" << std::endl;
     }
-
+    //Clean up image data
     stbi_image_free(data);
 
-
-
-    // 3. Haupt-Renderloop
+    //Get window object
     GLFWwindow* pGLFWWindow = window.GetGLFWWindow();
 
     while (!glfwWindowShouldClose(pGLFWWindow))
     {
+        //Check input
         glfwPollEvents();
 
-        // Hintergrundfarbe
+        //Background color
         glClearColor(0.75f, 0.0f, 1.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
-        // Shader aktivieren
         shader.Run();
 
-        // Textur aktivieren und an Texture Unit 0 binden
+        //Activate texture and bind it to Unit 0
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, texture);
 
-        // Uniform setzen: Sampler an Unit 0 binden
+        //Set Uniform, let sampler know wich texture to bind
         int texLoc = glGetUniformLocation(shader.GetProgramID(), "texture_diffuse");
         glUniform1i(texLoc, 0);
 
-        // Optional: Farbe auf weiß, damit Textur 1:1 erscheint
+        //Set object color
         int objColorLoc = glGetUniformLocation(shader.GetProgramID(), "objectColor");
         glUniform3f(objColorLoc, 1.0f, 1.0f, 1.0f);
 
-        // Mesh zeichnen
+        //Draw Mesh
         mesh.Run();
 
+        //Background drawing (no buffering)
         glfwSwapBuffers(pGLFWWindow);
     }
 
-    // 4. Aufräumen
+    //Clean up (delete GPU objects)
     mesh.Finalize();
     shader.Finalize();
     glDeleteTextures(1, &texture);
-    /*window.Finalize();*/
 
     return 0;
 }
 
 int CViewport::Finalize(void)
 {
+    //Terminate GLFW and close window
 	window.Finalize();
 	return 0;
 }
