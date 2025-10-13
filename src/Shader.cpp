@@ -5,7 +5,7 @@
 void CShader::Initialize(void)
 {
     //Vertex Shader
-    m_iVertexShader = glCreateShader(GL_VERTEX_SHADER);
+ /*   m_iVertexShader = glCreateShader(GL_VERTEX_SHADER);
     glShaderSource(m_iVertexShader, 1, &m_cVertexShaderSource, nullptr);
     glCompileShader(m_iVertexShader);
 
@@ -13,7 +13,7 @@ void CShader::Initialize(void)
     if (!m_iSuccess) {
         glGetShaderInfoLog(m_iVertexShader, 512, nullptr, m_cInfoLog);
         std::cerr << "ERROR: Compiling Vertex Shader failed:\n" << m_cInfoLog << std::endl;
-    }
+    }*/
 
     //Fragment Shader
     /*m_iFragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
@@ -42,10 +42,6 @@ void CShader::Run(void)
         std::cerr << "ERROR:Linking Shader failed:\n" << m_cInfoLog << std::endl;
     }
     glUseProgram(m_iShaderProgram);
-    float timeValue = static_cast<float>(glfwGetTime());
-    float greenValue = (sin(timeValue) / 2.0f) + 0.5f;
-    int vertexColorLocation = glGetUniformLocation(m_iShaderProgram, "ourColor");
-    glUniform4f(vertexColorLocation, 0.3f, greenValue, 0.2f, 1.0f); //Hell grün
 }
 
 
