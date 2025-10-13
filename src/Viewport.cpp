@@ -31,9 +31,11 @@ int CViewport::Run(void)
     mesh.Initialize();
 
     //Create new texture and bind as active
-    unsigned int texture;
-    glGenTextures(1, &texture);
-    glBindTexture(GL_TEXTURE_2D, texture);
+    unsigned int texture1, texture2;
+    glGenTextures(1, &texture1);
+    glGenTextures(1, &texture2);
+    glBindTexture(GL_TEXTURE_2D, texture1);
+    glBindTexture(GL_TEXTURE_2D, texture2);
 
     //Wrapping and filtering configurations 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
@@ -44,22 +46,37 @@ int CViewport::Run(void)
     //Load the image file (and rotate correctly)
     stbi_set_flip_vertically_on_load(true);
     int width, height, nrChannels;
-    unsigned char* data = stbi_load("C:/Users/nikla/source/repos/3D-ModelViewer/textures/container.jpg", &width, &height, &nrChannels, 0);
-
-    if (data)
+    unsigned char* data1 = stbi_load("C:/Users/nikla/source/repos/3D-ModelViewer/textures/container.jpg", &width, &height, &nrChannels, 0);
+    unsigned char* data2 = stbi_load("C:/Users/nikla/source/repos/3D-ModelViewer/textures/awesomeface.png", &width, &height, &nrChannels, 0);
+    
+    glBindTexture(GL_TEXTURE_2D, texture1);
+    if (data1)
     {
-        //Send image data to GPU
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data);
-
-        //Geneate Minimap
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data1);
         glGenerateMipmap(GL_TEXTURE_2D);
     }
     else
     {
-        std::cerr << "ERROR: Texture couldn't be loaded!" << std::endl;
+        std::cerr << "ERROR: Texture1 couldn't be loaded!" << std::endl;
     }
+
+    //Texture 2
+    glBindTexture(GL_TEXTURE_2D, texture2);
+    if (data2)
+    {
+        GLenum format = (nrChannels == 4) ? GL_RGBA : GL_RGB;
+
+        glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data2);
+        glGenerateMipmap(GL_TEXTURE_2D);
+    }
+    else
+    {
+        std::cerr << "ERROR: Texture2 couldn't be loaded!" << std::endl;
+    }
+
     //Clean up image data
-    stbi_image_free(data);
+    stbi_image_free(data1);
+    stbi_image_free(data2);
 
     //Get window object
     GLFWwindow* pGLFWWindow = window.GetGLFWWindow();
@@ -75,13 +92,20 @@ int CViewport::Run(void)
 
         shader.Run();
 
-        //Activate texture and bind it to Unit 0
+        //Activate texture 1 and bind it
         glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, texture);
+        glBindTexture(GL_TEXTURE_2D, texture1);
+
+        //Activate texture 2 and bind it
+        glActiveTexture(GL_TEXTURE1);
+        glBindTexture(GL_TEXTURE_2D, texture2);
 
         //Set Uniform, let sampler know wich texture to bind
-        int texLoc = glGetUniformLocation(shader.GetProgramID(), "texture_diffuse");
-        glUniform1i(texLoc, 0);
+        int texLoc1 = glGetUniformLocation(shader.GetProgramID(), "ourTexture1");
+        glUniform1i(texLoc1, 0); 
+
+        int texLoc2 = glGetUniformLocation(shader.GetProgramID(), "ourTexture2");
+        glUniform1i(texLoc2, 1);
 
         //Set object color
         int objColorLoc = glGetUniformLocation(shader.GetProgramID(), "objectColor");
@@ -97,7 +121,8 @@ int CViewport::Run(void)
     //Clean up (delete GPU objects)
     mesh.Finalize();
     shader.Finalize();
-    glDeleteTextures(1, &texture);
+    glDeleteTextures(1, &texture1);
+    glDeleteTextures(1, &texture2);
 
     return 0;
 }
