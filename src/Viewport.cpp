@@ -19,8 +19,8 @@ int CViewport::Run(void)
     if (window.Run() < 0) return -1;
 
     //Read vertex and fragment shader files and compile them
-    if (!shader.LoadFromFiles("C:/Users/nikla/source/repos/3D-ModelViewer/shaders/default.vert",
-        "C:/Users/nikla/source/repos/3D-ModelViewer/shaders/default.frag"))
+    if (!shader.LoadFromFiles("../shaders/default.vert",
+        "../shaders/default.frag"))
     {
         std::cerr << "ERROR: Couldn't load shader data!" << std::endl;
         return -2;
@@ -46,8 +46,8 @@ int CViewport::Run(void)
     //Load the image file (and rotate correctly)
     stbi_set_flip_vertically_on_load(true);
     int width, height, nrChannels;
-    unsigned char* data1 = stbi_load("C:/Users/nikla/source/repos/3D-ModelViewer/textures/container.jpg", &width, &height, &nrChannels, 0);
-    unsigned char* data2 = stbi_load("C:/Users/nikla/source/repos/3D-ModelViewer/textures/awesomeface.png", &width, &height, &nrChannels, 0);
+    unsigned char* data1 = stbi_load("../textures/container.jpg", &width, &height, &nrChannels, 0);
+    unsigned char* data2 = stbi_load("../textures/awesomeface.png", &width, &height, &nrChannels, 0);
     
     glBindTexture(GL_TEXTURE_2D, texture1);
     if (data1)

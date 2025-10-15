@@ -51,4 +51,8 @@
       <Filter>includes</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\shaders\default.frag" />
+    <None Include="..\shaders\default.vert" />
+  </ItemGroup>
 </Project>

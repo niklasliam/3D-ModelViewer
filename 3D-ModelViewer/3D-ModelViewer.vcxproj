@@ -33,6 +33,10 @@
     <ClInclude Include="..\includes\Viewport.h" />
     <ClInclude Include="..\includes\Window.h" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\shaders\default.frag" />
+    <None Include="..\shaders\default.vert" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
