@@ -3,8 +3,9 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <iostream>
-#define STB_IMAGE_IMPLEMENTATION
-#include "../stb_image.h"
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 void CViewport::Initialize(void)
 {
@@ -30,53 +31,7 @@ int CViewport::Run(void)
 
     mesh.Initialize();
 
-    //Create new texture and bind as active
-    unsigned int texture1, texture2;
-    glGenTextures(1, &texture1);
-    glGenTextures(1, &texture2);
-    glBindTexture(GL_TEXTURE_2D, texture1);
-    glBindTexture(GL_TEXTURE_2D, texture2);
-
-    //Wrapping and filtering configurations 
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-    //Load the image file (and rotate correctly)
-    stbi_set_flip_vertically_on_load(true);
-    int width, height, nrChannels;
-    unsigned char* data1 = stbi_load("../textures/container.jpg", &width, &height, &nrChannels, 0);
-    unsigned char* data2 = stbi_load("../textures/awesomeface.png", &width, &height, &nrChannels, 0);
-    
-    glBindTexture(GL_TEXTURE_2D, texture1);
-    if (data1)
-    {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width, height, 0, GL_RGB, GL_UNSIGNED_BYTE, data1);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-    {
-        std::cerr << "ERROR: Texture1 couldn't be loaded!" << std::endl;
-    }
-
-    //Texture 2
-    glBindTexture(GL_TEXTURE_2D, texture2);
-    if (data2)
-    {
-        GLenum format = (nrChannels == 4) ? GL_RGBA : GL_RGB;
-
-        glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data2);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else
-    {
-        std::cerr << "ERROR: Texture2 couldn't be loaded!" << std::endl;
-    }
-
-    //Clean up image data
-    stbi_image_free(data1);
-    stbi_image_free(data2);
+    texture.Initialize();
 
     //Get window object
     GLFWwindow* pGLFWWindow = window.GetGLFWWindow();
@@ -92,13 +47,7 @@ int CViewport::Run(void)
 
         shader.Run();
 
-        //Activate texture 1 and bind it
-        glActiveTexture(GL_TEXTURE0);
-        glBindTexture(GL_TEXTURE_2D, texture1);
-
-        //Activate texture 2 and bind it
-        glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_2D, texture2);
+        texture.Run();
 
         //Set Uniform, let sampler know wich texture to bind
         int texLoc1 = glGetUniformLocation(shader.GetProgramID(), "ourTexture1");
@@ -111,6 +60,23 @@ int CViewport::Run(void)
         int objColorLoc = glGetUniformLocation(shader.GetProgramID(), "objectColor");
         glUniform3f(objColorLoc, 1.0f, 1.0f, 1.0f);
 
+
+        glm::mat4 trans = glm::mat4(1.0f);
+
+        // Zuerst rotieren (um Mittelpunkt)
+        trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0f, 0.0f, 1.0f));
+
+        // Dann verschieben (optional)
+        trans = glm::translate(trans, glm::vec3(0.0f, 0.0f, 0.0f));
+
+        // Skalieren (optional)
+        trans = glm::scale(trans, glm::vec3(0.5f, 0.5f, 0.5f));
+
+        // Uniform setzen
+        unsigned int transformLoc = glGetUniformLocation(shader.GetProgramID(), "transform");
+        glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));
+
+
         //Draw Mesh
         mesh.Run();
 
@@ -121,8 +87,7 @@ int CViewport::Run(void)
     //Clean up (delete GPU objects)
     mesh.Finalize();
     shader.Finalize();
-    glDeleteTextures(1, &texture1);
-    glDeleteTextures(1, &texture2);
+    texture.Finalize();
 
     return 0;
 }
