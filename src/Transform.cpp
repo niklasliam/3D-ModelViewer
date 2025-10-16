@@ -6,15 +6,14 @@ void CTransform::Initialize()
 
 }
 
-void CTransform::Run(const CShader& shader)
+void CTransform::Run(const CShader& shader, const CCamera& camera)
 {
     // MODEL: dein Objekt selbst (Rotation, Skalierung, Position)
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
 
     // VIEW: Kamera leicht zurücksetzen, damit man das Objekt sieht
-    glm::mat4 view = glm::mat4(1.0f);
-    view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
+    glm::mat4 view = camera.GetViewMatrix();
 
     // PROJECTION: Perspektivische Projektion
     glm::mat4 projection = glm::perspective(glm::radians(45.0f),

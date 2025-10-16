@@ -7,13 +7,14 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include "Shader.h"
+#include "Camera.h"
 
 #pragma once
 class CTransform
 {
 public:
 	void Initialize(void);
-	void Run(const CShader& shader);
+	void Run(const CShader& shader, const CCamera& camera);
 	void Finalize(void);
 
 private:

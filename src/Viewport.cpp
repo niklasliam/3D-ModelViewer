@@ -37,11 +37,21 @@ int CViewport::Run(void)
 
     texture.Initialize();
 
+    transform.Initialize();
+
+
     //Get window object
     GLFWwindow* pGLFWWindow = window.GetGLFWWindow();
 
+    camera.Initialize(pGLFWWindow);
+
     while (!glfwWindowShouldClose(pGLFWWindow))
     {
+        // Zeit berechnen
+        float currentFrame = glfwGetTime();
+        float deltaTime = currentFrame - lastFrame;
+        lastFrame = currentFrame;
+
         //Check input
         glfwPollEvents();
 
@@ -66,10 +76,9 @@ int CViewport::Run(void)
         int objColorLoc = glGetUniformLocation(shader.GetProgramID(), "objectColor");
         glUniform3f(objColorLoc, 1.0f, 1.0f, 1.0f);
 
+        camera.Run(deltaTime);
 
-        transform.Initialize();
-
-        transform.Run(shader);
+        transform.Run(shader, camera);
 
         //Draw Mesh
         mesh.Run();
