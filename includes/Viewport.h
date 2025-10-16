@@ -15,7 +15,7 @@ public:
 	void Initialize(void);
 	int Run(void);
 	int Finalize(void);
-
+	CCamera camera;
 private:
 	bool m_bIsRunning = false;
 	int m_iCheck = 0;
@@ -25,7 +25,6 @@ private:
 	CMesh mesh;
 	CTexture texture;
 	CTransform transform;
-	CCamera camera;
 };
 
 #endif // !VIEWPORT_H

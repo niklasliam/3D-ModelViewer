@@ -7,6 +7,13 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+static void MouseCallback(GLFWwindow* window, double xpos, double ypos)
+{
+    // Hole CViewport über UserPointer
+    CViewport* viewport = static_cast<CViewport*>(glfwGetWindowUserPointer(window));
+    if (viewport)
+        viewport->camera.ProcessMouseMovement((float)xpos, (float)ypos);
+}
 void CViewport::Initialize(void)
 {
     //Check for program runtime
@@ -15,6 +22,7 @@ void CViewport::Initialize(void)
 	window.Initialize();
 
 }
+
 
 int CViewport::Run(void)
 {
@@ -44,6 +52,12 @@ int CViewport::Run(void)
     GLFWwindow* pGLFWWindow = window.GetGLFWWindow();
 
     camera.Initialize(pGLFWWindow);
+    // Damit MouseCallback auf die Camera zugreifen kann
+    glfwSetWindowUserPointer(pGLFWWindow, this);
+    glfwSetCursorPosCallback(pGLFWWindow, MouseCallback);
+
+    // Optional: Maus im Fenster zentrieren und verstecken
+    glfwSetInputMode(pGLFWWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
     while (!glfwWindowShouldClose(pGLFWWindow))
     {

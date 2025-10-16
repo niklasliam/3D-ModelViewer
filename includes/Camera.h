@@ -14,6 +14,7 @@ public:
 	void Initialize(GLFWwindow* window);
 	void Run(float deltaTime);
 	glm::mat4 GetViewMatrix() const;
+	void ProcessMouseMovement(float xpos, float ypos);
 	void Finalize(void);
 
 private:
@@ -23,6 +24,16 @@ private:
 	glm::mat4 m_view;
 	float m_speed = 2.5f;
 	GLFWwindow* m_window = nullptr;
+
+	// Yaw / Pitch
+	float m_yaw = -90.0f;
+	float m_pitch = 0.0f;
+
+	// Maus
+	float m_lastX = 1700.0f / 2.0f;
+	float m_lastY = 900.0f / 2.0f;
+	bool m_firstMouse = true;
+	float m_sensitivity = 0.1f;
 };
 
 

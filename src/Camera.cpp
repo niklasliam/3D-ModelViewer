@@ -26,10 +26,44 @@ void CCamera::Run(float deltaTime)
     // View-Matrix berechnen
     m_view = glm::lookAt(m_cameraPos, m_cameraPos + m_cameraFront, m_cameraUp);
 }
+
 glm::mat4 CCamera::GetViewMatrix() const
 {
 	return m_view;
 }
+
+void CCamera::ProcessMouseMovement(float xpos, float ypos)
+{
+    if (m_firstMouse)
+    {
+        m_lastX = xpos;
+        m_lastY = ypos;
+        m_firstMouse = false;
+    }
+
+    float xoffset = xpos - m_lastX;
+    float yoffset = m_lastY - ypos; // y-Koordinate invertiert
+    m_lastX = xpos;
+    m_lastY = ypos;
+
+    xoffset *= m_sensitivity;
+    yoffset *= m_sensitivity;
+
+    m_yaw += xoffset;
+    m_pitch += yoffset;
+
+    // Pitch begrenzen
+    if (m_pitch > 89.0f) m_pitch = 89.0f;
+    if (m_pitch < -89.0f) m_pitch = -89.0f;
+
+    // Front-Vektor neu berechnen
+    glm::vec3 front;
+    front.x = cos(glm::radians(m_yaw)) * cos(glm::radians(m_pitch));
+    front.y = sin(glm::radians(m_pitch));
+    front.z = sin(glm::radians(m_yaw)) * cos(glm::radians(m_pitch));
+    m_cameraFront = glm::normalize(front);
+}
+
 
 void CCamera::Finalize()
 {
