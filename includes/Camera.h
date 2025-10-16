@@ -16,6 +16,7 @@ public:
 	glm::mat4 GetViewMatrix() const;
 	void ProcessMouseMovement(float xpos, float ypos);
 	void Finalize(void);
+	GLFWwindow* GetWindow() const { return m_window; }
 
 private:
 	glm::vec3 m_cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);

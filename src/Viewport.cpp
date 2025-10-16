@@ -14,6 +14,14 @@ static void MouseCallback(GLFWwindow* window, double xpos, double ypos)
     if (viewport)
         viewport->camera.ProcessMouseMovement((float)xpos, (float)ypos);
 }
+
+static void FramebufferSizeCallback(GLFWwindow* window, int width, int height)
+{
+    // Vermeide division by zero
+    if (height == 0) return;
+    glViewport(0, 0, width, height);
+}
+
 void CViewport::Initialize(void)
 {
     //Check for program runtime
@@ -56,8 +64,15 @@ int CViewport::Run(void)
     glfwSetWindowUserPointer(pGLFWWindow, this);
     glfwSetCursorPosCallback(pGLFWWindow, MouseCallback);
 
-    // Optional: Maus im Fenster zentrieren und verstecken
+    glfwSetFramebufferSizeCallback(pGLFWWindow, FramebufferSizeCallback);
     glfwSetInputMode(pGLFWWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+
+    {
+        int w, h;
+        glfwGetFramebufferSize(pGLFWWindow, &w, &h);
+        if (h == 0) h = 1;
+        glViewport(0, 0, w, h);
+    }
 
     while (!glfwWindowShouldClose(pGLFWWindow))
     {
@@ -68,6 +83,9 @@ int CViewport::Run(void)
 
         //Check input
         glfwPollEvents();
+
+        //Close program with ESC
+        if (glfwGetKey(pGLFWWindow, GLFW_KEY_ESCAPE) == GLFW_PRESS) Finalize();
 
         //Background color
         glClearColor(0.75f, 0.0f, 1.0f, 1.0f);

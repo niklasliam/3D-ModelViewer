@@ -8,19 +8,25 @@ void CTransform::Initialize()
 
 void CTransform::Run(const CShader& shader, const CCamera& camera)
 {
-    // MODEL: dein Objekt selbst (Rotation, Skalierung, Position)
+    // MODEL
     glm::mat4 model = glm::mat4(1.0f);
-    model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
+    model = glm::rotate(model, (float)glfwGetTime() * glm::radians(50.0f),
+        glm::vec3(0.5f, 1.0f, 0.0f));
 
-    // VIEW: Kamera leicht zurücksetzen, damit man das Objekt sieht
+    // VIEW
     glm::mat4 view = camera.GetViewMatrix();
 
-    // PROJECTION: Perspektivische Projektion
-    glm::mat4 projection = glm::perspective(glm::radians(45.0f),
-        1700.0f / 900.0f, // Fensterverhältnis
-        0.1f, 100.0f);
+    // --- PROJECTION: dynamisch aus Fenstergröße ---
+    GLFWwindow* win = camera.GetWindow(); // benötigt GetWindow() in CCamera
+    int width = 800, height = 600;
+    if (win)
+        glfwGetFramebufferSize(win, &width, &height);
 
-    // Endgültige Matrix
+    if (height == 0) height = 1; // safety
+    float aspect = static_cast<float>(width) / static_cast<float>(height);
+    glm::mat4 projection = glm::perspective(glm::radians(45.0f), aspect, 0.1f, 100.0f);
+
+    // MVP
     glm::mat4 mvp = projection * view * model;
 
     // An Shader schicken
