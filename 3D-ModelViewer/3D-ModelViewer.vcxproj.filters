@@ -36,6 +36,9 @@
     <ClCompile Include="..\src\Texture.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\Transform.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\includes\Viewport.h">
@@ -54,6 +57,9 @@
       <Filter>includes</Filter>
     </ClInclude>
     <ClInclude Include="..\includes\Texture.h">
+      <Filter>includes</Filter>
+    </ClInclude>
+    <ClInclude Include="..\includes\Transform.h">
       <Filter>includes</Filter>
     </ClInclude>
   </ItemGroup>

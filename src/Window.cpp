@@ -47,7 +47,6 @@ int32_t CWindow::Finalize(void)
 {
     //Destroy the created window
     glfwDestroyWindow(pWindow);
-
     //End the GLFW library 
 	glfwTerminate(); 
 	return 0;

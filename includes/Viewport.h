@@ -5,6 +5,7 @@
 #include "Shader.h"
 #include "Mesh.h"
 #include "Texture.h"
+#include "Transform.h"
 
 #pragma once
 class CViewport
@@ -21,6 +22,7 @@ private:
 	CShader shader;
 	CMesh mesh;
 	CTexture texture;
+	CTransform transform;
 };
 
 #endif // !VIEWPORT_H

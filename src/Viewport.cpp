@@ -13,11 +13,15 @@ void CViewport::Initialize(void)
 	m_bIsRunning = true;
 
 	window.Initialize();
+
 }
 
 int CViewport::Run(void)
 {
     if (window.Run() < 0) return -1;
+
+    //Depth test for 3D
+    glEnable(GL_DEPTH_TEST);
 
     //Read vertex and fragment shader files and compile them
     if (!shader.LoadFromFiles("../shaders/default.vert",
@@ -43,7 +47,9 @@ int CViewport::Run(void)
 
         //Background color
         glClearColor(0.75f, 0.0f, 1.0f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
+
+        //Clear
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         shader.Run();
 
@@ -61,21 +67,9 @@ int CViewport::Run(void)
         glUniform3f(objColorLoc, 1.0f, 1.0f, 1.0f);
 
 
-        glm::mat4 trans = glm::mat4(1.0f);
+        transform.Initialize();
 
-        // Zuerst rotieren (um Mittelpunkt)
-        trans = glm::rotate(trans, (float)glfwGetTime(), glm::vec3(0.0f, 0.0f, 1.0f));
-
-        // Dann verschieben (optional)
-        trans = glm::translate(trans, glm::vec3(0.0f, 0.0f, 0.0f));
-
-        // Skalieren (optional)
-        trans = glm::scale(trans, glm::vec3(0.5f, 0.5f, 0.5f));
-
-        // Uniform setzen
-        unsigned int transformLoc = glGetUniformLocation(shader.GetProgramID(), "transform");
-        glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));
-
+        transform.Run(shader);
 
         //Draw Mesh
         mesh.Run();
