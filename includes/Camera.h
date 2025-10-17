@@ -23,18 +23,22 @@ private:
 	glm::vec3 m_cameraFront = glm::vec3(0.0f, 0.0f, -1.0f); 
 	glm::vec3 m_cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
 	glm::mat4 m_view;
-	float m_speed = 2.5f;
+	float m_fSpeed = 2.5f;
 	GLFWwindow* m_window = nullptr;
 
 	// Yaw / Pitch
-	float m_yaw = -90.0f;
-	float m_pitch = 0.0f;
+	float m_fYaw = -90.0f;
+	float m_fPitch = 0.0f;
 
 	// Maus
-	float m_lastX = 1700.0f / 2.0f;
-	float m_lastY = 900.0f / 2.0f;
-	bool m_firstMouse = true;
-	float m_sensitivity = 0.1f;
+	float m_fLastX = 1700.0f / 2.0f;
+	float m_fLastY = 900.0f / 2.0f;
+	bool m_bFirstMouse = true;
+	float m_fSensitivity = 0.1f;
+
+	float m_fVelocity = 0;
+	float m_fXoffset = 0;
+	float m_fYoffset = 0;
 };
 
 

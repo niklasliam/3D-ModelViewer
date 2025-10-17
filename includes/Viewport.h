@@ -20,7 +20,14 @@ public:
 private:
 	bool m_bIsRunning = false;
 	int m_iCheck = 0;
-	float lastFrame = 0.0f;
+	int m_iScreenWidth = 0;
+	int	m_iScreenHeight = 0;
+	float m_fCurrentFrame = 0;
+	float m_fDeltaTime = 0;
+	float m_fLastFrame = 0.0f;
+	int m_iFirstTexture = 0;
+	int m_iSecondTexture = 0;
+	int m_iObjectColor = 0;
 	CWindow* m_pWindow = nullptr;
 	CShader* m_pShader = nullptr;
 	CMesh* m_pMesh = nullptr;

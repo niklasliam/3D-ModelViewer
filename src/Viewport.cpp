@@ -82,18 +82,17 @@ int CViewport::Run(void)
     glfwSetInputMode(pGLFWWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
     
-    int w, h;
-    glfwGetFramebufferSize(pGLFWWindow, &w, &h);
-    if (h == 0) h = 1;
-    glViewport(0, 0, w, h);
+    glfwGetFramebufferSize(pGLFWWindow, &m_iScreenWidth, &m_iScreenHeight);
+    if (m_iScreenHeight == 0) m_iScreenHeight = 1;
+    glViewport(0, 0, m_iScreenWidth, m_iScreenHeight);
     
 
     while (!glfwWindowShouldClose(pGLFWWindow))
     {
         //Get time
-        float currentFrame = glfwGetTime();
-        float deltaTime = currentFrame - lastFrame;
-        lastFrame = currentFrame;
+        m_fCurrentFrame = glfwGetTime();
+        m_fDeltaTime = m_fCurrentFrame - m_fLastFrame;
+        m_fLastFrame = m_fCurrentFrame;
 
         //Check input
         glfwPollEvents();
@@ -114,18 +113,18 @@ int CViewport::Run(void)
         if (m_pShader != nullptr)
         {
             //Set Uniform, let sampler know wich texture to bind
-            int texLoc1 = glGetUniformLocation(m_pShader->GetProgramID(), "ourTexture1");
-            glUniform1i(texLoc1, 0);
+            m_iFirstTexture = glGetUniformLocation(m_pShader->GetProgramID(), "ourTexture1");
+            glUniform1i(m_iFirstTexture, 0);
 
-            int texLoc2 = glGetUniformLocation(m_pShader->GetProgramID(), "ourTexture2");
-            glUniform1i(texLoc2, 1);
+            m_iSecondTexture = glGetUniformLocation(m_pShader->GetProgramID(), "ourTexture2");
+            glUniform1i(m_iSecondTexture, 1);
 
             //Set object color
-            int objColorLoc = glGetUniformLocation(m_pShader->GetProgramID(), "objectColor");
-            glUniform3f(objColorLoc, 1.0f, 1.0f, 1.0f);
+            m_iObjectColor = glGetUniformLocation(m_pShader->GetProgramID(), "objectColor");
+            glUniform3f(m_iObjectColor, 1.0f, 1.0f, 1.0f);
         }
 
-        if (m_pCamera != nullptr) m_pCamera->Run(deltaTime);
+        if (m_pCamera != nullptr) m_pCamera->Run(m_fDeltaTime);
 
         if (m_pTransform != nullptr) m_pTransform->Run(*m_pShader, *m_pCamera);
 

@@ -1,6 +1,8 @@
-﻿  Main.cpp
+﻿  Camera.cpp
+  Main.cpp
+  Transform.cpp
   Viewport.cpp
-C:\Users\-\source\repos\3D-ModelViewer\src\Viewport.cpp(94,28): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
+C:\Users\-\source\repos\3D-ModelViewer\src\Viewport.cpp(93,38): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
   Generating Code...
 LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
   3D-ModelViewer.vcxproj -> C:\Users\-\source\repos\3D-ModelViewer\x64\Debug\3D-ModelViewer.exe

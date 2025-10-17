@@ -8,20 +8,20 @@ void CCamera::Initialize(GLFWwindow* window)
 
 void CCamera::Run(float deltaTime)
 {
-    float velocity = m_speed * deltaTime;
+    m_fVelocity = m_fSpeed * deltaTime;
 
     // Bewegung entlang Front-Vektor
     if (glfwGetKey(m_window, GLFW_KEY_W) == GLFW_PRESS)
-        m_cameraPos += m_cameraFront * velocity;
+        m_cameraPos += m_cameraFront * m_fVelocity;
     if (glfwGetKey(m_window, GLFW_KEY_S) == GLFW_PRESS)
-        m_cameraPos -= m_cameraFront * velocity;
+        m_cameraPos -= m_cameraFront * m_fVelocity;
 
     // Seitwärtsbewegung (Rechts-/Linksschritt)
     glm::vec3 right = glm::normalize(glm::cross(m_cameraFront, m_cameraUp));
     if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS)
-        m_cameraPos -= right * velocity;
+        m_cameraPos -= right * m_fVelocity;
     if (glfwGetKey(m_window, GLFW_KEY_D) == GLFW_PRESS)
-        m_cameraPos += right * velocity;
+        m_cameraPos += right * m_fVelocity;
 
     // View-Matrix berechnen
     m_view = glm::lookAt(m_cameraPos, m_cameraPos + m_cameraFront, m_cameraUp);
@@ -34,33 +34,33 @@ glm::mat4 CCamera::GetViewMatrix() const
 
 void CCamera::ProcessMouseMovement(float xpos, float ypos)
 {
-    if (m_firstMouse)
+    if (m_bFirstMouse)
     {
-        m_lastX = xpos;
-        m_lastY = ypos;
-        m_firstMouse = false;
+        m_fLastX = xpos;
+        m_fLastY = ypos;
+        m_bFirstMouse = false;
     }
 
-    float xoffset = xpos - m_lastX;
-    float yoffset = m_lastY - ypos; // y-Koordinate invertiert
-    m_lastX = xpos;
-    m_lastY = ypos;
+    m_fXoffset = xpos - m_fLastX;
+    m_fYoffset = m_fLastY - ypos; // y-Koordinate invertiert
+    m_fLastX = xpos;
+    m_fLastY = ypos;
 
-    xoffset *= m_sensitivity;
-    yoffset *= m_sensitivity;
+    m_fXoffset *= m_fSensitivity;
+    m_fYoffset *= m_fSensitivity;
 
-    m_yaw += xoffset;
-    m_pitch += yoffset;
+    m_fYaw += m_fXoffset;
+    m_fPitch += m_fYoffset;
 
     // Pitch begrenzen
-    if (m_pitch > 89.0f) m_pitch = 89.0f;
-    if (m_pitch < -89.0f) m_pitch = -89.0f;
+    if (m_fPitch > 89.0f) m_fPitch = 89.0f;
+    if (m_fPitch < -89.0f) m_fPitch = -89.0f;
 
     // Front-Vektor neu berechnen
     glm::vec3 front;
-    front.x = cos(glm::radians(m_yaw)) * cos(glm::radians(m_pitch));
-    front.y = sin(glm::radians(m_pitch));
-    front.z = sin(glm::radians(m_yaw)) * cos(glm::radians(m_pitch));
+    front.x = cos(glm::radians(m_fYaw)) * cos(glm::radians(m_fPitch));
+    front.y = sin(glm::radians(m_fPitch));
+    front.z = sin(glm::radians(m_fYaw)) * cos(glm::radians(m_fPitch));
     m_cameraFront = glm::normalize(front);
 }
 
