@@ -7,17 +7,15 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
-static void MouseCallback(GLFWwindow* window, double xpos, double ypos)
+void CViewport::MouseCallback(GLFWwindow* window, double xpos, double ypos)
 {
-    // Hole CViewport über UserPointer
     CViewport* viewport = static_cast<CViewport*>(glfwGetWindowUserPointer(window));
     if (viewport)
-        viewport->camera.ProcessMouseMovement((float)xpos, (float)ypos);
+        viewport->GetCamera()->ProcessMouseMovement((float)xpos, (float)ypos);
 }
 
-static void FramebufferSizeCallback(GLFWwindow* window, int width, int height)
+void CViewport::FramebufferSizeCallback(GLFWwindow* window, int width, int height)
 {
-    // Vermeide division by zero
     if (height == 0) return;
     glViewport(0, 0, width, height);
 }
@@ -72,7 +70,10 @@ int CViewport::Run(void)
     GLFWwindow* pGLFWWindow = nullptr;
     if (m_pWindow != nullptr)  pGLFWWindow = m_pWindow->GetGLFWWindow();
        
-    camera.Initialize(pGLFWWindow);
+    m_pCamera = nullptr;
+    if (m_pCamera == nullptr) m_pCamera = new CCamera();
+    if (m_pCamera != nullptr) m_pCamera->Initialize(pGLFWWindow);
+
     // Damit MouseCallback auf die Camera zugreifen kann
     glfwSetWindowUserPointer(pGLFWWindow, this);
     glfwSetCursorPosCallback(pGLFWWindow, MouseCallback);
@@ -124,9 +125,9 @@ int CViewport::Run(void)
             glUniform3f(objColorLoc, 1.0f, 1.0f, 1.0f);
         }
 
-        camera.Run(deltaTime);
+        if (m_pCamera != nullptr) m_pCamera->Run(deltaTime);
 
-        if (m_pTransform != nullptr) m_pTransform->Run(*m_pShader, camera);
+        if (m_pTransform != nullptr) m_pTransform->Run(*m_pShader, *m_pCamera);
 
 
         //Draw Mesh

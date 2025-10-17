@@ -15,7 +15,8 @@ public:
 	void Initialize(void);
 	int Run(void);
 	int Finalize(void);
-	CCamera camera;
+
+	CCamera* GetCamera() { return m_pCamera; }
 private:
 	bool m_bIsRunning = false;
 	int m_iCheck = 0;
@@ -25,6 +26,10 @@ private:
 	CMesh* m_pMesh = nullptr;
 	CTexture* m_pTexture = nullptr;
 	CTransform* m_pTransform = nullptr;
+	CCamera* m_pCamera = nullptr;
+
+	static void MouseCallback(GLFWwindow* window, double xpos, double ypos);
+	static void FramebufferSizeCallback(GLFWwindow* window, int width, int height);
 };
 
 #endif // !VIEWPORT_H
