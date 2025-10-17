@@ -20,11 +20,11 @@ private:
 	bool m_bIsRunning = false;
 	int m_iCheck = 0;
 	float lastFrame = 0.0f;
-	CWindow window;
-	CShader shader;
-	CMesh mesh;
-	CTexture texture;
-	CTransform transform;
+	CWindow* m_pWindow = nullptr;
+	CShader* m_pShader = nullptr;
+	CMesh* m_pMesh = nullptr;
+	CTexture* m_pTexture = nullptr;
+	CTransform* m_pTransform = nullptr;
 };
 
 #endif // !VIEWPORT_H
