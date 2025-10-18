@@ -7,16 +7,33 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+/// <summary>
+/// On mouse movement GLFWwindow will automatically call 
+/// the camera to calculate and track movement.
+/// </summary>
+/// <param name="window">The window for the application</param>
+/// <param name="xpos">The mouse position for x</param>
+/// <param name="ypos">The mouse position for y</param>
 void CViewport::MouseCallback(GLFWwindow* window, double xpos, double ypos)
 {
+    //To get the user pointer onto the viewport object
     CViewport* viewport = static_cast<CViewport*>(glfwGetWindowUserPointer(window));
-    if (viewport)
-        viewport->GetCamera()->ProcessMouseMovement((float)xpos, (float)ypos);
+    //If user pointer is valid, mouse movement will be registered by camera and current position will be calculated
+    if (viewport) viewport->GetCamera()->ProcessMouseMovement((float)xpos, (float)ypos);
 }
 
+/// <summary>
+/// This method is called upon changing window size, 
+/// so OpenGL needs to know how big the viewable area inside of the window is.
+/// </summary>
+/// <param name="window">The application window</param>
+/// <param name="width">The window width</param>
+/// <param name="height">The window height</param>
 void CViewport::FramebufferSizeCallback(GLFWwindow* window, int width, int height)
 {
+    //Errorhandling if window height happened to be 0
     if (height == 0) return;
+    //Newly set the viewable area inside of the window
     glViewport(0, 0, width, height);
 }
 
@@ -74,24 +91,31 @@ int CViewport::Run(void)
     if (m_pCamera == nullptr) m_pCamera = new CCamera();
     if (m_pCamera != nullptr) m_pCamera->Initialize(pGLFWWindow);
 
-    // Damit MouseCallback auf die Camera zugreifen kann
+    //Save the user pointer to the viewport object
     glfwSetWindowUserPointer(pGLFWWindow, this);
+    //Tell GLFW that there is mouse movement so call MouseCallback
     glfwSetCursorPosCallback(pGLFWWindow, MouseCallback);
 
+    //Tell GLFW to call FramebufferSizeCallback when window size changes
     glfwSetFramebufferSizeCallback(pGLFWWindow, FramebufferSizeCallback);
+    //Deactivate the visibility of the user pointer inside of the apllication
     glfwSetInputMode(pGLFWWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
-    
+    //Get the current window stats and save them
     glfwGetFramebufferSize(pGLFWWindow, &m_iScreenWidth, &m_iScreenHeight);
+    //Screenheight cant be 0
     if (m_iScreenHeight == 0) m_iScreenHeight = 1;
+    //Set the viewable OpenGL area to the window size
     glViewport(0, 0, m_iScreenWidth, m_iScreenHeight);
     
 
     while (!glfwWindowShouldClose(pGLFWWindow))
     {
-        //Get time
+        //Get current time since GLFW start, to calculate tim inbetween frames
         m_fCurrentFrame = glfwGetTime();
+        //How much time passed between last frame an now
         m_fDeltaTime = m_fCurrentFrame - m_fLastFrame;
+        //Change the last frame to the current one for new calculations
         m_fLastFrame = m_fCurrentFrame;
 
         //Check input
@@ -101,7 +125,7 @@ int CViewport::Run(void)
         if (glfwGetKey(pGLFWWindow, GLFW_KEY_ESCAPE) == GLFW_PRESS) Finalize();
 
         //Background color
-        glClearColor(0.75f, 0.0f, 1.0f, 1.0f);
+        //glClearColor(0.75f, 0.0f, 1.0f, 1.0f);
 
         //Clear
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
@@ -134,6 +158,12 @@ int CViewport::Run(void)
 
         //Background drawing (no buffering)
         glfwSwapBuffers(pGLFWWindow);
+    }
+
+    if (m_pCamera != nullptr)
+    {
+        delete m_pCamera;
+        m_pCamera = nullptr;
     }
 
     if (m_pTransform != nullptr)
