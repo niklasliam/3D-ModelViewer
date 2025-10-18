@@ -34,6 +34,9 @@ private:
 	CTexture* m_pTexture = nullptr;
 	CTransform* m_pTransform = nullptr;
 	CCamera* m_pCamera = nullptr;
+	CShader* m_pLightShader = nullptr;
+	CMesh* m_pLightCube = nullptr;
+	glm::vec3 m_lightPos = glm::vec3(1.2f, 1.0f, 2.0f);
 
 	static void MouseCallback(GLFWwindow* window, double xpos, double ypos);
 	static void FramebufferSizeCallback(GLFWwindow* window, int width, int height);

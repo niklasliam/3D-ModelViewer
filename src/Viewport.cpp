@@ -74,6 +74,14 @@ int CViewport::Run(void)
     if (m_pMesh == nullptr) m_pMesh = new CMesh();
     if (m_pMesh != nullptr) m_pMesh->Initialize();
     
+    m_pLightShader = nullptr;
+    m_pLightShader = new CShader();
+    m_pLightShader->LoadFromFiles("../shaders/light.vert", "../shaders/light.frag");
+    m_pLightShader->Initialize();
+
+    m_pLightCube = nullptr;
+    m_pLightCube = new CMesh();
+    m_pLightCube->CreateLightCube();
     
     m_pTexture = nullptr;
     if (m_pTexture == nullptr) m_pTexture = new CTexture();
@@ -156,6 +164,28 @@ int CViewport::Run(void)
         //Draw Mesh
         if (m_pMesh != nullptr) m_pMesh->Run();
 
+
+        if (m_pLightShader != nullptr)
+        {
+            m_pLightShader->Run();
+
+            glm::mat4 model = glm::mat4(1.0f);
+            model = glm::translate(model, m_lightPos);
+            model = glm::scale(model, glm::vec3(0.2f)); // kleiner Würfel
+
+            glm::mat4 view = m_pCamera->GetViewMatrix();
+            glm::mat4 projection = glm::perspective(glm::radians(m_pCamera->GetFOV()),
+                (float)m_iScreenWidth / m_iScreenHeight,
+                0.1f, 100.0f);
+
+            glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
+            glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
+            glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+
+            m_pLightCube->Run();
+        }
+
+
         //Background drawing (no buffering)
         glfwSwapBuffers(pGLFWWindow);
     }
@@ -193,6 +223,19 @@ int CViewport::Run(void)
         delete m_pShader;
         m_pShader = nullptr;
     }
+
+    if (m_pLightShader != nullptr)
+    {
+        delete m_pLightShader;
+        m_pLightShader = nullptr;
+    }
+
+    if (m_pLightCube != nullptr)
+    {
+        delete m_pLightCube;
+        m_pLightCube = nullptr;
+    }
+
     return 0;
 }
 

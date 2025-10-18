@@ -17,6 +17,7 @@ public:
 	void ProcessMouseMovement(float xpos, float ypos);
 	void Finalize(void);
 	GLFWwindow* GetWindow() const { return m_window; }
+	float GetFOV() const { return m_fFOV; }
 
 private:
 	glm::vec3 m_cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);
@@ -39,6 +40,8 @@ private:
 	float m_fVelocity = 0;
 	float m_fXoffset = 0;
 	float m_fYoffset = 0;
+
+	float m_fFOV = 45.0f;
 };
 
 

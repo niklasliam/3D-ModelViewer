@@ -11,6 +11,7 @@ class CMesh
 public:
 	void Initialize(void);
 	void Run(void);
+	void CreateLightCube(void);
 	void Finalize(void);
 
 private:
