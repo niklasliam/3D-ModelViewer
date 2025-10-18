@@ -153,7 +153,7 @@ int CViewport::Run(void)
 
             //Set object color
             m_iObjectColor = glGetUniformLocation(m_pShader->GetProgramID(), "objectColor");
-            glUniform3f(m_iObjectColor, 1.0f, 1.0f, 1.0f);
+            glUniform3f(m_iObjectColor, 1.0f, 0, 0);
         }
 
         if (m_pCamera != nullptr) m_pCamera->Run(m_fDeltaTime);
@@ -163,11 +163,27 @@ int CViewport::Run(void)
 
         //Draw Mesh
         if (m_pMesh != nullptr) m_pMesh->Run();
+        glUseProgram(m_pShader->GetProgramID());
+
+        // Lichtparameter
+        glUniform3fv(glGetUniformLocation(m_pShader->GetProgramID(), "lightPos"), 1, glm::value_ptr(m_lightPos));
+        glUniform3fv(glGetUniformLocation(m_pShader->GetProgramID(), "viewPos"), 1, glm::value_ptr(m_pCamera->GetPosition()));
+        glUniform3f(glGetUniformLocation(m_pShader->GetProgramID(), "lightColor"), 1.0f, 1.0f, 1.0f);
+
+
+        // Matrizen
+        glm::mat4 model = glm::mat4(1.0f);
+        glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
+        glm::mat4 view = m_pCamera->GetViewMatrix();
+        glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
+        glm::mat4 projection = glm::perspective(glm::radians(m_pCamera->GetFOV()), (float)m_iScreenWidth / m_iScreenHeight, 0.1f, 100.0f);
+        glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
 
         if (m_pLightShader != nullptr)
         {
             m_pLightShader->Run();
+            m_pLightCube->RunLightCube();
 
             glm::mat4 model = glm::mat4(1.0f);
             model = glm::translate(model, m_lightPos);

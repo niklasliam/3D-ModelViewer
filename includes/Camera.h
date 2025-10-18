@@ -18,6 +18,7 @@ public:
 	void Finalize(void);
 	GLFWwindow* GetWindow() const { return m_window; }
 	float GetFOV() const { return m_fFOV; }
+	glm::vec3 GetPosition() const { return m_cameraPos; }
 
 private:
 	glm::vec3 m_cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);

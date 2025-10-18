@@ -12,12 +12,14 @@ public:
 	void Initialize(void);
 	void Run(void);
 	void CreateLightCube(void);
+	void RunLightCube(void);
 	void Finalize(void);
 
 private:
 	std::vector<float> m_fVertices;
 	std::vector<unsigned int> m_iIndices;
 	unsigned int VAO, VBO, EBO;
+	unsigned int lightVAO, lightVBO;
 };
 
 
