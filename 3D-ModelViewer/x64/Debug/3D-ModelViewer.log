@@ -1,4 +1,14 @@
-﻿  Viewport.cpp
-C:\Users\-\source\repos\3D-ModelViewer\src\Viewport.cpp(115,38): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
-  3D-ModelViewer.vcxproj -> C:\Users\-\source\repos\3D-ModelViewer\x64\Debug\3D-ModelViewer.exe
+﻿  Camera.cpp
+  Main.cpp
+  Mesh.cpp
+  Shader.cpp
+  Texture.cpp
+  Transform.cpp
+  Viewport.cpp
+  Window.cpp
+C:\Users\nikla\source\repos\3D-ModelViewer\src\Viewport.cpp(115,38): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  Generating Code...
+  glad.c
+LINK : warning LNK4098: defaultlib 'MSVCRT' conflicts with use of other libs; use /NODEFAULTLIB:library
+  3D-ModelViewer.vcxproj -> C:\Users\nikla\source\repos\3D-ModelViewer\x64\Debug\3D-ModelViewer.exe
   0 Datei(en) kopiert
