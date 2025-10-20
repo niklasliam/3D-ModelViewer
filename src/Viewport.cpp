@@ -75,14 +75,30 @@ int CViewport::Run(void)
     if (m_pMesh != nullptr) m_pMesh->Initialize();
     
     m_pLightShader = nullptr;
-    m_pLightShader = new CShader();
-    m_pLightShader->LoadFromFiles("../shaders/light.vert", "../shaders/light.frag");
-    m_pLightShader->Initialize();
+    if (m_pLightShader == nullptr) m_pLightShader = new CShader();
+    if (m_pLightShader != nullptr) m_pLightShader->LoadFromFiles("../shaders/light.vert", "../shaders/light.frag");
+    if (m_pLightShader != nullptr) m_pLightShader->Initialize();
 
     m_pLightCube = nullptr;
-    m_pLightCube = new CMesh();
-    m_pLightCube->CreateLightCube();
+   if (m_pLightCube == nullptr) m_pLightCube = new CMesh();
+   if (m_pLightCube != nullptr) m_pLightCube->CreateLightCube();
     
+   m_pSkyBoxShader = nullptr;
+   if (m_pSkyBoxShader == nullptr) m_pSkyBoxShader = new CShader();
+   if (m_pSkyBoxShader != nullptr)
+   {
+       if (!m_pSkyBoxShader->LoadFromFiles("../shaders/skybox.vert", "../shaders/skybox.frag"))
+       {
+           std::cerr << "ERROR: Couldn't load sky shader data!" << std::endl;
+           return -3;
+       }
+       m_pSkyBoxShader->Initialize();
+   }
+
+   m_pSkybox = nullptr;
+   if (m_pSkybox == nullptr) m_pSkybox = new CSkyBox();
+   if (m_pSkybox != nullptr) m_pSkybox->Initialize();
+
     m_pTexture = nullptr;
     if (m_pTexture == nullptr) m_pTexture = new CTexture();
     if (m_pTexture != nullptr) m_pTexture->Initialize();
@@ -138,6 +154,33 @@ int CViewport::Run(void)
         //Clear
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+
+        // --- Skybox / Sky Sphere zeichnen ---
+        if (m_pSkyBoxShader != nullptr && m_pSkybox != nullptr)
+        {
+            glDepthMask(GL_FALSE); // verhindert, dass Sky Depth schreibt
+            glDepthFunc(GL_LEQUAL);
+            m_pSkyBoxShader->Run();
+
+            glm::mat4 view = glm::mat4(glm::mat3(m_pCamera->GetViewMatrix())); // Translation entfernen
+            glm::mat4 projection = glm::perspective(
+                glm::radians(m_pCamera->GetFOV()),
+                (float)m_iScreenWidth / (float)m_iScreenHeight,
+                0.1f,
+                100.0f
+            );
+
+            glUniformMatrix4fv(glGetUniformLocation(m_pSkyBoxShader->GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
+            glUniformMatrix4fv(glGetUniformLocation(m_pSkyBoxShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+
+            
+            m_pSkybox->Run();
+            glDepthFunc(GL_LESS);  
+            glDepthMask(GL_TRUE);
+
+        }
+
+
         if (m_pShader != nullptr) m_pShader->Run();
 
         if (m_pTexture != nullptr) m_pTexture->Run();
@@ -180,7 +223,7 @@ int CViewport::Run(void)
         glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
 
-        if (m_pLightShader != nullptr)
+        if (m_pLightShader != nullptr && m_pLightCube != nullptr)
         {
             m_pLightShader->Run();
             m_pLightCube->RunLightCube();
@@ -250,6 +293,19 @@ int CViewport::Run(void)
     {
         delete m_pLightCube;
         m_pLightCube = nullptr;
+    }
+
+    if (m_pSkybox != nullptr)
+    {
+        m_pSkybox->Finalize();
+        delete m_pSkybox;
+        m_pSkybox = nullptr;
+    }
+
+    if (m_pSkyBoxShader != nullptr)
+    {
+        delete m_pSkyBoxShader;
+        m_pSkyBoxShader = nullptr;
     }
 
     return 0;

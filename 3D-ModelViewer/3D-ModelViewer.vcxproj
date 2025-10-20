@@ -24,6 +24,7 @@
     <ClCompile Include="..\src\Main.cpp" />
     <ClCompile Include="..\src\Mesh.cpp" />
     <ClCompile Include="..\src\Shader.cpp" />
+    <ClCompile Include="..\src\SkyBox.cpp" />
     <ClCompile Include="..\src\Texture.cpp" />
     <ClCompile Include="..\src\Transform.cpp" />
     <ClCompile Include="..\src\Viewport.cpp" />
@@ -33,6 +34,7 @@
     <ClInclude Include="..\includes\Camera.h" />
     <ClInclude Include="..\includes\Mesh.h" />
     <ClInclude Include="..\includes\Shader.h" />
+    <ClInclude Include="..\includes\SkyBox.h" />
     <ClInclude Include="..\includes\stb_image.h" />
     <ClInclude Include="..\includes\Texture.h" />
     <ClInclude Include="..\includes\Transform.h" />
@@ -44,6 +46,8 @@
     <None Include="..\shaders\default.vert" />
     <None Include="..\shaders\light.frag" />
     <None Include="..\shaders\light.vert" />
+    <None Include="..\shaders\skybox.frag" />
+    <None Include="..\shaders\skybox.vert" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>

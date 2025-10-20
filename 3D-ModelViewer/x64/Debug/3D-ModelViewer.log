@@ -1,4 +1,4 @@
 ﻿  Viewport.cpp
-C:\Users\-\source\repos\3D-ModelViewer\src\Viewport.cpp(123,38): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\-\source\repos\3D-ModelViewer\src\Viewport.cpp(139,38): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
   3D-ModelViewer.vcxproj -> C:\Users\-\source\repos\3D-ModelViewer\x64\Debug\3D-ModelViewer.exe
   0 Datei(en) kopiert

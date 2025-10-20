@@ -7,6 +7,7 @@
 #include "Texture.h"
 #include "Transform.h"
 #include "Camera.h"
+#include "SkyBox.h"
 
 #pragma once
 class CViewport
@@ -36,6 +37,8 @@ private:
 	CCamera* m_pCamera = nullptr;
 	CShader* m_pLightShader = nullptr;
 	CMesh* m_pLightCube = nullptr;
+	CSkyBox* m_pSkybox = nullptr;
+	CShader* m_pSkyBoxShader = nullptr;
 	glm::vec3 m_lightPos = glm::vec3(1.2f, 1.0f, 2.0f);
 
 	static void MouseCallback(GLFWwindow* window, double xpos, double ypos);
