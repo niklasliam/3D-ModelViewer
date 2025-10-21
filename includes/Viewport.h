@@ -40,6 +40,7 @@ private:
 	CSkyBox* m_pSkybox = nullptr;
 	CShader* m_pSkyBoxShader = nullptr;
 	glm::vec3 m_lightPos = glm::vec3(1.2f, 1.0f, 2.0f);
+	unsigned int m_iCubemapTexture;
 
 	static void MouseCallback(GLFWwindow* window, double xpos, double ypos);
 	static void FramebufferSizeCallback(GLFWwindow* window, int width, int height);

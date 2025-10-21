@@ -1,8 +1,10 @@
 #version 450 core
 out vec4 FragColor;
+in vec3 TexCoords;
+
+uniform samplerCube skybox;
 
 void main()
 {
-    // Sichtbare Testfarbe (hellblau)
-    FragColor = vec4(0.2, 0.4, 1.0, 1.0);
+    FragColor = texture(skybox, TexCoords);
 }

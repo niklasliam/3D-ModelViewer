@@ -7,6 +7,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+
 /// <summary>
 /// On mouse movement GLFWwindow will automatically call 
 /// the camera to calculate and track movement.
@@ -99,6 +100,18 @@ int CViewport::Run(void)
    if (m_pSkybox == nullptr) m_pSkybox = new CSkyBox();
    if (m_pSkybox != nullptr) m_pSkybox->Initialize();
 
+   std::vector<std::string> faces
+   {
+       "../textures/skybox/right.jpg",
+       "../textures/skybox/left.jpg",
+       "../textures/skybox/top.jpg",
+       "../textures/skybox/bottom.jpg",
+       "../textures/skybox/front.jpg",
+       "../textures/skybox/back.jpg"
+   };
+
+   m_iCubemapTexture = loadCubemap(faces);
+
     m_pTexture = nullptr;
     if (m_pTexture == nullptr) m_pTexture = new CTexture();
     if (m_pTexture != nullptr) m_pTexture->Initialize();
@@ -173,6 +186,10 @@ int CViewport::Run(void)
             glUniformMatrix4fv(glGetUniformLocation(m_pSkyBoxShader->GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
             glUniformMatrix4fv(glGetUniformLocation(m_pSkyBoxShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
+            // Cubemap Texture binden
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_CUBE_MAP, m_iCubemapTexture);
+            glUniform1i(glGetUniformLocation(m_pSkyBoxShader->GetProgramID(), "skybox"), 0);
             
             m_pSkybox->Run();
             glDepthFunc(GL_LESS);  
@@ -196,7 +213,7 @@ int CViewport::Run(void)
 
             //Set object color
             m_iObjectColor = glGetUniformLocation(m_pShader->GetProgramID(), "objectColor");
-            glUniform3f(m_iObjectColor, 1.0f, 0, 0);
+            glUniform3f(m_iObjectColor, 1, 1, 1);
         }
 
         if (m_pCamera != nullptr) m_pCamera->Run(m_fDeltaTime);
