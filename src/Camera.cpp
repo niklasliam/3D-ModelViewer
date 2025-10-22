@@ -80,7 +80,6 @@ void CCamera::ProcessMouseMovement(float xpos, float ypos)
     m_cameraFront = glm::normalize(front);
 }
 
-
 void CCamera::Finalize()
 {
 
