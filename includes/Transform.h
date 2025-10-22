@@ -18,9 +18,13 @@ public:
 	void Finalize(void);
 
 private:
-	glm::mat4 trans = glm::mat4(0);
-	float width;
-	float height;
+	glm::mat4 m_trans = glm::mat4(0);
+	glm::mat4 m_model = glm::mat4(0);
+	glm::mat4 m_view = glm::mat4(0);
+	glm::mat4 m_projection = glm::mat4(0);
+	int m_iWidth = 0;
+	int m_iHeight = 0;
+	float m_fAspect = 0;
 };
 
 

@@ -17,6 +17,7 @@ public:
 
 private:
 	std::vector<float> m_fVertices;
+	std::vector<float> m_fLightVertices;
 	std::vector<unsigned int> m_iIndices;
 	unsigned int VAO, VBO, EBO;
 	unsigned int lightVAO, lightVBO;

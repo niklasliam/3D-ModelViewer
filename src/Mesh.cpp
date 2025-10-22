@@ -55,8 +55,6 @@ void CMesh::Initialize()
 	};
 
 
-
-
 	//Vertex array object saves the layout
 	glGenVertexArrays(1, &VAO);
 
@@ -72,8 +70,6 @@ void CMesh::Initialize()
 	//Upload the vertex data from RAM to GPU
 	glBufferData(GL_ARRAY_BUFFER, m_fVertices.size() * sizeof(float), m_fVertices.data(), GL_STATIC_DRAW);
 
-	//Upload the indice data from RAM to GPU
-	//glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_iIndices.size() * sizeof(unsigned int), m_iIndices.data(), GL_STATIC_DRAW);
 
 	//Tell OpenGL how to interprete the 8 float values
 
@@ -112,7 +108,7 @@ void CMesh::Run()
 
 void CMesh::CreateLightCube() 
 {
-	float m_fLightVertices[] = 
+	m_fLightVertices = 
 	{
 		-0.5f, -0.5f, -0.5f,
 		 0.5f, -0.5f, -0.5f,
@@ -162,7 +158,7 @@ void CMesh::CreateLightCube()
 
 	glBindVertexArray(lightVAO);
 	glBindBuffer(GL_ARRAY_BUFFER, lightVBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(m_fLightVertices), m_fLightVertices, GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, m_fLightVertices.size() * sizeof(float), m_fLightVertices.data(), GL_STATIC_DRAW);
 
 	// Position
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);

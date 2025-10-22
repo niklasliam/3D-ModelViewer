@@ -23,9 +23,8 @@ void CTexture::Initialize(void)
 
     //Load the image file (and rotate correctly)
     stbi_set_flip_vertically_on_load(true);
-    int width, height, nrChannels;
-    unsigned char* data1 = stbi_load("../textures/container.jpg", &width, &height, &nrChannels, 0);
-    unsigned char* data2 = stbi_load("../textures/awesomeface.png", &width, &height, &nrChannels, 0);
+    data1 = stbi_load("../textures/container.jpg", &width, &height, &nrChannels, 0);
+    data2 = stbi_load("../textures/awesomeface.png", &width, &height, &nrChannels, 0);
 
     glBindTexture(GL_TEXTURE_2D, texture1);
     if (data1)

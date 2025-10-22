@@ -2,7 +2,7 @@
 
 void CSkyBox::Initialize()
 {
-    float skyboxVertices[] = {
+    m_fSkyboxVertices = {
         // Positions (6 faces * 2 triangles * 3 vertices)
         -1.0f,  1.0f, -1.0f,
         -1.0f, -1.0f, -1.0f,
@@ -47,12 +47,12 @@ void CSkyBox::Initialize()
          1.0f, -1.0f,  1.0f
     };
 
-    glGenVertexArrays(1, &m_VAO);
-    glGenBuffers(1, &m_VBO);
-    glBindVertexArray(m_VAO);
+    glGenVertexArrays(1, &m_iVAO);
+    glGenBuffers(1, &m_iVBO);
+    glBindVertexArray(m_iVAO);
 
-    glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(skyboxVertices), &skyboxVertices, GL_STATIC_DRAW);
+    glBindBuffer(GL_ARRAY_BUFFER, m_iVBO);
+    glBufferData(GL_ARRAY_BUFFER, m_fSkyboxVertices.size() * sizeof(float), m_fSkyboxVertices.data(), GL_STATIC_DRAW);
 
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
@@ -61,13 +61,13 @@ void CSkyBox::Initialize()
 
 void CSkyBox::Run()
 {
-    glBindVertexArray(m_VAO);
+    glBindVertexArray(m_iVAO);
     glDrawArrays(GL_TRIANGLES, 0, 36);
     glBindVertexArray(0);
 }
 
 void CSkyBox::Finalize()
 {
-    glDeleteVertexArrays(1, &m_VAO);
-    glDeleteBuffers(1, &m_VBO);
+    glDeleteVertexArrays(1, &m_iVAO);
+    glDeleteBuffers(1, &m_iVBO);
 }

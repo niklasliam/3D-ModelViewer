@@ -17,8 +17,9 @@ public:
 	void Finalize(void);
 
 private:
-	unsigned int m_VAO = 0;
-	unsigned int m_VBO = 0;
+	unsigned int m_iVAO = 0;
+	unsigned int m_iVBO = 0;
+	std::vector<float> m_fSkyboxVertices;
 };
 
 
