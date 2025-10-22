@@ -14,14 +14,16 @@ public:
 	unsigned int LoadSkybox();
 
 private:
-	unsigned int texture1 = 0; 
-	unsigned int texture2 = 0;
-	unsigned int texture3;
-	int width = 0;
-	int height = 0;
-	int nrChannels = 0;
-	unsigned char* data1;
-	unsigned char* data2;
+	unsigned int m_iFirstTexture = 0; 
+	unsigned int m_iSecondTexture = 0;
+	unsigned int m_iSkyboxTexture = 0;
+	int m_iWidth = 0;
+	int m_iHeight = 0;
+	int m_iChannels = 0;
+	unsigned char* m_cFirstTextureData;
+	unsigned char* m_cSecondTextureData;
+	unsigned char* m_cSkyboxTextureData;
+	std::vector<std::string> m_faces;
 };
 
 
