@@ -67,11 +67,20 @@ void CTexture::Run(void)
     glBindTexture(GL_TEXTURE_2D, texture2);
 }
 
-unsigned int loadCubemap(std::vector<std::string> faces)
+unsigned int CTexture::LoadSkybox()
 {
-    unsigned int textureID;
-    glGenTextures(1, &textureID);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, textureID);
+    std::vector<std::string> faces
+    {
+        "../textures/skybox/right.jpg",
+        "../textures/skybox/left.jpg",
+        "../textures/skybox/top.jpg",
+        "../textures/skybox/bottom.jpg",
+        "../textures/skybox/front.jpg",
+        "../textures/skybox/back.jpg"
+    };
+
+    glGenTextures(1, &texture3);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, texture3);
 
     int width, height, nrChannels;
     for (unsigned int i = 0; i < faces.size(); i++)
@@ -98,11 +107,12 @@ unsigned int loadCubemap(std::vector<std::string> faces)
     glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_CUBE_MAP, GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
 
-    return textureID;
+    return texture3;
 }
 
 void CTexture::Finalize(void)
 {
     glDeleteTextures(1, &texture1);
     glDeleteTextures(1, &texture2);
+    glDeleteTextures(1, &texture3);
 }

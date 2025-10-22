@@ -100,22 +100,13 @@ int CViewport::Run(void)
    if (m_pSkybox == nullptr) m_pSkybox = new CSkyBox();
    if (m_pSkybox != nullptr) m_pSkybox->Initialize();
 
-   std::vector<std::string> faces
-   {
-       "../textures/skybox/right.jpg",
-       "../textures/skybox/left.jpg",
-       "../textures/skybox/top.jpg",
-       "../textures/skybox/bottom.jpg",
-       "../textures/skybox/front.jpg",
-       "../textures/skybox/back.jpg"
-   };
+   m_pTexture = nullptr;
+   if (m_pTexture == nullptr) m_pTexture = new CTexture();
 
-   m_iCubemapTexture = loadCubemap(faces);
+   if(m_pTexture != nullptr) m_iCubemapTexture = m_pTexture->LoadSkybox();
 
-    m_pTexture = nullptr;
-    if (m_pTexture == nullptr) m_pTexture = new CTexture();
-    if (m_pTexture != nullptr) m_pTexture->Initialize();
-
+   if (m_pTexture != nullptr) m_pTexture->Initialize();
+ 
     m_pTransform = nullptr;
     if (m_pTransform == nullptr) m_pTransform = new CTransform();
     if (m_pTransform != nullptr) m_pTransform->Initialize();
