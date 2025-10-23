@@ -7,13 +7,15 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include <vector>
+#include "Shader.h"
+#include "Camera.h"
 
 #pragma once
 class CSkyBox
 {
 public:
 	void Initialize(void);
-	void Run(void);
+	void Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture, int screenWidth, int screenHeight);
 	void Finalize(void);
 
 private:

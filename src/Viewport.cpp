@@ -98,13 +98,13 @@ int CViewport::Run(void)
    m_pTexture = nullptr;
    if (m_pTexture == nullptr) m_pTexture = new CTexture();
 
-   if(m_pTexture != nullptr) m_iCubemapTexture = m_pTexture->LoadSkybox();
+   if(m_pTexture != nullptr) m_iSkyboxTexture = m_pTexture->LoadSkybox();
 
    if (m_pTexture != nullptr) m_pTexture->Initialize();
  
-    m_pTransform = nullptr;
-    if (m_pTransform == nullptr) m_pTransform = new CTransform();
-    if (m_pTransform != nullptr) m_pTransform->Initialize();
+   m_pTransform = nullptr;
+   if (m_pTransform == nullptr) m_pTransform = new CTransform();
+   if (m_pTransform != nullptr) m_pTransform->Initialize();
 
     //Get window object
     GLFWwindow* pGLFWWindow = nullptr;
@@ -147,40 +147,14 @@ int CViewport::Run(void)
         //Close program with ESC
         if (glfwGetKey(pGLFWWindow, GLFW_KEY_ESCAPE) == GLFW_PRESS) Finalize();
 
-        //Background color
-        //glClearColor(0.75f, 0.0f, 1.0f, 1.0f);
-
         //Clear
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 
-        // --- Skybox / Sky Sphere zeichnen ---
+        //Draw Skybox
         if (m_pSkyBoxShader != nullptr && m_pSkybox != nullptr)
-        {
-            glDepthMask(GL_FALSE); // verhindert, dass Sky Depth schreibt
-            glDepthFunc(GL_LEQUAL);
-            m_pSkyBoxShader->Run();
-
-            glm::mat4 view = glm::mat4(glm::mat3(m_pCamera->GetViewMatrix())); // Translation entfernen
-            glm::mat4 projection = glm::perspective(
-                glm::radians(m_pCamera->GetFOV()),
-                (float)m_iScreenWidth / (float)m_iScreenHeight,
-                0.1f,
-                100.0f
-            );
-
-            glUniformMatrix4fv(glGetUniformLocation(m_pSkyBoxShader->GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
-            glUniformMatrix4fv(glGetUniformLocation(m_pSkyBoxShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
-
-            // Cubemap Texture binden
-            glActiveTexture(GL_TEXTURE0);
-            glBindTexture(GL_TEXTURE_CUBE_MAP, m_iCubemapTexture);
-            glUniform1i(glGetUniformLocation(m_pSkyBoxShader->GetProgramID(), "skybox"), 0);
-            
-            m_pSkybox->Run();
-            glDepthFunc(GL_LESS);  
-            glDepthMask(GL_TRUE);
-
+        {         
+            m_pSkybox->Run(*m_pSkyBoxShader, *m_pCamera, m_iSkyboxTexture, m_iScreenWidth, m_iScreenHeight);
         }
 
 
@@ -211,14 +185,6 @@ int CViewport::Run(void)
         if (m_pMesh != nullptr) m_pMesh->Run();
         glUseProgram(m_pShader->GetProgramID());
 
-        // Matrizen
-        glm::mat4 model = glm::mat4(1.0f);
-        glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
-        glm::mat4 view = m_pCamera->GetViewMatrix();
-        glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
-        glm::mat4 projection = glm::perspective(glm::radians(m_pCamera->GetFOV()), (float)m_iScreenWidth / m_iScreenHeight, 0.1f, 100.0f);
-        glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
-
 
         if (m_pLight != nullptr) m_pLight->Run(*m_pShader, *m_pCamera, m_iScreenWidth, m_iScreenHeight);
 
@@ -226,7 +192,18 @@ int CViewport::Run(void)
         //Background drawing (no buffering)
         glfwSwapBuffers(pGLFWWindow);
     }
+    return 0;
+}
 
+int CViewport::Finalize(void)
+{
+    //Terminate GLFW and close window
+    if (m_pWindow != nullptr) m_pWindow->Finalize();
+    if (m_pWindow != nullptr)
+    {
+        delete m_pWindow;
+        m_pWindow = nullptr;
+    }
     if (m_pCamera != nullptr)
     {
         delete m_pCamera;
@@ -239,7 +216,6 @@ int CViewport::Run(void)
         m_pTransform = nullptr;
     }
 
-    //Clean up (delete GPU objects)
     if (m_pTexture != nullptr) m_pTexture->Finalize();
     if (m_pTexture != nullptr)
     {
@@ -279,19 +255,6 @@ int CViewport::Run(void)
     {
         delete m_pSkyBoxShader;
         m_pSkyBoxShader = nullptr;
-    }
-
-    return 0;
-}
-
-int CViewport::Finalize(void)
-{
-    //Terminate GLFW and close window
-    if (m_pWindow != nullptr) m_pWindow->Finalize();
-    if (m_pWindow != nullptr)
-    {
-        delete m_pWindow;
-        m_pWindow = nullptr;
     }
 	return 0;
 }

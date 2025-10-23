@@ -17,8 +17,8 @@ public:
 	void Initialize(void);
 	int Run(void);
 	int Finalize(void);
+	CCamera* GetCamera() const { return m_pCamera; }
 
-	CCamera* GetCamera() { return m_pCamera; }
 private:
 	bool m_bIsRunning = false;
 	int m_iCheck = 0;
@@ -39,8 +39,7 @@ private:
 	CSkyBox* m_pSkybox = nullptr;
 	CShader* m_pSkyBoxShader = nullptr;
 	CLight* m_pLight = nullptr;
-	glm::vec3 m_lightPos = glm::vec3(1.2f, 1.0f, 2.0f);
-	unsigned int m_iCubemapTexture;
+	unsigned int m_iSkyboxTexture;
 
 	static void MouseCallback(GLFWwindow* window, double xpos, double ypos);
 	static void FramebufferSizeCallback(GLFWwindow* window, int width, int height);
