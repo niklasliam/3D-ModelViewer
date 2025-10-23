@@ -8,6 +8,7 @@
 #include "Transform.h"
 #include "Camera.h"
 #include "SkyBox.h"
+#include "Light.h"
 
 #pragma once
 class CViewport
@@ -35,10 +36,9 @@ private:
 	CTexture* m_pTexture = nullptr;
 	CTransform* m_pTransform = nullptr;
 	CCamera* m_pCamera = nullptr;
-	CShader* m_pLightShader = nullptr;
-	CMesh* m_pLightCube = nullptr;
 	CSkyBox* m_pSkybox = nullptr;
 	CShader* m_pSkyBoxShader = nullptr;
+	CLight* m_pLight = nullptr;
 	glm::vec3 m_lightPos = glm::vec3(1.2f, 1.0f, 2.0f);
 	unsigned int m_iCubemapTexture;
 

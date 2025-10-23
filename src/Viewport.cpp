@@ -75,14 +75,9 @@ int CViewport::Run(void)
     if (m_pMesh == nullptr) m_pMesh = new CMesh();
     if (m_pMesh != nullptr) m_pMesh->Initialize();
     
-    m_pLightShader = nullptr;
-    if (m_pLightShader == nullptr) m_pLightShader = new CShader();
-    if (m_pLightShader != nullptr) m_pLightShader->LoadFromFiles("../shaders/light.vert", "../shaders/light.frag");
-    if (m_pLightShader != nullptr) m_pLightShader->Initialize();
-
-    m_pLightCube = nullptr;
-   if (m_pLightCube == nullptr) m_pLightCube = new CMesh();
-   if (m_pLightCube != nullptr) m_pLightCube->CreateLightCube();
+    m_pLight = nullptr;
+    if (m_pLight == nullptr) m_pLight = new CLight();
+    if (m_pLight != nullptr) m_pLight->Initialize();
     
    m_pSkyBoxShader = nullptr;
    if (m_pSkyBoxShader == nullptr) m_pSkyBoxShader = new CShader();
@@ -216,12 +211,6 @@ int CViewport::Run(void)
         if (m_pMesh != nullptr) m_pMesh->Run();
         glUseProgram(m_pShader->GetProgramID());
 
-        // Lichtparameter
-        glUniform3fv(glGetUniformLocation(m_pShader->GetProgramID(), "lightPos"), 1, glm::value_ptr(m_lightPos));
-        glUniform3fv(glGetUniformLocation(m_pShader->GetProgramID(), "viewPos"), 1, glm::value_ptr(m_pCamera->GetPosition()));
-        glUniform3f(glGetUniformLocation(m_pShader->GetProgramID(), "lightColor"), 1.0f, 1.0f, 1.0f);
-
-
         // Matrizen
         glm::mat4 model = glm::mat4(1.0f);
         glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
@@ -231,26 +220,7 @@ int CViewport::Run(void)
         glUniformMatrix4fv(glGetUniformLocation(m_pShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
 
-        if (m_pLightShader != nullptr && m_pLightCube != nullptr)
-        {
-            m_pLightShader->Run();
-            m_pLightCube->RunLightCube();
-
-            glm::mat4 model = glm::mat4(1.0f);
-            model = glm::translate(model, m_lightPos);
-            model = glm::scale(model, glm::vec3(0.2f)); // kleiner Würfel
-
-            glm::mat4 view = m_pCamera->GetViewMatrix();
-            glm::mat4 projection = glm::perspective(glm::radians(m_pCamera->GetFOV()),
-                (float)m_iScreenWidth / m_iScreenHeight,
-                0.1f, 100.0f);
-
-            glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
-            glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
-            glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
-
-            m_pLightCube->Run();
-        }
+        if (m_pLight != nullptr) m_pLight->Run(*m_pShader, *m_pCamera, m_iScreenWidth, m_iScreenHeight);
 
 
         //Background drawing (no buffering)
@@ -291,16 +261,11 @@ int CViewport::Run(void)
         m_pShader = nullptr;
     }
 
-    if (m_pLightShader != nullptr)
+    if (m_pLight != nullptr)
     {
-        delete m_pLightShader;
-        m_pLightShader = nullptr;
-    }
-
-    if (m_pLightCube != nullptr)
-    {
-        delete m_pLightCube;
-        m_pLightCube = nullptr;
+        m_pLight->Finalize();
+        delete m_pLight;
+        m_pLight = nullptr;
     }
 
     if (m_pSkybox != nullptr)

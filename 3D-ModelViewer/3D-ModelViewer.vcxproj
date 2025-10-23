@@ -21,6 +21,7 @@
   <ItemGroup>
     <ClCompile Include="..\src\Camera.cpp" />
     <ClCompile Include="..\src\glad.c" />
+    <ClCompile Include="..\src\Light.cpp" />
     <ClCompile Include="..\src\Main.cpp" />
     <ClCompile Include="..\src\Mesh.cpp" />
     <ClCompile Include="..\src\Shader.cpp" />
@@ -32,6 +33,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\includes\Camera.h" />
+    <ClInclude Include="..\includes\Light.h" />
     <ClInclude Include="..\includes\Mesh.h" />
     <ClInclude Include="..\includes\Shader.h" />
     <ClInclude Include="..\includes\SkyBox.h" />
