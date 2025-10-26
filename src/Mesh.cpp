@@ -1,11 +1,15 @@
 #include "../Mesh.h"
 
+/// <summary>
+/// Initialize the positions, normals, colors and text coordinates
+/// for the main object with the VAO and VBO.
+/// </summary>
 void CMesh::Initialize()
 {
 	//Every vertex consists of 11 floats
 	m_fVertices = {
-		// positions          // normals         // colors           // texcoords
-		// Front face
+		//Positions           //Normals           //Colors         //Texcoords
+		//Front face
 		-0.5f, -0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  1.0f,0.0f,0.0f,  0.0f,0.0f,
 		 0.5f, -0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  0.0f,1.0f,0.0f,  1.0f,0.0f,
 		 0.5f,  0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  0.0f,0.0f,1.0f,  1.0f,1.0f,
@@ -13,7 +17,7 @@ void CMesh::Initialize()
 		-0.5f,  0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  1.0f,1.0f,0.0f,  0.0f,1.0f,
 		-0.5f, -0.5f, -0.5f,  0.0f, 0.0f, -1.0f,  1.0f,0.0f,0.0f,  0.0f,0.0f,
 
-		// Back face
+		//Back face
 		-0.5f, -0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f,0.0f,0.0f,  0.0f,0.0f,
 		 0.5f, -0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  0.0f,1.0f,0.0f,  1.0f,0.0f,
 		 0.5f,  0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  0.0f,0.0f,1.0f,  1.0f,1.0f,
@@ -21,7 +25,7 @@ void CMesh::Initialize()
 		-0.5f,  0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f,1.0f,0.0f,  0.0f,1.0f,
 		-0.5f, -0.5f,  0.5f,  0.0f, 0.0f, 1.0f,  1.0f,0.0f,0.0f,  0.0f,0.0f,
 
-		// Left face
+		//Left face
 		-0.5f,  0.5f,  0.5f, -1.0f,0.0f,0.0f,  1.0f,1.0f,0.0f,  1.0f,0.0f,
 		-0.5f,  0.5f, -0.5f, -1.0f,0.0f,0.0f,  0.0f,1.0f,1.0f,  1.0f,1.0f,
 		-0.5f, -0.5f, -0.5f, -1.0f,0.0f,0.0f,  1.0f,0.0f,1.0f,  0.0f,1.0f,
@@ -29,7 +33,7 @@ void CMesh::Initialize()
 		-0.5f, -0.5f,  0.5f, -1.0f,0.0f,0.0f,  1.0f,0.5f,0.2f,  0.0f,0.0f,
 		-0.5f,  0.5f,  0.5f, -1.0f,0.0f,0.0f,  1.0f,0.5f,0.2f,  1.0f,0.0f,
 
-		// Right face
+		//Right face
 		 0.5f,  0.5f,  0.5f, 1.0f,0.0f,0.0f,  0.2f,0.5f,1.0f,  1.0f,0.0f,
 		 0.5f,  0.5f, -0.5f, 1.0f,0.0f,0.0f,  0.8f,0.3f,1.0f,  1.0f,1.0f,
 		 0.5f, -0.5f, -0.5f, 1.0f,0.0f,0.0f,  0.6f,0.4f,0.7f,  0.0f,1.0f,
@@ -37,7 +41,7 @@ void CMesh::Initialize()
 		 0.5f, -0.5f,  0.5f, 1.0f,0.0f,0.0f,  0.3f,0.2f,1.0f,  0.0f,0.0f,
 		 0.5f,  0.5f,  0.5f, 1.0f,0.0f,0.0f,  0.3f,0.2f,1.0f,  1.0f,0.0f,
 
-		 // Bottom face
+		 //Bottom face
 		 -0.5f, -0.5f, -0.5f, 0.0f,-1.0f,0.0f,  0.5f,0.1f,0.7f,  0.0f,1.0f,
 		  0.5f, -0.5f, -0.5f, 0.0f,-1.0f,0.0f,  0.7f,0.3f,0.5f,  1.0f,1.0f,
 		  0.5f, -0.5f,  0.5f, 0.0f,-1.0f,0.0f,  0.8f,0.4f,0.3f,  1.0f,0.0f,
@@ -45,7 +49,7 @@ void CMesh::Initialize()
 		 -0.5f, -0.5f,  0.5f, 0.0f,-1.0f,0.0f,  0.3f,0.7f,0.6f,  0.0f,0.0f,
 		 -0.5f, -0.5f, -0.5f, 0.0f,-1.0f,0.0f,  0.3f,0.7f,0.6f,  0.0f,1.0f,
 
-		 // Top face
+		 //Top face
 		 -0.5f,  0.5f, -0.5f, 0.0f,1.0f,0.0f,  0.1f,1.0f,0.3f,  0.0f,1.0f,
 		  0.5f,  0.5f, -0.5f, 0.0f,1.0f,0.0f,  0.2f,0.8f,0.4f,  1.0f,1.0f,
 		  0.5f,  0.5f,  0.5f, 0.0f,1.0f,0.0f,  0.4f,0.6f,0.9f,  1.0f,0.0f,
@@ -56,16 +60,16 @@ void CMesh::Initialize()
 
 
 	//Vertex array object saves the layout
-	glGenVertexArrays(1, &VAO);
+	glGenVertexArrays(1, &m_iVAO);
 
 	//Vertex buffer object saves the vertex data
-	glGenBuffers(1, &VBO);
+	glGenBuffers(1, &m_iVBO);
 
 	//Activate the VAO
-	glBindVertexArray(VAO);
+	glBindVertexArray(m_iVAO);
 
 	//Bind the VBO data 
-	glBindBuffer(GL_ARRAY_BUFFER, VBO);
+	glBindBuffer(GL_ARRAY_BUFFER, m_iVBO);
 
 	//Upload the vertex data from RAM to GPU
 	glBufferData(GL_ARRAY_BUFFER, m_fVertices.size() * sizeof(float), m_fVertices.data(), GL_STATIC_DRAW);
@@ -94,10 +98,11 @@ void CMesh::Initialize()
 	glBindVertexArray(0);
 }
 
+//Render the configured main object
 void CMesh::Run()
 {
 	//Activate VAO
-	glBindVertexArray(VAO);
+	glBindVertexArray(m_iVAO);
 
 	//Draw the triangles
 	glDrawArrays(GL_TRIANGLES, 0, 36);
@@ -106,10 +111,15 @@ void CMesh::Run()
 	glBindVertexArray(0);
 }
 
+/// <summary>
+/// Initialize the positions for the 
+/// light cube with the VAO and VBO.
+/// </summary>
 void CMesh::CreateLightCube() 
 {
 	m_fLightVertices = 
 	{
+		//Position
 		-0.5f, -0.5f, -0.5f,
 		 0.5f, -0.5f, -0.5f,
 		 0.5f,  0.5f, -0.5f,
@@ -153,32 +163,46 @@ void CMesh::CreateLightCube()
 		-0.5f,  0.5f, -0.5f
 	};
 
-	glGenVertexArrays(1, &lightVAO);
-	glGenBuffers(1, &lightVBO);
+	//Vertex array object saves the layout
+	glGenVertexArrays(1, &m_iLightVAO);
+	//Vertex buffer object saves the vertex data
+	glGenBuffers(1, &m_iLightVBO);
 
-	glBindVertexArray(lightVAO);
-	glBindBuffer(GL_ARRAY_BUFFER, lightVBO);
+	//Activate the VAO
+	glBindVertexArray(m_iLightVAO);
+	//Bind the VBO data 
+	glBindBuffer(GL_ARRAY_BUFFER, m_iLightVBO);
+	//Upload the vertex data from RAM to GPU
 	glBufferData(GL_ARRAY_BUFFER, m_fLightVertices.size() * sizeof(float), m_fLightVertices.data(), GL_STATIC_DRAW);
 
 	// Position
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);
 
+	//Unbind
 	glBindVertexArray(0);
 }
 
+/// <summary>
+/// To render the light cube.
+/// </summary>
 void CMesh::RunLightCube()
 {
-	glBindVertexArray(lightVAO);
+	//Activate light cube VAO
+	glBindVertexArray(m_iLightVAO);
+	//Draw the 36 vertices
 	glDrawArrays(GL_TRIANGLES, 0, 36);
+	//Unbind
 	glBindVertexArray(0);
 }
 
+/// <summary>
+/// Delete all GPU objects
+/// </summary>
 void CMesh::Finalize()
 {
-	//Delete all GPU objects
-	glDeleteVertexArrays(1, &VAO);
-	glDeleteBuffers(1, &VBO);
-	glDeleteVertexArrays(1, &lightVAO);
-	glDeleteBuffers(1, &lightVBO);
+	glDeleteVertexArrays(1, &m_iVAO);
+	glDeleteBuffers(1, &m_iVBO);
+	glDeleteVertexArrays(1, &m_iLightVAO);
+	glDeleteBuffers(1, &m_iLightVBO);
 }

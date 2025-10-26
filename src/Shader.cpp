@@ -2,101 +2,125 @@
 #include <fstream>
 #include <sstream>
 
+/// <summary>
+///  Create and link the shader program,
+///  using the fragment and vertex shader.
+/// </summary>
 void CShader::Initialize(void)
 {
-    //Create shader program object
-    m_iShaderProgram = glCreateProgram();
+	//Create shader program object
+	m_iShaderProgram = glCreateProgram();
 
-    //Attach the compiled shaders to the program
-    glAttachShader(m_iShaderProgram, m_iVertexShader);
-    glAttachShader(m_iShaderProgram, m_iFragmentShader);
+	//Attach the compiled shaders to the program
+	glAttachShader(m_iShaderProgram, m_iVertexShader);
+	glAttachShader(m_iShaderProgram, m_iFragmentShader);
 
-    //Link the shader program
-    glLinkProgram(m_iShaderProgram);
+	//Link the shader program
+	glLinkProgram(m_iShaderProgram);
 
-    //Check if linking was successfull and if it wasn't, give error
-    glGetProgramiv(m_iShaderProgram, GL_LINK_STATUS, &m_iSuccess);
-    if (!m_iSuccess) 
-    {
-        glGetProgramInfoLog(m_iShaderProgram, 512, nullptr, m_cInfoLog);
-        std::cerr << "ERROR: Linking Shader failed:\n" << m_cInfoLog << std::endl;
-    }
+	//Check if linking was successfull and if it wasn't, give error
+	glGetProgramiv(m_iShaderProgram, GL_LINK_STATUS, &m_iSuccess);
+	if (!m_iSuccess)
+	{
+		glGetProgramInfoLog(m_iShaderProgram, 512, nullptr, m_cInfoLog);
+		std::cerr << "ERROR: Linking Shader failed:\n" << m_cInfoLog << std::endl;
+	}
 }
 
-
+/// <summary>
+/// Activate the shader program, to use it for rendering.
+/// </summary>
 void CShader::Run(void)
 {
-    //Activate the shader program
-    glUseProgram(m_iShaderProgram);
+	//
+	glUseProgram(m_iShaderProgram);
 }
 
-//To be able to load the Text file
+/// <summary>
+/// To be able to load the Text file
+/// </summary>
+/// <param name="path">Take the file path</param>
+/// <returns>The contains of the file as string</returns>
 std::string CShader::LoadFile(const std::string& path)
 {
-    std::ifstream file(path);
-    std::stringstream buffer;
-    buffer << file.rdbuf();
-    return buffer.str();
+	//Try to access file through path
+	std::ifstream file(path);
+	//Create a stringstream buffer
+	std::stringstream buffer;
+	//Read all of the content
+	buffer << file.rdbuf();
+	//Transform all of the content into string and return 
+	return buffer.str();
 }
 
-   
-    bool CShader::LoadFromFiles(const std::string & vertexPath, const std::string & fragmentPath)
-    {
-        //Load fragment and vertex files and convert them to conts chars* for OpenGL
-        std::string vertexCode = LoadFile(vertexPath);
-        std::string fragmentCode = LoadFile(fragmentPath);
+/// <summary>
+///  Load, compile and validate the fragment and vertex shader.
+/// </summary>
+/// <param name="vertexPath">Path of the vertex shader file</param>
+/// <param name="fragmentPath">Path of the fragment shader file</param>
+/// <returns></returns>
+bool CShader::LoadFromFiles(const std::string& vertexPath, const std::string& fragmentPath)
+{
+	//Load fragment and vertex files and convert them to conts chars* for OpenGL
+	std::string vertexCode = LoadFile(vertexPath);
+	std::string fragmentCode = LoadFile(fragmentPath);
 
-        const char* vShaderCode = vertexCode.c_str();
-        const char* fShaderCode = fragmentCode.c_str();
+	const char* vShaderCode = vertexCode.c_str();
+	const char* fShaderCode = fragmentCode.c_str();
 
-        //Create vertex shader
-        m_iVertexShader = glCreateShader(GL_VERTEX_SHADER);
+	//Create vertex shader
+	m_iVertexShader = glCreateShader(GL_VERTEX_SHADER);
 
-        //Load code into shader
-        glShaderSource(m_iVertexShader, 1, &vShaderCode, nullptr);
+	//Load code into shader
+	glShaderSource(m_iVertexShader, 1, &vShaderCode, nullptr);
 
-        //Compile on GPU
-        glCompileShader(m_iVertexShader);
+	//Compile on GPU
+	glCompileShader(m_iVertexShader);
 
-        //Check if shader was compiled successfully
-        glGetShaderiv(m_iVertexShader, GL_COMPILE_STATUS, &m_iSuccess);
-        if (!m_iSuccess) {
-            glGetShaderInfoLog(m_iVertexShader, 512, nullptr, m_cInfoLog);
-            std::cerr << "ERROR: Vertex Shader Compile Failed:\n" << m_cInfoLog << std::endl;
-            return false;
-        }
+	//Check if shader was compiled successfully
+	glGetShaderiv(m_iVertexShader, GL_COMPILE_STATUS, &m_iSuccess);
+	if (!m_iSuccess) {
+		glGetShaderInfoLog(m_iVertexShader, 512, nullptr, m_cInfoLog);
+		std::cerr << "ERROR: Vertex Shader Compile Failed:\n" << m_cInfoLog << std::endl;
+		return false;
+	}
 
-        //Create fragment shader
-        m_iFragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+	//Create fragment shader
+	m_iFragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 
-        //Load code into shader
-        glShaderSource(m_iFragmentShader, 1, &fShaderCode, nullptr);
+	//Load code into shader
+	glShaderSource(m_iFragmentShader, 1, &fShaderCode, nullptr);
 
-        //Compile on GPU
-        glCompileShader(m_iFragmentShader);
+	//Compile on GPU
+	glCompileShader(m_iFragmentShader);
 
-        //Check if shader was compiled successfully
-        glGetShaderiv(m_iFragmentShader, GL_COMPILE_STATUS, &m_iSuccess);
-        if (!m_iSuccess) {
-            glGetShaderInfoLog(m_iFragmentShader, 512, nullptr, m_cInfoLog);
-            std::cerr << "ERROR: Fragment Shader Compile Failed:\n" << m_cInfoLog << std::endl;
-            return false;
-        }
+	//Check if shader was compiled successfully
+	glGetShaderiv(m_iFragmentShader, GL_COMPILE_STATUS, &m_iSuccess);
+	if (!m_iSuccess) {
+		glGetShaderInfoLog(m_iFragmentShader, 512, nullptr, m_cInfoLog);
+		std::cerr << "ERROR: Fragment Shader Compile Failed:\n" << m_cInfoLog << std::endl;
+		return false;
+	}
 
-        return true;
-    }
+	return true;
+}
 
-
+/// <summary>
+/// Delete the created shader objects and shader program
+/// </summary>
 void CShader::Finalize(void)
 {
-    //Delete the created shader objects and shader program
-    glDeleteShader(m_iVertexShader);
-    glDeleteShader(m_iFragmentShader);
-    glDeleteProgram(m_iShaderProgram);
+
+	glDeleteShader(m_iVertexShader);
+	glDeleteShader(m_iFragmentShader);
+	glDeleteProgram(m_iShaderProgram);
 }
 
+/// <summary>
+/// Return ID of the shader program.
+/// </summary>
+/// <returns>Shader shader program ID</returns>
 unsigned int CShader::GetProgramID() const
 {
-    //Return ID of shader program
-    return m_iShaderProgram;
+	return m_iShaderProgram;
 }

@@ -3,5 +3,6 @@ out vec4 FragColor;
 
 void main()
 {
-    FragColor = vec4(1.0); // Weiﬂ oder Farbe der Lampe
+//White color for light
+    FragColor = vec4(1.0);
 }
