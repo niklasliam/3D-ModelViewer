@@ -1,56 +1,82 @@
 #include "../Light.h"
 
+/// <summary>
+/// Initiate the light source and light cube.
+/// </summary>
 void CLight::Initialize()
 {
-    // Light Shader
+    //Light shader
     m_pLightShader = new CShader();
     m_pLightShader->LoadFromFiles("../shaders/light.vert", "../shaders/light.frag");
     m_pLightShader->Initialize();
 
-    // Light Cube Mesh
+    //Light cube mesh
     m_pLightCube = new CMesh();
     m_pLightCube->CreateLightCube();
 }
 
+/// <summary>
+/// Render light object and update light data.
+/// </summary>
+/// <param name="mainShader">Reference for active main shader</param>
+/// <param name="camera">Camera reference to calculate view and projection matrix</param>
+/// <param name="screenWidth">Reference for the width of the screen</param>
+/// <param name="screenHeight">Reference for the height of the screen</param>
 void CLight::Run(CShader& mainShader, CCamera& camera, int screenWidth, int screenHeight)
 {
-    // ---- Main Shader Light Uniforms ----
+    //Activate main shader, that renders model
     glUseProgram(mainShader.GetProgramID());
 
+    //Give light position to main shader
     glUniform3fv(glGetUniformLocation(mainShader.GetProgramID(), "lightPos"), 1, glm::value_ptr(m_LightPos));
+    //Give view(camera) position to main shader
     glUniform3fv(glGetUniformLocation(mainShader.GetProgramID(), "viewPos"), 1, glm::value_ptr(camera.GetPosition()));
+    //Give light color to main shader
     glUniform3f(glGetUniformLocation(mainShader.GetProgramID(), "lightColor"), 1.0f, 1.0f, 1.0f);
 
+    //Initialize model matrix and pass it on to main shader
     glm::mat4 model = glm::mat4(1.0f);
     glUniformMatrix4fv(glGetUniformLocation(mainShader.GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
 
+    //Initialize view matrix and pass it on to main shader
     glm::mat4 view = camera.GetViewMatrix();
     glUniformMatrix4fv(glGetUniformLocation(mainShader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
 
+    //Initialize projection matrix and pass it on to main shader
     glm::mat4 projection = glm::perspective(glm::radians(camera.GetFOV()),
         (float)screenWidth / screenHeight, 0.1f, 100.0f);
     glUniformMatrix4fv(glGetUniformLocation(mainShader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
-
-    // ---- Light Cube Rendering ----
+    //Activate light shader
     m_pLightShader->Run();
+    //Draw light cube
     m_pLightCube->RunLightCube();
 
+    //Reset model
     model = glm::mat4(1.0f);
+    //Shift model to postion of light source
     model = glm::translate(model, m_LightPos);
+    //Scale model smaller
     model = glm::scale(model, glm::vec3(0.2f));
 
+    //Get view and projection matrix of camera again
     view = camera.GetViewMatrix();
     projection = glm::perspective(glm::radians(camera.GetFOV()),
         (float)screenWidth / screenHeight, 0.1f, 100.0f);
 
+    //Pass on matrixes to light shader
     glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
     glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
     glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
+    //Draw light cube with current light shader 
     m_pLightCube->Run();
 }
 
+/// <summary>
+/// Delete the created objects for light shader 
+/// and light cube, to clean up.
+/// </summary>
 void CLight::Finalize()
 {
     if (m_pLightShader != nullptr)

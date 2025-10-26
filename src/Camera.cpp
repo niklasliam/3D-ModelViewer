@@ -9,7 +9,10 @@ void CCamera::Initialize(GLFWwindow* window)
     m_window = window;
 }
 
-
+/// <summary>
+/// Is responsible for the camera movement.
+/// </summary>
+/// <param name="deltaTime">Time in seconds since last frame</param>
 void CCamera::Run(float deltaTime)
 {
     //Make velocity independant from frame rate
@@ -36,6 +39,11 @@ glm::mat4 CCamera::GetViewMatrix() const
 	return m_view;
 }
 
+/// <summary>
+/// Process the given mouse movement, to process mouse rotation.
+/// </summary>
+/// <param name="xpos">Current mouse x-position</param>
+/// <param name="ypos">Current mouse y-position</param>
 void CCamera::ProcessMouseMovement(float xpos, float ypos)
 {
     //First mouse input saves the current position as last position, to deny big jumps

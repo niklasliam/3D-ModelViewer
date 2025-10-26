@@ -18,19 +18,26 @@ void CTransform::Initialize()
 void CTransform::Run(const CShader& shader, const CCamera& camera)
 {
     m_model = glm::mat4(1.0f);
+    //Roatate the object over time
     m_model = glm::rotate(m_model, (float)glfwGetTime() * glm::radians(50.0f), glm::vec3(0.5f, 1.0f, 0.0f));
 
+    //View matrix is calculated by camera
     m_view = camera.GetViewMatrix();
 
+    //Set window size for aspect ratio
     GLFWwindow* win = camera.GetWindow();
     m_iWidth = 800; 
     m_iHeight = 600;
+    //Get current size
     if (win) glfwGetFramebufferSize(win, &m_iWidth, &m_iHeight);
+    //No division by 0
     if (m_iHeight == 0) m_iHeight = 1;
+    //Calculate aspect ratio
     m_fAspect = static_cast<float>(m_iWidth) / static_cast<float>(m_iHeight);
+    //Perspective projection
     m_projection = glm::perspective(glm::radians(45.0f), m_fAspect, 0.1f, 100.0f);
 
-    // Diese drei Matrizen an den Shader schicken (NICHT transform)
+    //Send these three matrixes to shader
     glUniformMatrix4fv(glGetUniformLocation(shader.GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(m_model));
     glUniformMatrix4fv(glGetUniformLocation(shader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(m_view));
     glUniformMatrix4fv(glGetUniformLocation(shader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(m_projection));

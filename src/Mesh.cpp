@@ -197,7 +197,7 @@ void CMesh::RunLightCube()
 }
 
 /// <summary>
-/// Delete all GPU objects
+/// Delete all GPU objects.
 /// </summary>
 void CMesh::Finalize()
 {
