@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <cstdint>
 
 #pragma once
 class CTexture
@@ -11,15 +12,15 @@ public:
 	void Initialize(void);
 	void Run(void);
 	void Finalize(void);
-	unsigned int LoadSkybox();
+	int32_t LoadSkybox(void);
 
 private:
-	unsigned int m_iFirstTexture = 0; 
-	unsigned int m_iSecondTexture = 0;
-	unsigned int m_iSkyboxTexture = 0;
-	int m_iWidth = 0;
-	int m_iHeight = 0;
-	int m_iChannels = 0;
+	uint32_t m_iFirstTexture = 0;
+	uint32_t m_iSecondTexture = 0;
+	uint32_t m_iSkyboxTexture = 0;
+	int32_t m_iWidth = 0;
+	int32_t m_iHeight = 0;
+	int32_t m_iChannels = 0;
 	unsigned char* m_cFirstTextureData;
 	unsigned char* m_cSecondTextureData;
 	unsigned char* m_cSkyboxTextureData;

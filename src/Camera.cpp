@@ -6,7 +6,7 @@
 /// <param name="window">The application window</param>
 void CCamera::Initialize(GLFWwindow* window)
 {
-    m_window = window;
+    m_pWindow = window;
 }
 
 /// <summary>
@@ -19,13 +19,13 @@ void CCamera::Run(float deltaTime)
     m_fVelocity = m_fSpeed * deltaTime;
 
     //When pressin W move forward and by pressing S move backwards
-    if (glfwGetKey(m_window, GLFW_KEY_W) == GLFW_PRESS) m_cameraPos += m_cameraFront * m_fVelocity;
-    if (glfwGetKey(m_window, GLFW_KEY_S) == GLFW_PRESS) m_cameraPos -= m_cameraFront * m_fVelocity;
+    if (glfwGetKey(m_pWindow, GLFW_KEY_W) == GLFW_PRESS) m_cameraPos += m_cameraFront * m_fVelocity;
+    if (glfwGetKey(m_pWindow, GLFW_KEY_S) == GLFW_PRESS) m_cameraPos -= m_cameraFront * m_fVelocity;
 
     //When pressin A move leftwards and by pressing S move rightwards (right vector required)
     glm::vec3 right = glm::normalize(glm::cross(m_cameraFront, m_cameraUp));
-    if (glfwGetKey(m_window, GLFW_KEY_A) == GLFW_PRESS) m_cameraPos -= right * m_fVelocity;
-    if (glfwGetKey(m_window, GLFW_KEY_D) == GLFW_PRESS) m_cameraPos += right * m_fVelocity;
+    if (glfwGetKey(m_pWindow, GLFW_KEY_A) == GLFW_PRESS) m_cameraPos -= right * m_fVelocity;
+    if (glfwGetKey(m_pWindow, GLFW_KEY_D) == GLFW_PRESS) m_cameraPos += right * m_fVelocity;
 
     //Calculate the view matrix 
     m_view = glm::lookAt(m_cameraPos, m_cameraPos + m_cameraFront, m_cameraUp);

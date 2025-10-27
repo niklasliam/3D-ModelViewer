@@ -30,7 +30,7 @@ void CViewport::MouseCallback(GLFWwindow* window, double xpos, double ypos)
 /// <param name="window">The application window</param>
 /// <param name="width">The window width</param>
 /// <param name="height">The window height</param>
-void CViewport::FramebufferSizeCallback(GLFWwindow* window, int width, int height)
+void CViewport::FramebufferSizeCallback(GLFWwindow* window, int32_t width, int32_t height)
 {
     //Errorhandling if window height happened to be 0
     if (height == 0) return;
@@ -171,7 +171,7 @@ int CViewport::Run(void)
             m_iSecondTexture = glGetUniformLocation(m_pShader->GetProgramID(), "ourTexture2");
             glUniform1i(m_iSecondTexture, 1);
 
-            //Set object color
+            //Set object color 
             m_iObjectColor = glGetUniformLocation(m_pShader->GetProgramID(), "objectColor");
             glUniform3f(m_iObjectColor, 1, 1, 1);
         }
@@ -204,23 +204,12 @@ int CViewport::Finalize(void)
         delete m_pWindow;
         m_pWindow = nullptr;
     }
-    if (m_pCamera != nullptr)
-    {
-        delete m_pCamera;
-        m_pCamera = nullptr;
-    }
 
-    if (m_pTransform != nullptr)
+    if (m_pShader != nullptr) m_pShader->Finalize();
+    if (m_pShader != nullptr)
     {
-        delete m_pTransform;
-        m_pTransform = nullptr;
-    }
-
-    if (m_pTexture != nullptr) m_pTexture->Finalize();
-    if (m_pTexture != nullptr)
-    {
-        delete m_pTexture;
-        m_pTexture = nullptr;
+        delete m_pShader;
+        m_pShader = nullptr;
     }
 
     if (m_pMesh != nullptr) m_pMesh->Finalize();
@@ -230,18 +219,17 @@ int CViewport::Finalize(void)
         m_pMesh = nullptr;
     }
 
-    if (m_pShader != nullptr) m_pShader->Finalize();
-    if (m_pShader != nullptr)
-    {
-        delete m_pShader;
-        m_pShader = nullptr;
-    }
-
     if (m_pLight != nullptr)
     {
         m_pLight->Finalize();
         delete m_pLight;
         m_pLight = nullptr;
+    }
+
+    if (m_pSkyBoxShader != nullptr)
+    {
+        delete m_pSkyBoxShader;
+        m_pSkyBoxShader = nullptr;
     }
 
     if (m_pSkybox != nullptr)
@@ -251,10 +239,24 @@ int CViewport::Finalize(void)
         m_pSkybox = nullptr;
     }
 
-    if (m_pSkyBoxShader != nullptr)
+    if (m_pTexture != nullptr) m_pTexture->Finalize();
+    if (m_pTexture != nullptr)
     {
-        delete m_pSkyBoxShader;
-        m_pSkyBoxShader = nullptr;
+        delete m_pTexture;
+        m_pTexture = nullptr;
     }
+
+    if (m_pTransform != nullptr)
+    {
+        delete m_pTransform;
+        m_pTransform = nullptr;
+    }
+
+    if (m_pCamera != nullptr)
+    {
+        delete m_pCamera;
+        m_pCamera = nullptr;
+    }
+
 	return 0;
 }

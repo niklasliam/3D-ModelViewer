@@ -9,18 +9,18 @@
 #include "Shader.h"
 #include "Mesh.h"
 #include "Camera.h"
+#include <cstdint>
 
 #pragma once
 class CLight
 {
 public:
     void Initialize();
-    void Run(CShader& mainShader, CCamera& camera, int screenWidth, int screenHeight);
+    void Run(CShader& mainShader, CCamera& camera, int32_t screenWidth, int32_t screenHeight);
     void Finalize();
 
 private:
     glm::vec3 m_LightPos = glm::vec3(1.2f, 1.0f, 2.0f);
-
     CShader* m_pLightShader = nullptr;
     CMesh* m_pLightCube = nullptr;
 };

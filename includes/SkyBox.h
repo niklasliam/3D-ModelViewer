@@ -9,18 +9,19 @@
 #include <vector>
 #include "Shader.h"
 #include "Camera.h"
+#include <cstdint>
 
 #pragma once
 class CSkyBox
 {
 public:
 	void Initialize(void);
-	void Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture, int screenWidth, int screenHeight);
+	void Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture, int32_t screenWidth, int32_t screenHeight);
 	void Finalize(void);
 
 private:
-	unsigned int m_iVAO = 0;
-	unsigned int m_iVBO = 0;
+	uint32_t m_iVAO = 0;
+	uint32_t m_iVBO = 0;
 	std::vector<float> m_fSkyboxVertices;
 };
 

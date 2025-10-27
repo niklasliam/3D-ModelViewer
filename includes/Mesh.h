@@ -4,6 +4,7 @@
 #include <vector>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <cstdint>
 
 #pragma once
 class CMesh
@@ -18,9 +19,11 @@ public:
 private:
 	std::vector<float> m_fVertices;
 	std::vector<float> m_fLightVertices;
-	std::vector<unsigned int> m_iIndices;
-	unsigned int m_iVAO, m_iVBO;
-	unsigned int m_iLightVAO, m_iLightVBO;
+	std::vector<int32_t> m_iIndices;
+	uint32_t m_iVAO = 0;
+	uint32_t m_iVBO = 0;
+	uint32_t m_iLightVAO = 0;
+	uint32_t m_iLightVBO = 0;
 };
 
 

@@ -80,7 +80,7 @@ void CTexture::Run(void)
 /// Loads the 6 image files that are used for the skybox.
 /// </summary>
 /// <returns>The created cubemap texture ID</returns>
-unsigned int CTexture::LoadSkybox()
+int32_t CTexture::LoadSkybox(void)
 {
     //A list with the 6 texture files in order
     m_faces = 

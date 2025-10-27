@@ -74,7 +74,7 @@ void CSkyBox::Initialize()
 /// <param name="cubemapTexture">Texture for the cubemap</param>
 /// <param name="screenWidth">Width data that is used for the screen</param>
 /// <param name="screenHeight">Height data that is used for the screen</param>
-void CSkyBox::Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture, int screenWidth, int screenHeight)
+void CSkyBox::Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture, int32_t screenWidth, int32_t screenHeight)
 {
     //Deactivate the skybox being able to change depth
     glDepthMask(GL_FALSE); 

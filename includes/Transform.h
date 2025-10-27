@@ -8,6 +8,7 @@
 #include <glm/gtc/type_ptr.hpp>
 #include "Shader.h"
 #include "Camera.h"
+#include <cstdint>
 
 #pragma once
 class CTransform
@@ -22,8 +23,8 @@ private:
 	glm::mat4 m_model = glm::mat4(0);
 	glm::mat4 m_view = glm::mat4(0);
 	glm::mat4 m_projection = glm::mat4(0);
-	int m_iWidth = 0;
-	int m_iHeight = 0;
+	int32_t m_iWidth = 0;
+	int32_t m_iHeight = 0;
 	float m_fAspect = 0;
 };
 
