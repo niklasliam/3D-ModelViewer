@@ -75,8 +75,7 @@ void CMesh::Initialize()
 	glBufferData(GL_ARRAY_BUFFER, m_fVertices.size() * sizeof(float), m_fVertices.data(), GL_STATIC_DRAW);
 
 
-	//Tell OpenGL how to interprete the 8 float values
-
+	//Tell OpenGL how to interprete the 11 float values
 	//Position 
 	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 11 * sizeof(float), (void*)0);
 	glEnableVertexAttribArray(0);

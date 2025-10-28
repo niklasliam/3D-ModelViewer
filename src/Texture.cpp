@@ -39,21 +39,23 @@ void CTexture::Initialize(void)
     }
     else
     {
-        std::cerr << "ERROR: Texture1 couldn't be loaded!" << std::endl;
+        std::cerr << "ERROR: First texture couldn't be loaded!" << std::endl;
     }
 
     //Bind the second texture
     glBindTexture(GL_TEXTURE_2D, m_iSecondTexture);
     if (m_cSecondTextureData)
     {
-        GLenum format = (m_iChannels == 4) ? GL_RGBA : GL_RGB;
+        GLenum format;
+        if (m_iChannels == 4) format = GL_RGBA;
+        else format = GL_RGB;
 
         glTexImage2D(GL_TEXTURE_2D, 0, format, m_iWidth, m_iHeight, 0, format, GL_UNSIGNED_BYTE, m_cSecondTextureData);
         glGenerateMipmap(GL_TEXTURE_2D);
     }
     else
     {
-        std::cerr << "ERROR: Texture2 couldn't be loaded!" << std::endl;
+        std::cerr << "ERROR: Second texture couldn't be loaded!" << std::endl;
     }
 
     //Clean up the image data
@@ -109,7 +111,7 @@ int32_t CTexture::LoadSkybox(void)
         }
         else
         {
-            std::cerr << "Cubemap failed to load at path: " << m_faces[i] << std::endl;
+            std::cerr << "ERROR: Cubemap failed to load at path: " << m_faces[i] << std::endl;
             stbi_image_free(m_cSkyboxTextureData);
         }
     }

@@ -64,7 +64,7 @@ int CViewport::Run(void)
         //Read vertex and fragment shader files and compile them
         if (!m_pShader->LoadFromFiles("../shaders/default.vert", "../shaders/default.frag"))
         {
-            std::cerr << "ERROR: Couldn't load shader data!" << std::endl;
+            std::cerr << "ERROR: Couldn't load object shader data!" << std::endl;
             return -2;
         }
     }
