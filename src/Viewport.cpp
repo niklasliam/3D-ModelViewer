@@ -198,6 +198,12 @@ int CViewport::Run(void)
 int CViewport::Finalize(void)
 {
     //Terminate GLFW and close window
+    if (m_pCamera != nullptr)
+    {
+        delete m_pCamera;
+        m_pCamera = nullptr;
+    }
+
     if (m_pWindow != nullptr) m_pWindow->Finalize();
     if (m_pWindow != nullptr)
     {
@@ -250,12 +256,6 @@ int CViewport::Finalize(void)
     {
         delete m_pTransform;
         m_pTransform = nullptr;
-    }
-
-    if (m_pCamera != nullptr)
-    {
-        delete m_pCamera;
-        m_pCamera = nullptr;
     }
 
 	return 0;

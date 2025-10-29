@@ -42,8 +42,8 @@ private:
 	CLight* m_pLight = nullptr;
 	uint32_t m_iSkyboxTexture;
 
-	static void MouseCallback(GLFWwindow* window, double xpos, double ypos);
-	static void FramebufferSizeCallback(GLFWwindow* window, int32_t width, int32_t height);
+	static void MouseCallback(GLFWwindow* a_window, double a_xposition, double a_yposition);
+	static void FramebufferSizeCallback(GLFWwindow* a_window, int32_t a_width, int32_t a_height);
 };
 
 #endif // !VIEWPORT_H

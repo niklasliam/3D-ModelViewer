@@ -19,11 +19,14 @@ public:
 private:
 	std::vector<float> m_fVertices;
 	std::vector<float> m_fLightVertices;
-	std::vector<int32_t> m_iIndices;
+	std::vector<uint32_t> m_iIndices;
+	std::vector<uint32_t> m_iLightIndices;
 	uint32_t m_iVAO = 0;
 	uint32_t m_iVBO = 0;
+	uint32_t m_iEBO = 0;
 	uint32_t m_iLightVAO = 0;
 	uint32_t m_iLightVBO = 0;
+	uint32_t m_iLightEBO = 0;
 };
 
 

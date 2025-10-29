@@ -11,10 +11,10 @@
 class CCamera
 {
 public:
-	void Initialize(GLFWwindow* window);
-	void Run(float deltaTime);
+	void Initialize(GLFWwindow* a_window);
+	void Run(float a_deltaTime);
 	glm::mat4 GetViewMatrix() const;
-	void ProcessMouseMovement(float xpos, float ypos);
+	void ProcessMouseMovement(float a_xposition, float a_yposition);
 	void Finalize(void);
 	GLFWwindow* GetWindow() const { return m_pWindow; }
 	float GetFOV() const { return m_fFOV; }

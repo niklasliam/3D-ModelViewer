@@ -40,3 +40,5 @@
 # debug information files
 *.dwo
 /.vs/3D-ModelViewer
+/x64
+/3D-ModelViewer/x64
