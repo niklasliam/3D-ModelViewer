@@ -25,9 +25,9 @@ private:
 	int32_t m_iCheck = 0;
 	int32_t m_iScreenWidth = 0;
 	int32_t	m_iScreenHeight = 0;
-	float m_fCurrentFrame = 0;
+	double m_fCurrentFrame = 0;
 	float m_fDeltaTime = 0;
-	float m_fLastFrame = 0.0f;
+	double m_fLastFrame = 0;
 	int32_t m_iFirstTexture = 0;
 	int32_t m_iSecondTexture = 0;
 	int32_t m_iObjectColor = 0;

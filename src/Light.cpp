@@ -12,7 +12,7 @@ void CLight::Initialize()
 	if (m_pLightShader != nullptr) m_pLightShader->Initialize();
 
 	//Light cube mesh
-	m_pLightCube == nullptr;
+	m_pLightCube = nullptr;
 	if (m_pLightCube == nullptr) m_pLightCube = new CMesh();
 	if (m_pLightCube != nullptr) m_pLightCube->CreateLightCube();
 }
@@ -65,6 +65,18 @@ void CLight::Run(CShader& mainShader, CCamera& camera, int32_t screenWidth, int3
 	view = camera.GetViewMatrix();
 	projection = glm::perspective(glm::radians(camera.GetFOV()),
 		(float)screenWidth / screenHeight, 0.1f, 100.0f);
+
+	//Uniforms will only be set, if light shader is valid
+	if (m_pLightShader == nullptr)
+	{
+		std::cerr << "ERROR: Light shader is null!" << std::endl;
+		return;
+	}
+	if (m_pLightShader->GetProgramID() == 0)
+	{
+		std::cerr << "ERROR: Light shader program ID is not compiled!" << std::endl;
+		return;
+	}
 
 	//Pass on matrixes to light shader
 	glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));

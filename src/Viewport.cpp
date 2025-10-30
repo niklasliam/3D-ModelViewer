@@ -137,16 +137,16 @@ int CViewport::Run(void)
         //Get current time since GLFW start, to calculate tim inbetween frames
         m_fCurrentFrame = glfwGetTime();
         //How much time passed between last frame an now
-        m_fDeltaTime = m_fCurrentFrame - m_fLastFrame;
+        m_fDeltaTime = static_cast<float>(m_fCurrentFrame - m_fLastFrame);
         //Change the last frame to the current one for new calculations
         m_fLastFrame = m_fCurrentFrame;
 
         //Check input
         glfwPollEvents();
 
-        //Close program with ESC
-        if (glfwGetKey(pGLFWWindow, GLFW_KEY_ESCAPE) == GLFW_PRESS) Finalize();
 
+        //Close program with ESC
+        if (glfwGetKey(pGLFWWindow, GLFW_KEY_ESCAPE) == GLFW_PRESS) glfwSetWindowShouldClose(pGLFWWindow, true);
         //Clear
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
@@ -197,28 +197,31 @@ int CViewport::Run(void)
 
 int CViewport::Finalize(void)
 {
-    //Terminate GLFW and close window
+    if (m_pWindow != nullptr) m_pWindow->Finalize();
+    if (m_pShader != nullptr) m_pShader->Finalize();
+    if (m_pMesh != nullptr) m_pMesh->Finalize();
+    if (m_pLight != nullptr) m_pLight->Finalize();
+    if(m_pSkybox != nullptr) m_pSkybox->Finalize();
+    if (m_pTexture != nullptr) m_pTexture->Finalize();
+
     if (m_pCamera != nullptr)
     {
         delete m_pCamera;
         m_pCamera = nullptr;
     }
 
-    if (m_pWindow != nullptr) m_pWindow->Finalize();
     if (m_pWindow != nullptr)
     {
         delete m_pWindow;
         m_pWindow = nullptr;
     }
 
-    if (m_pShader != nullptr) m_pShader->Finalize();
     if (m_pShader != nullptr)
     {
         delete m_pShader;
         m_pShader = nullptr;
     }
 
-    if (m_pMesh != nullptr) m_pMesh->Finalize();
     if (m_pMesh != nullptr)
     {
         delete m_pMesh;
@@ -227,7 +230,6 @@ int CViewport::Finalize(void)
 
     if (m_pLight != nullptr)
     {
-        m_pLight->Finalize();
         delete m_pLight;
         m_pLight = nullptr;
     }
@@ -240,12 +242,10 @@ int CViewport::Finalize(void)
 
     if (m_pSkybox != nullptr)
     {
-        m_pSkybox->Finalize();
         delete m_pSkybox;
         m_pSkybox = nullptr;
     }
 
-    if (m_pTexture != nullptr) m_pTexture->Finalize();
     if (m_pTexture != nullptr)
     {
         delete m_pTexture;

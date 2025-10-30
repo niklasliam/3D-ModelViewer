@@ -6,60 +6,47 @@
 void CSkyBox::Initialize()
 {
     m_fSkyboxVertices = {
-        //Positions (6 sides)
-        -1.0f,  1.0f, -1.0f,
-        -1.0f, -1.0f, -1.0f,
-         1.0f, -1.0f, -1.0f,
-         1.0f, -1.0f, -1.0f,
-         1.0f,  1.0f, -1.0f,
-        -1.0f,  1.0f, -1.0f,
+     -1.0f, -1.0f, -1.0f, 
+      1.0f, -1.0f, -1.0f, 
+      1.0f,  1.0f, -1.0f, 
+     -1.0f,  1.0f, -1.0f, 
+     -1.0f, -1.0f,  1.0f, 
+      1.0f, -1.0f,  1.0f, 
+      1.0f,  1.0f,  1.0f, 
+     -1.0f,  1.0f,  1.0f  
+    };
 
-        -1.0f, -1.0f,  1.0f,
-        -1.0f, -1.0f, -1.0f,
-        -1.0f,  1.0f, -1.0f,
-        -1.0f,  1.0f, -1.0f,
-        -1.0f,  1.0f,  1.0f,
-        -1.0f, -1.0f,  1.0f,
-
-         1.0f, -1.0f, -1.0f,
-         1.0f, -1.0f,  1.0f,
-         1.0f,  1.0f,  1.0f,
-         1.0f,  1.0f,  1.0f,
-         1.0f,  1.0f, -1.0f,
-         1.0f, -1.0f, -1.0f,
-
-        -1.0f, -1.0f,  1.0f,
-        -1.0f,  1.0f,  1.0f,
-         1.0f,  1.0f,  1.0f,
-         1.0f,  1.0f,  1.0f,
-         1.0f, -1.0f,  1.0f,
-        -1.0f, -1.0f,  1.0f,
-
-        -1.0f,  1.0f, -1.0f,
-         1.0f,  1.0f, -1.0f,
-         1.0f,  1.0f,  1.0f,
-         1.0f,  1.0f,  1.0f,
-        -1.0f,  1.0f,  1.0f,
-        -1.0f,  1.0f, -1.0f,
-
-        -1.0f, -1.0f, -1.0f,
-        -1.0f, -1.0f,  1.0f,
-         1.0f, -1.0f, -1.0f,
-         1.0f, -1.0f, -1.0f,
-        -1.0f, -1.0f,  1.0f,
-         1.0f, -1.0f,  1.0f
+    m_iSkyboxIndices = {
+        //Back
+        0,1,2,2,3,0,  
+        //Front
+        4,5,6,6,7,4,
+        //Left
+        0,4,7,7,3,0,   
+        //Right
+        1,5,6,6,2,1,   
+        //Bottom
+        0,1,5,5,4,0,   
+        //Top
+        3,2,6,6,7,3    
     };
     
     //Create VAO
     glGenVertexArrays(1, &m_iVAO);
     //Create VBO
     glGenBuffers(1, &m_iVBO);
+    glGenBuffers(1, &m_iEBO);
+
     //Bind VAO
     glBindVertexArray(m_iVAO);
     //Bind VBO
     glBindBuffer(GL_ARRAY_BUFFER, m_iVBO);
     //Load vertex data, from RAM to GPU
     glBufferData(GL_ARRAY_BUFFER, m_fSkyboxVertices.size() * sizeof(float), m_fSkyboxVertices.data(), GL_STATIC_DRAW);
+    
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_iEBO);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_iSkyboxIndices.size() * sizeof(uint32_t), m_iSkyboxIndices.data(), GL_STATIC_DRAW);
+    
     glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     //Unbind
@@ -101,7 +88,7 @@ void CSkyBox::Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture,
 
     //Draw
     glBindVertexArray(m_iVAO);
-    glDrawArrays(GL_TRIANGLES, 0, 36);
+    glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(m_iSkyboxIndices.size()), GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 
     //Reset depth state to "normal" again

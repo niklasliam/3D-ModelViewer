@@ -32,7 +32,6 @@ void CShader::Initialize(void)
 /// </summary>
 void CShader::Run(void)
 {
-	//
 	glUseProgram(m_iShaderProgram);
 }
 

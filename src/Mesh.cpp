@@ -127,7 +127,8 @@ void CMesh::Run()
 /// </summary>
 void CMesh::CreateLightCube()
 {
-	m_fLightVertices = {
+	m_fLightVertices = 
+	{
 	-0.5f, -0.5f, -0.5f, 
 	 0.5f, -0.5f, -0.5f, 
 	 0.5f,  0.5f, -0.5f, 
@@ -138,25 +139,27 @@ void CMesh::CreateLightCube()
 	-0.5f,  0.5f,  0.5f  
 	};
 
-	m_iLightIndices = {
+	m_iLightIndices = 
+	{
 		//Back
-		0,1,2, 2,3,0,
+		0,1,2,2,3,0,
 		//Front
-		4,5,6, 6,7,4,  
+		4,5,6,6,7,4,  
 		//Left
-		0,4,7, 7,3,0,  
+		0,4,7,7,3,0,  
 		//Right
-		1,5,6, 6,2,1,  
+		1,5,6,6,2,1,  
 		//Bottom
-		0,1,5, 5,4,0,  
+		0,1,5,5,4,0,  
 		//Top
-		3,2,6, 6,7,3  
+		3,2,6,6,7,3  
 	};
 
 	//Vertex array object saves the layout
 	glGenVertexArrays(1, &m_iLightVAO);
 	//Vertex buffer object saves the vertex data
 	glGenBuffers(1, &m_iLightVBO);
+
 	glGenBuffers(1, &m_iLightEBO);
 
 	//Activate the VAO

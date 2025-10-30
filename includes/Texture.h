@@ -21,9 +21,9 @@ private:
 	int32_t m_iWidth = 0;
 	int32_t m_iHeight = 0;
 	int32_t m_iChannels = 0;
-	unsigned char* m_cFirstTextureData;
-	unsigned char* m_cSecondTextureData;
-	unsigned char* m_cSkyboxTextureData;
+	unsigned char* m_cFirstTextureData = { 0 };
+	unsigned char* m_cSecondTextureData = { 0 };
+	unsigned char* m_cSkyboxTextureData = { 0 };
 	std::vector<std::string> m_faces;
 };
 

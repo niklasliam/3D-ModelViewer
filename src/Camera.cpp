@@ -77,15 +77,14 @@ void CCamera::ProcessMouseMovement(float xpos, float ypos)
     if (m_fPitch < -89.0f) m_fPitch = -89.0f;
 
     //Calculate the new front vector
-    glm::vec3 front;
     //X = cos(yaw) * cos(pitch)
-    front.x = cos(glm::radians(m_fYaw)) * cos(glm::radians(m_fPitch));
+    m_front.x = cos(glm::radians(m_fYaw)) * cos(glm::radians(m_fPitch));
     //Y = sin(pitch)
-    front.y = sin(glm::radians(m_fPitch));
+    m_front.y = sin(glm::radians(m_fPitch));
     //Z = sin(yaw) * cos(pitch)
-    front.z = sin(glm::radians(m_fYaw)) * cos(glm::radians(m_fPitch));
+    m_front.z = sin(glm::radians(m_fYaw)) * cos(glm::radians(m_fPitch));
     //Normalise the vector, so its length is 1, for constant movement velocity in look direction
-    m_cameraFront = glm::normalize(front);
+    m_cameraFront = glm::normalize(m_front);
 }
 
 void CCamera::Finalize()

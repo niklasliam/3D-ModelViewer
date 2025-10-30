@@ -22,7 +22,7 @@ private:
 	int32_t m_iVertexShader = 0;
 	int32_t m_iShaderProgram = 0;
 	int32_t m_iSuccess = 0;
-	char m_cInfoLog[512];
+	char m_cInfoLog[512] = { 0 };
 	std::string LoadFile(const std::string& path);
 };
 

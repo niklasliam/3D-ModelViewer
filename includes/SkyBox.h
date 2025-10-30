@@ -22,7 +22,9 @@ public:
 private:
 	uint32_t m_iVAO = 0;
 	uint32_t m_iVBO = 0;
+	uint32_t m_iEBO = 0;
 	std::vector<float> m_fSkyboxVertices;
+	std::vector<uint32_t> m_iSkyboxIndices;
 };
 
 
