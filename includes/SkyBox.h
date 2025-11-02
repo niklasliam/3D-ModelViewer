@@ -16,7 +16,7 @@ class CSkyBox
 {
 public:
 	void Initialize(void);
-	void Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture, int32_t screenWidth, int32_t screenHeight);
+	void Run(CShader& a_shader, const CCamera& a_camera, GLuint a_cubemapTexture, int32_t a_screenWidth, int32_t a_screenHeight);
 	void Finalize(void);
 
 private:

@@ -203,4 +203,5 @@ void CMesh::Finalize()
 	glDeleteBuffers(1, &m_iEBO);
 	glDeleteVertexArrays(1, &m_iLightVAO);
 	glDeleteBuffers(1, &m_iLightVBO);
+	glDeleteBuffers(1, &m_iLightEBO);
 }

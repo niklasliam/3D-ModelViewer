@@ -24,30 +24,30 @@ void CLight::Initialize()
 /// <param name="camera">Camera reference to calculate view and projection matrix</param>
 /// <param name="screenWidth">Reference for the width of the screen</param>
 /// <param name="screenHeight">Reference for the height of the screen</param>
-void CLight::Run(CShader& mainShader, CCamera& camera, int32_t screenWidth, int32_t screenHeight)
+void CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth, int32_t a_screenHeight)
 {
 	//Activate main shader, that renders model
-	glUseProgram(mainShader.GetProgramID());
+	glUseProgram(a_mainShader.GetProgramID());
 
 	//Give light position to main shader
-	glUniform3fv(glGetUniformLocation(mainShader.GetProgramID(), "lightPos"), 1, glm::value_ptr(m_LightPos));
+	glUniform3fv(glGetUniformLocation(a_mainShader.GetProgramID(), "lightPos"), 1, glm::value_ptr(m_LightPos));
 	//Give view(camera) position to main shader
-	glUniform3fv(glGetUniformLocation(mainShader.GetProgramID(), "viewPos"), 1, glm::value_ptr(camera.GetPosition()));
+	glUniform3fv(glGetUniformLocation(a_mainShader.GetProgramID(), "viewPos"), 1, glm::value_ptr(a_camera.GetPosition()));
 	//Give light color to main shader
-	glUniform3f(glGetUniformLocation(mainShader.GetProgramID(), "lightColor"), 1.0f, 1.0f, 1.0f);
+	glUniform3f(glGetUniformLocation(a_mainShader.GetProgramID(), "lightColor"), 1.0f, 1.0f, 1.0f);
 
 	//Initialize model matrix and pass it on to main shader
 	glm::mat4 model = glm::mat4(1.0f);
-	glUniformMatrix4fv(glGetUniformLocation(mainShader.GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
+	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(model));
 
 	//Initialize view matrix and pass it on to main shader
-	glm::mat4 view = camera.GetViewMatrix();
-	glUniformMatrix4fv(glGetUniformLocation(mainShader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
+	glm::mat4 view = a_camera.GetViewMatrix();
+	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
 
 	//Initialize projection matrix and pass it on to main shader
-	glm::mat4 projection = glm::perspective(glm::radians(camera.GetFOV()),
-		(float)screenWidth / screenHeight, 0.1f, 100.0f);
-	glUniformMatrix4fv(glGetUniformLocation(mainShader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+	glm::mat4 projection = glm::perspective(glm::radians(a_camera.GetFOV()),
+		(float)a_screenWidth / a_screenHeight, 0.1f, 100.0f);
+	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
 	//Activate light shader
 	if (m_pLightShader != nullptr) m_pLightShader->Run();
@@ -62,9 +62,9 @@ void CLight::Run(CShader& mainShader, CCamera& camera, int32_t screenWidth, int3
 	model = glm::scale(model, glm::vec3(0.2f));
 
 	//Get view and projection matrix of camera again
-	view = camera.GetViewMatrix();
-	projection = glm::perspective(glm::radians(camera.GetFOV()),
-		(float)screenWidth / screenHeight, 0.1f, 100.0f);
+	view = a_camera.GetViewMatrix();
+	projection = glm::perspective(glm::radians(a_camera.GetFOV()),
+		(float)a_screenWidth / a_screenHeight, 0.1f, 100.0f);
 
 	//Uniforms will only be set, if light shader is valid
 	if (m_pLightShader == nullptr)

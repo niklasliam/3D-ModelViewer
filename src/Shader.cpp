@@ -40,10 +40,10 @@ void CShader::Run(void)
 /// </summary>
 /// <param name="path">Take the file path</param>
 /// <returns>The contains of the file as string</returns>
-std::string CShader::LoadFile(const std::string& path)
+std::string CShader::LoadFile(const std::string& a_path)
 {
 	//Try to access file through path
-	std::ifstream file(path);
+	std::ifstream file(a_path);
 	//Create a stringstream buffer
 	std::stringstream buffer;
 	//Read all of the content
@@ -58,11 +58,11 @@ std::string CShader::LoadFile(const std::string& path)
 /// <param name="vertexPath">Path of the vertex shader file</param>
 /// <param name="fragmentPath">Path of the fragment shader file</param>
 /// <returns></returns>
-bool CShader::LoadFromFiles(const std::string& vertexPath, const std::string& fragmentPath)
+bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& a_fragmentPath)
 {
 	//Load fragment and vertex files and convert them to conts chars* for OpenGL
-	std::string vertexCode = LoadFile(vertexPath);
-	std::string fragmentCode = LoadFile(fragmentPath);
+	std::string vertexCode = LoadFile(a_vertexPath);
+	std::string fragmentCode = LoadFile(a_fragmentPath);
 
 	const char* vShaderCode = vertexCode.c_str();
 	const char* fShaderCode = fragmentCode.c_str();

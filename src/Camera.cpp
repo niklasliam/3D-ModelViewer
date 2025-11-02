@@ -4,19 +4,19 @@
 /// Save the window pointer in the camera, to catch input later. 
 /// </summary>
 /// <param name="window">The application window</param>
-void CCamera::Initialize(GLFWwindow* window)
+void CCamera::Initialize(GLFWwindow* a_window)
 {
-    m_pWindow = window;
+    m_pWindow = a_window;
 }
 
 /// <summary>
 /// Is responsible for the camera movement.
 /// </summary>
 /// <param name="deltaTime">Time in seconds since last frame</param>
-void CCamera::Run(float deltaTime)
+void CCamera::Run(float a_deltaTime)
 {
     //Make velocity independant from frame rate
-    m_fVelocity = m_fSpeed * deltaTime;
+    m_fVelocity = m_fSpeed * a_deltaTime;
 
     //When pressin W move forward and by pressing S move backwards
     if (glfwGetKey(m_pWindow, GLFW_KEY_W) == GLFW_PRESS) m_cameraPos += m_cameraFront * m_fVelocity;
@@ -44,24 +44,24 @@ glm::mat4 CCamera::GetViewMatrix() const
 /// </summary>
 /// <param name="xpos">Current mouse x-position</param>
 /// <param name="ypos">Current mouse y-position</param>
-void CCamera::ProcessMouseMovement(float xpos, float ypos)
+void CCamera::ProcessMouseMovement(float a_xposition, float a_yposition)
 {
     //First mouse input saves the current position as last position, to deny big jumps
     if (m_bFirstMouse)
     {
-        m_fLastX = xpos;
-        m_fLastY = ypos;
+        m_fLastX = a_xposition;
+        m_fLastY = a_yposition;
         m_bFirstMouse = false;
     }
 
     //Calculate the difference between the current and last mouse position
-    m_fXoffset = xpos - m_fLastX;
+    m_fXoffset = a_xposition - m_fLastX;
     //Inverted
-    m_fYoffset = m_fLastY - ypos; 
+    m_fYoffset = m_fLastY - a_yposition; 
 
     //Update last known mouse position for next frame  
-    m_fLastX = xpos;
-    m_fLastY = ypos;
+    m_fLastX = a_xposition;
+    m_fLastY = a_yposition;
 
     //Apply sensitivity 
     m_fXoffset *= m_fSensitivity;

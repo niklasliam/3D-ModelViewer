@@ -61,7 +61,7 @@ void CSkyBox::Initialize()
 /// <param name="cubemapTexture">Texture for the cubemap</param>
 /// <param name="screenWidth">Width data that is used for the screen</param>
 /// <param name="screenHeight">Height data that is used for the screen</param>
-void CSkyBox::Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture, int32_t screenWidth, int32_t screenHeight)
+void CSkyBox::Run(CShader& a_shader, const CCamera& a_camera, GLuint a_cubemapTexture, int32_t a_screenWidth, int32_t a_screenHeight)
 {
     //Deactivate the skybox being able to change depth
     glDepthMask(GL_FALSE); 
@@ -69,22 +69,22 @@ void CSkyBox::Run(CShader& shader, const CCamera& camera, GLuint cubemapTexture,
     glDepthFunc(GL_LEQUAL);
 
     //Actiavte the skybox shader
-    shader.Run();
+    a_shader.Run();
 
     //Create view without translation, so ths skybox is always around the camera
-    glm::mat4 view = glm::mat4(glm::mat3(camera.GetViewMatrix()));
+    glm::mat4 view = glm::mat4(glm::mat3(a_camera.GetViewMatrix()));
     //Create perspective projection based on camera FOV and window data
-    glm::mat4 projection = glm::perspective(glm::radians(camera.GetFOV()), (float)screenWidth / 
-                                           (float)screenHeight, 0.1f, 100.0f);
+    glm::mat4 projection = glm::perspective(glm::radians(a_camera.GetFOV()), (float)a_screenWidth / 
+                                           (float)a_screenHeight, 0.1f, 100.0f);
 
     //Pass on matrixes to shader
-    glUniformMatrix4fv(glGetUniformLocation(shader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
-    glUniformMatrix4fv(glGetUniformLocation(shader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
+    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
     //Bind cube map texture
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_CUBE_MAP, cubemapTexture);
-    glUniform1i(glGetUniformLocation(shader.GetProgramID(), "skybox"), 0);
+    glBindTexture(GL_TEXTURE_CUBE_MAP, a_cubemapTexture);
+    glUniform1i(glGetUniformLocation(a_shader.GetProgramID(), "skybox"), 0);
 
     //Draw
     glBindVertexArray(m_iVAO);

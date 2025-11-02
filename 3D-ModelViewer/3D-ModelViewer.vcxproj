@@ -28,11 +28,12 @@
     <ClCompile Include="..\src\SkyBox.cpp" />
     <ClCompile Include="..\src\Texture.cpp" />
     <ClCompile Include="..\src\Transform.cpp" />
+    <ClCompile Include="..\src\Engine.cpp" />
     <ClCompile Include="..\src\Viewport.cpp" />
-    <ClCompile Include="..\src\Window.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\includes\Camera.h" />
+    <ClInclude Include="..\includes\ErrorHandler.h" />
     <ClInclude Include="..\includes\Light.h" />
     <ClInclude Include="..\includes\Mesh.h" />
     <ClInclude Include="..\includes\Shader.h" />
@@ -40,8 +41,8 @@
     <ClInclude Include="..\includes\stb_image.h" />
     <ClInclude Include="..\includes\Texture.h" />
     <ClInclude Include="..\includes\Transform.h" />
+    <ClInclude Include="..\includes\Engine.h" />
     <ClInclude Include="..\includes\Viewport.h" />
-    <ClInclude Include="..\includes\Window.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\shaders\default.frag" />

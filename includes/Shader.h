@@ -13,7 +13,7 @@ class CShader
 public:
 	void Initialize(void);
 	void Run(void);
-	bool LoadFromFiles(const std::string& vertexPath, const std::string& fragmentPath);
+	bool LoadFromFiles(const std::string& a_vertexPath, const std::string& a_fragmentPath);
 	void Finalize(void);
 	unsigned int GetProgramID() const;
 
@@ -23,7 +23,7 @@ private:
 	int32_t m_iShaderProgram = 0;
 	int32_t m_iSuccess = 0;
 	char m_cInfoLog[512] = { 0 };
-	std::string LoadFile(const std::string& path);
+	std::string LoadFile(const std::string& a_path);
 };
 
 

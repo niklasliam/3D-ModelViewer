@@ -1,25 +1,26 @@
 #include <cstdint>
-#include "../Viewport.h"
+#include "../Engine.h"
 
 int32_t main(size_t a_iArgC, char* a_sArgV[])
 {
-	CViewport* pViewport = nullptr;
+	
+	CEngine* pEngine = nullptr;
 
-	if (pViewport == nullptr) pViewport = new CViewport();
+	if (pEngine == nullptr) pEngine = new CEngine();
 
-	if (pViewport != nullptr) pViewport->Initialize();
+	if (pEngine != nullptr) pEngine->Initialize();
 
-	int iResult = pViewport->Run();
+	int iResult = pEngine->Run();
 	if (iResult != 0)
 	{
 		return iResult;
 	}
 
-	if (pViewport != nullptr) pViewport->Finalize();
+	if (pEngine != nullptr) pEngine->Finalize();
 
-	if (pViewport != nullptr)
+	if (pEngine != nullptr)
 	{
-		delete pViewport;
-		pViewport = nullptr;
+		delete pEngine;
+		pEngine = nullptr;
 	}
 }
