@@ -20,7 +20,7 @@ public:
     void Finalize();
 
 private:
-    glm::vec3 m_LightPos = glm::vec3(1.2f, 1.0f, 2.0f);
+    glm::vec3 m_LightPos = glm::vec3(0.0f,0.0f,0.0f);
     CShader* m_pLightShader = nullptr;
     CMesh* m_pLightCube = nullptr;
 };

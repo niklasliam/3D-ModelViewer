@@ -15,7 +15,7 @@
 class CEngine
 {
 public:
-	void Initialize(void);
+	int32_t Initialize(void);
 	int32_t Run(void);
 	int32_t Finalize(void);
 	CCamera* GetCamera() const { return m_pCamera; }

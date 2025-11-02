@@ -15,6 +15,9 @@ void CLight::Initialize()
 	m_pLightCube = nullptr;
 	if (m_pLightCube == nullptr) m_pLightCube = new CMesh();
 	if (m_pLightCube != nullptr) m_pLightCube->CreateLightCube();
+
+	//Initialize stats for the light position
+	m_LightPos = glm::vec3(1.2f, 1.0f, 2.0f);
 }
 
 /// <summary>

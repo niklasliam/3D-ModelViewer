@@ -2,11 +2,22 @@
 
 /// <summary>
 /// Save the window pointer in the camera, to catch input later. 
+/// Also initialize the data for the variables that are used later on.
 /// </summary>
 /// <param name="window">The application window</param>
 void CCamera::Initialize(GLFWwindow* a_window)
 {
     m_pWindow = a_window;
+
+    m_cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);
+    m_cameraFront = glm::vec3(0.0f, 0.0f, -1.0f);
+    m_cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
+    m_fSpeed = 2.5f;
+    m_fYaw = -90.0f;
+    m_fLastX = 1700.0f / 2.0f;
+    m_fLastY = 900.0f / 2.0f;
+    m_fSensitivity = 0.1f;
+    m_fFOV = 45.0f;
 }
 
 /// <summary>

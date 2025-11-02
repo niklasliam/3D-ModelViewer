@@ -6,6 +6,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include "../ErrorHandler.h"
 
 
 /// <summary>
@@ -38,7 +39,7 @@ void CEngine::FramebufferSizeCallback(GLFWwindow* a_window, int32_t a_width, int
     glViewport(0, 0, a_width, a_height);
 }
 
-void CEngine::Initialize(void)
+int32_t CEngine::Initialize(void)
 {
     //Check for program runtime
 	m_bIsRunning = true;
@@ -46,10 +47,15 @@ void CEngine::Initialize(void)
     m_pViewport = nullptr;
     if (m_pViewport == nullptr) m_pViewport = new CViewport();
     if (m_pViewport != nullptr) m_pViewport->Initialize(); 
+    else
+    {
+        CErrorHandler::ErrorMessage(2, "Couldn't initialize Viewport!");
+        return -2;
+    }
 }
 
 
-int CEngine::Run(void)
+int32_t CEngine::Run(void)
 {
     if (m_pViewport != nullptr) if (m_pViewport->Run() < 0) return -1; 
 
@@ -64,12 +70,17 @@ int CEngine::Run(void)
         //Read vertex and fragment shader files and compile them
         if (!m_pShader->LoadFromFiles("../shaders/default.vert", "../shaders/default.frag"))
         {
-            std::cerr << "ERROR: Couldn't load object shader data!" << std::endl;
-            return -2;
+            CErrorHandler::ErrorMessage(3, "Failed to load shader!");
+            return -3;
         }
     }
     
     if (m_pShader != nullptr) m_pShader->Initialize();
+    else
+    {
+        CErrorHandler::ErrorMessage(4, "Couldn't initialize shader!");
+        return -4;
+    }
 
     m_pMesh = nullptr;
     if (m_pMesh == nullptr) m_pMesh = new CMesh();
@@ -195,7 +206,7 @@ int CEngine::Run(void)
     return 0;
 }
 
-int CEngine::Finalize(void)
+int32_t CEngine::Finalize(void)
 {
     if (m_pViewport != nullptr) m_pViewport->Finalize();
     if (m_pShader != nullptr) m_pShader->Finalize();
