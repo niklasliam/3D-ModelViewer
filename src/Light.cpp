@@ -1,4 +1,5 @@
 #include "../Light.h"
+#include "../ErrorHandler.h"
 
 /// <summary>
 /// Initiate the light source and light cube.
@@ -27,7 +28,7 @@ void CLight::Initialize()
 /// <param name="camera">Camera reference to calculate view and projection matrix</param>
 /// <param name="screenWidth">Reference for the width of the screen</param>
 /// <param name="screenHeight">Reference for the height of the screen</param>
-void CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth, int32_t a_screenHeight)
+int32_t CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth, int32_t a_screenHeight)
 {
 	//Activate main shader, that renders model
 	glUseProgram(a_mainShader.GetProgramID());
@@ -72,13 +73,13 @@ void CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth
 	//Uniforms will only be set, if light shader is valid
 	if (m_pLightShader == nullptr)
 	{
-		std::cerr << "ERROR: Light shader is null!" << std::endl;
-		return;
+		CErrorHandler::ErrorMessage(30, "Light shader is invalid!");
+		return -30;
 	}
 	if (m_pLightShader->GetProgramID() == 0)
 	{
-		std::cerr << "ERROR: Light shader program ID is not compiled!" << std::endl;
-		return;
+		CErrorHandler::ErrorMessage(31, "Couldn't compile light shader ID!");
+		return -31;
 	}
 
 	//Pass on matrixes to light shader
@@ -88,6 +89,14 @@ void CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth
 
 	//Draw light cube with current light shader 
 	if (m_pLightCube != nullptr) m_pLightCube->Run();
+	else
+	{
+		CErrorHandler::ErrorMessage(32, "Couldn't draw light cube with light shader");
+		return -32;
+	}
+
+
+	return 0;
 }
 
 /// <summary>

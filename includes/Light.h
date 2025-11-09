@@ -16,7 +16,7 @@ class CLight
 {
 public:
     void Initialize();
-    void Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth, int32_t a_screenHeight);
+    int32_t Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth, int32_t a_screenHeight);
     void Finalize();
 
 private:

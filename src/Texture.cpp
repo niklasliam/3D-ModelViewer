@@ -6,12 +6,13 @@
 #include<iostream>
 #include<string>
 #include <vector>
+#include"../ErrorHandler.h"
 
 /// <summary>
 /// Configure and create two 2D textures, 
 /// that will be used for the main object.
 /// </summary>
-void CTexture::Initialize(void) 
+int32_t CTexture::Initialize(void) 
 {
     //Create the new textures and bind them as active
     glGenTextures(1, &m_iFirstTexture);
@@ -39,7 +40,8 @@ void CTexture::Initialize(void)
     }
     else
     {
-        std::cerr << "ERROR: First texture couldn't be loaded!" << std::endl;
+        CErrorHandler::ErrorMessage(18, "Couldn't load first texture!");
+        return -18;
     }
 
     //Bind the second texture
@@ -55,12 +57,14 @@ void CTexture::Initialize(void)
     }
     else
     {
-        std::cerr << "ERROR: Second texture couldn't be loaded!" << std::endl;
+        CErrorHandler::ErrorMessage(19, "Couldn't load the second texture!");
+        return -19;
     }
 
     //Clean up the image data
     stbi_image_free(m_cFirstTextureData);
     stbi_image_free(m_cSecondTextureData);
+    return 0;
 }
 
 /// <summary>
@@ -111,8 +115,9 @@ int32_t CTexture::LoadSkybox(void)
         }
         else
         {
-            std::cerr << "ERROR: Cubemap failed to load at path: " << m_faces[i] << std::endl;
+            CErrorHandler::ErrorMessage(16, "Couldn't initialize skybox shader!");
             stbi_image_free(m_cSkyboxTextureData);
+            return -16;
         }
     }
     //Set filter and maping for cube map

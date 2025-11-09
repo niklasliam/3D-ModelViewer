@@ -57,7 +57,12 @@ int32_t CEngine::Initialize(void)
 
 int32_t CEngine::Run(void)
 {
-    if (m_pViewport != nullptr) if (m_pViewport->Run() < 0) return -1; 
+    if (m_pViewport != nullptr) if (m_pViewport->Run() < 0) 
+    {
+        CErrorHandler::ErrorMessage(3, "Viewport wasn't able to run!");
+        return -3;
+    }
+       
 
     //Depth test for 3D
     glEnable(GL_DEPTH_TEST);
@@ -70,25 +75,35 @@ int32_t CEngine::Run(void)
         //Read vertex and fragment shader files and compile them
         if (!m_pShader->LoadFromFiles("../shaders/default.vert", "../shaders/default.frag"))
         {
-            CErrorHandler::ErrorMessage(3, "Failed to load shader!");
-            return -3;
+            CErrorHandler::ErrorMessage(6, "Failed to load main object shader!");
+            return -6;
         }
     }
     
     if (m_pShader != nullptr) m_pShader->Initialize();
     else
     {
-        CErrorHandler::ErrorMessage(4, "Couldn't initialize shader!");
-        return -4;
+        CErrorHandler::ErrorMessage(9, "Couldn't initialize shader!");
+        return -9;
     }
 
     m_pMesh = nullptr;
     if (m_pMesh == nullptr) m_pMesh = new CMesh();
     if (m_pMesh != nullptr) m_pMesh->Initialize();
+    else
+    {
+        CErrorHandler::ErrorMessage(11, "Couldn't initialize mesh!");
+        return -11;
+    }
     
     m_pLight = nullptr;
     if (m_pLight == nullptr) m_pLight = new CLight();
     if (m_pLight != nullptr) m_pLight->Initialize();
+    else
+    {
+        CErrorHandler::ErrorMessage(12, "Couldn't initialize light!");
+        return -12;
+    }
     
    m_pSkyBoxShader = nullptr;
    if (m_pSkyBoxShader == nullptr) m_pSkyBoxShader = new CShader();
@@ -96,34 +111,72 @@ int32_t CEngine::Run(void)
    {
        if (!m_pSkyBoxShader->LoadFromFiles("../shaders/skybox.vert", "../shaders/skybox.frag"))
        {
-           std::cerr << "ERROR: Couldn't load sky shader data!" << std::endl;
-           return -3;
+           CErrorHandler::ErrorMessage(13, "Failed to load skybox shader!");
+           return -13;
        }
        m_pSkyBoxShader->Initialize();
+   }
+   else
+   {
+       CErrorHandler::ErrorMessage(14, "Couldn't initialize skybox shader!");
+       return -14;
    }
 
    m_pSkybox = nullptr;
    if (m_pSkybox == nullptr) m_pSkybox = new CSkyBox();
    if (m_pSkybox != nullptr) m_pSkybox->Initialize();
+   else
+   {
+       CErrorHandler::ErrorMessage(15, "Couldn't initialize skybox!");
+       return -15;
+   }
 
    m_pTexture = nullptr;
    if (m_pTexture == nullptr) m_pTexture = new CTexture();
 
    if(m_pTexture != nullptr) m_iSkyboxTexture = m_pTexture->LoadSkybox();
+   else
+   {
+       CErrorHandler::ErrorMessage(17, "Couldn't load skybox texture!");
+       return -17;
+   }
 
    if (m_pTexture != nullptr) m_pTexture->Initialize();
+   else 
+   {
+       CErrorHandler::ErrorMessage(20, "Couldn't initialize the texture!");
+       return -20;
+   }
  
    m_pTransform = nullptr;
    if (m_pTransform == nullptr) m_pTransform = new CTransform();
    if (m_pTransform != nullptr) m_pTransform->Initialize();
+   else
+   {
+       CErrorHandler::ErrorMessage(21, "Couldn't initialize the transform!");
+       return -21;
+   }
+
 
     //Get window object
     GLFWwindow* pGLFWWindow = nullptr;
     if (m_pViewport != nullptr)  pGLFWWindow = m_pViewport->GetGLFWWindow();
+    else
+    {
+        CErrorHandler::ErrorMessage(22, "Couldn't fetch GLFWWindow!");
+        return -22;
+    }
+
+
        
     m_pCamera = nullptr;
     if (m_pCamera == nullptr) m_pCamera = new CCamera();
     if (m_pCamera != nullptr) m_pCamera->Initialize(pGLFWWindow);
+    else
+    {
+        CErrorHandler::ErrorMessage(23, "Couldn't initialize Camera!");
+        return -23;
+    }
 
     //Save the user pointer to the viewport object
     glfwSetWindowUserPointer(pGLFWWindow, this);
@@ -167,11 +220,26 @@ int32_t CEngine::Run(void)
         {         
             m_pSkybox->Run(*m_pSkyBoxShader, *m_pCamera, m_iSkyboxTexture, m_iScreenWidth, m_iScreenHeight);
         }
+        else
+        {
+            CErrorHandler::ErrorMessage(24, "Couldn't run the skybox!");
+            return -24;
+        }
 
 
         if (m_pShader != nullptr) m_pShader->Run();
+        else 
+        {
+            CErrorHandler::ErrorMessage(25, "Couldn't initialize Camera!");
+            return -25;
+        }
 
         if (m_pTexture != nullptr) m_pTexture->Run();
+        else
+        {
+            CErrorHandler::ErrorMessage(26, "Couldn't run the texture!");
+            return -26;
+        }
 
         if (m_pShader != nullptr)
         {
@@ -188,17 +256,35 @@ int32_t CEngine::Run(void)
         }
 
         if (m_pCamera != nullptr) m_pCamera->Run(m_fDeltaTime);
+        else
+        {
+            CErrorHandler::ErrorMessage(27, "Couldn't run the camera!");
+            return -27;
+        }
 
         if (m_pTransform != nullptr) m_pTransform->Run(*m_pShader, *m_pCamera);
-
+        else
+        {
+            CErrorHandler::ErrorMessage(28, "Couldn't run the transform!");
+            return -28;
+        }
 
         //Draw Mesh
         if (m_pMesh != nullptr) m_pMesh->Run();
+        else
+        {
+            CErrorHandler::ErrorMessage(29, "Couldn't run the mesh!");
+            return -29;
+        }
         glUseProgram(m_pShader->GetProgramID());
 
 
         if (m_pLight != nullptr) m_pLight->Run(*m_pShader, *m_pCamera, m_iScreenWidth, m_iScreenHeight);
-
+        else
+        {
+            CErrorHandler::ErrorMessage(33, "Couldn't run light");
+            return -33;
+        }
 
         //Background drawing (no buffering)
         glfwSwapBuffers(pGLFWWindow);

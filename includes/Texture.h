@@ -9,7 +9,7 @@
 class CTexture
 {
 public:
-	void Initialize(void);
+	int32_t Initialize(void);
 	void Run(void);
 	void Finalize(void);
 	int32_t LoadSkybox(void);

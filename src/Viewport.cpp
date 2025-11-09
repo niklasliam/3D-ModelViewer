@@ -31,9 +31,9 @@ int32_t CViewport::Run(void)
     //Errorhandling if window failed to be created
     if (m_pWindow == nullptr)
     {
-        CErrorHandler::ErrorMessage(1, "Window creation has failed!");
+        CErrorHandler::ErrorMessage(4, "Window creation has failed!");
         glfwTerminate();
-        return -1;
+        return -4;
     }
 
     //The created window gets the needed active OpenGL context
@@ -42,11 +42,10 @@ int32_t CViewport::Run(void)
     //If possible, use glad to load OpenGL functions
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
     {
-        std::cerr << "ERROR 2: Glad Binding failed!" << std::endl;
+        CErrorHandler::ErrorMessage(5, "Glad couldn't be used!");
         glfwTerminate();
-        return -2;
+        return -5;
     }
-
     return 0;
 }
 

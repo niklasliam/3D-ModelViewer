@@ -1,12 +1,13 @@
 #include "../Shader.h"
 #include <fstream>
 #include <sstream>
+#include "../ErrorHandler.h"
 
 /// <summary>
 ///  Create and link the shader program,
 ///  using the fragment and vertex shader.
 /// </summary>
-void CShader::Initialize(void)
+int32_t CShader::Initialize(void)
 {
 	//Create shader program object
 	m_iShaderProgram = glCreateProgram();
@@ -23,8 +24,10 @@ void CShader::Initialize(void)
 	if (!m_iSuccess)
 	{
 		glGetProgramInfoLog(m_iShaderProgram, 512, nullptr, m_cInfoLog);
-		std::cerr << "ERROR: Linking Shader failed:\n" << m_cInfoLog << std::endl;
+		CErrorHandler::ErrorMessage(10, "Linking shader program was unsuccessfull!");
+		return -10;
 	}
+	return 0;
 }
 
 /// <summary>
@@ -80,8 +83,8 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	glGetShaderiv(m_iVertexShader, GL_COMPILE_STATUS, &m_iSuccess);
 	if (!m_iSuccess) {
 		glGetShaderInfoLog(m_iVertexShader, 512, nullptr, m_cInfoLog);
-		std::cerr << "ERROR: Vertex Shader Compile Failed:\n" << m_cInfoLog << std::endl;
-		return false;
+		CErrorHandler::ErrorMessage(7, "Vertex Shader Compile Failed!");
+		return -7;
 	}
 
 	//Create fragment shader
@@ -97,8 +100,8 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	glGetShaderiv(m_iFragmentShader, GL_COMPILE_STATUS, &m_iSuccess);
 	if (!m_iSuccess) {
 		glGetShaderInfoLog(m_iFragmentShader, 512, nullptr, m_cInfoLog);
-		std::cerr << "ERROR: Fragment Shader Compile Failed:\n" << m_cInfoLog << std::endl;
-		return false;
+		CErrorHandler::ErrorMessage(8, "Fragment Shader Compile Failed!");
+		return -8;
 	}
 
 	return true;

@@ -11,7 +11,7 @@
 class CShader
 {
 public:
-	void Initialize(void);
+	int32_t Initialize(void);
 	void Run(void);
 	bool LoadFromFiles(const std::string& a_vertexPath, const std::string& a_fragmentPath);
 	void Finalize(void);
