@@ -5,7 +5,8 @@
 /// </summary>
 void CSkyBox::Initialize()
 {
-    m_fSkyboxVertices = {
+    m_fSkyboxVertices = 
+    {
      -1.0f, -1.0f, -1.0f, 
       1.0f, -1.0f, -1.0f, 
       1.0f,  1.0f, -1.0f, 
@@ -16,7 +17,8 @@ void CSkyBox::Initialize()
      -1.0f,  1.0f,  1.0f  
     };
 
-    m_iSkyboxIndices = {
+    m_iSkyboxIndices = 
+    {
         //Back
         0,1,2,2,3,0,  
         //Front
@@ -61,7 +63,7 @@ void CSkyBox::Initialize()
 /// <param name="cubemapTexture">Texture for the cubemap</param>
 /// <param name="screenWidth">Width data that is used for the screen</param>
 /// <param name="screenHeight">Height data that is used for the screen</param>
-void CSkyBox::Run(CShader& a_shader, const CCamera& a_camera, GLuint a_cubemapTexture, int32_t a_screenWidth, int32_t a_screenHeight)
+void CSkyBox::Render(CShader& a_shader, const CCamera& a_camera, GLuint a_cubemapTexture, int32_t a_screenWidth, int32_t a_screenHeight)
 {
     //Deactivate the skybox being able to change depth
     glDepthMask(GL_FALSE); 
@@ -69,12 +71,12 @@ void CSkyBox::Run(CShader& a_shader, const CCamera& a_camera, GLuint a_cubemapTe
     glDepthFunc(GL_LEQUAL);
 
     //Actiavte the skybox shader
-    a_shader.Run();
+    a_shader.Activate();
 
     //Create view without translation, so ths skybox is always around the camera
     glm::mat4 view = glm::mat4(glm::mat3(a_camera.GetViewMatrix()));
     //Create perspective projection based on camera FOV and window data
-    glm::mat4 projection = glm::perspective(glm::radians(a_camera.GetFOV()), (float)a_screenWidth / 
+    glm::mat4 projection = glm::perspective(glm::radians(a_camera.GetFieldOfView()), (float)a_screenWidth / 
                                            (float)a_screenHeight, 0.1f, 100.0f);
 
     //Pass on matrixes to shader

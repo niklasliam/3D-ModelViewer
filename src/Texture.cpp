@@ -71,7 +71,7 @@ int32_t CTexture::Initialize(void)
 /// Activate both of the textures and bind them,
 /// for the shader to use them later on.
 /// </summary>
-void CTexture::Run(void)
+void CTexture::ActivateTextures(void)
 {
     //Activate first texture and bind it
     glActiveTexture(GL_TEXTURE0);
@@ -88,17 +88,6 @@ void CTexture::Run(void)
 /// <returns>The created cubemap texture ID</returns>
 int32_t CTexture::LoadSkybox(void)
 {
-    //A list with the 6 texture files in order
-    m_faces = 
-    {
-        "../textures/skybox/right.jpg",
-        "../textures/skybox/left.jpg",
-        "../textures/skybox/top.jpg",
-        "../textures/skybox/bottom.jpg",
-        "../textures/skybox/front.jpg",
-        "../textures/skybox/back.jpg"
-    };
-
     //Create cumbe map texture object
     glGenTextures(1, &m_iSkyboxTexture);
     //Bind the cubmap

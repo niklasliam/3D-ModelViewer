@@ -15,7 +15,7 @@ void CTransform::Initialize()
 /// </summary>
 /// <param name="shader">The shader of the game object</param>
 /// <param name="camera">The camera that is controlled by the user</param>
-void CTransform::Run(const CShader& a_shader, const CCamera& a_camera)
+void CTransform::Calculate(const CShader& a_shader, const CCamera& a_camera)
 {
     m_model = glm::mat4(1.0f);
     //Roatate the object over time
@@ -41,10 +41,5 @@ void CTransform::Run(const CShader& a_shader, const CCamera& a_camera)
     glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(m_model));
     glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(m_view));
     glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(m_projection));
-
-}
-
-void CTransform::Finalize()
-{
 
 }

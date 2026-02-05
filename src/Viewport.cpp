@@ -23,7 +23,7 @@ void CViewport::Initialize(void)
 /// <summary>
 /// Creation of the window that will be used. 
 /// </summary>
-int32_t CViewport::Run(void)
+int32_t CViewport::CreateWindow(void)
 {
     //Create the application window with an own name
     m_pWindow = glfwCreateWindow(1700, 900, "3D-ModelViewer", nullptr, nullptr);

@@ -33,7 +33,7 @@ int32_t CShader::Initialize(void)
 /// <summary>
 /// Activate the shader program, to use it for rendering.
 /// </summary>
-void CShader::Run(void)
+void CShader::Activate(void) const
 {
 	glUseProgram(m_iShaderProgram);
 }

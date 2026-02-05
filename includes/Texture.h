@@ -1,3 +1,22 @@
+/*****************************************************************************
+* Project: 3D-ModelViewer
+* File   : Tetxture.h
+* Date   : 05.10.2025
+* Author : Niklas Mosbach
+*
+* Description:
+* This header is responsible for loading, configuring and activatingthe textures.
+*
+* These coded instructions, statements, and computer programs contain
+* proprietary information of the author and are protected by Federal
+* copyright law. They may not be disclosed to third parties or copied
+* or duplicated in any form, in whole or in part, without the prior
+* written consent of the author.
+*
+* History:
+* 05.10.2025 NM Created
+******************************************************************************/
+
 #ifndef TEXTURE_H
 #define TEXTURE_H
 
@@ -10,21 +29,63 @@ class CTexture
 {
 public:
 	int32_t Initialize(void);
-	void Run(void);
+	void ActivateTextures(void);
 	void Finalize(void);
 	int32_t LoadSkybox(void);
 
 private:
+
+	/// <summary>
+	/// First texture (2D) for object.
+	/// </summary>
 	uint32_t m_iFirstTexture = 0;
+	/// <summary>
+	/// Second texture (2D) for object.
+	/// </summary>
 	uint32_t m_iSecondTexture = 0;
+	/// <summary>
+	/// Texture for skybox.
+	/// </summary>
 	uint32_t m_iSkyboxTexture = 0;
+
+	/// <summary>
+	/// Width of current texture.
+	/// </summary>
 	int32_t m_iWidth = 0;
+	/// <summary>
+	/// Height of current texture.
+	/// </summary>
 	int32_t m_iHeight = 0;
+	/// <summary>
+	/// Number of color channels for current textures.
+	/// </summary>
 	int32_t m_iChannels = 0;
+
+	/// <summary>
+	/// Data for first texture.
+	/// </summary>
 	unsigned char* m_cFirstTextureData = { 0 };
+	/// <summary>
+	/// Data for second texture.
+	/// </summary>
 	unsigned char* m_cSecondTextureData = { 0 };
+	/// <summary>
+	/// Data for skybox texture.
+	/// </summary>
 	unsigned char* m_cSkyboxTextureData = { 0 };
-	std::vector<std::string> m_faces;
+
+	/// <summary>
+	/// A list with the 6 texture files in order.
+	/// </summary>
+	std::vector<std::string>  m_faces =
+	{
+		"../textures/skybox/right.jpg",
+		"../textures/skybox/left.jpg",
+		"../textures/skybox/top.jpg",
+		"../textures/skybox/bottom.jpg",
+		"../textures/skybox/front.jpg",
+		"../textures/skybox/back.jpg"
+	};
 };
 
 

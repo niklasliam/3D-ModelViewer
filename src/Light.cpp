@@ -28,7 +28,7 @@ void CLight::Initialize()
 /// <param name="camera">Camera reference to calculate view and projection matrix</param>
 /// <param name="screenWidth">Reference for the width of the screen</param>
 /// <param name="screenHeight">Reference for the height of the screen</param>
-int32_t CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth, int32_t a_screenHeight)
+int32_t CLight::RenderAndUpdate(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth, int32_t a_screenHeight)
 {
 	//Activate main shader, that renders model
 	glUseProgram(a_mainShader.GetProgramID());
@@ -49,14 +49,14 @@ int32_t CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWi
 	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
 
 	//Initialize projection matrix and pass it on to main shader
-	glm::mat4 projection = glm::perspective(glm::radians(a_camera.GetFOV()),
+	glm::mat4 projection = glm::perspective(glm::radians(a_camera.GetFieldOfView()),
 		(float)a_screenWidth / a_screenHeight, 0.1f, 100.0f);
 	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
 	//Activate light shader
-	if (m_pLightShader != nullptr) m_pLightShader->Run();
+	if (m_pLightShader != nullptr) m_pLightShader->Activate();
 	//Draw light cube
-	if (m_pLightCube != nullptr) m_pLightCube->RunLightCube();
+	if (m_pLightCube != nullptr) m_pLightCube->RenderAndConfigureLightCube();
 
 	//Reset model
 	model = glm::mat4(1.0f);
@@ -67,7 +67,7 @@ int32_t CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWi
 
 	//Get view and projection matrix of camera again
 	view = a_camera.GetViewMatrix();
-	projection = glm::perspective(glm::radians(a_camera.GetFOV()),
+	projection = glm::perspective(glm::radians(a_camera.GetFieldOfView()),
 		(float)a_screenWidth / a_screenHeight, 0.1f, 100.0f);
 
 	//Uniforms will only be set, if light shader is valid
@@ -88,7 +88,7 @@ int32_t CLight::Run(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWi
 	glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
 
 	//Draw light cube with current light shader 
-	if (m_pLightCube != nullptr) m_pLightCube->Run();
+	if (m_pLightCube != nullptr) m_pLightCube->RenderAndConfigure();
 	else
 	{
 		CErrorHandler::ErrorMessage(32, "Couldn't draw light cube with light shader");

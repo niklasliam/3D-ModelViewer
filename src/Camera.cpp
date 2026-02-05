@@ -24,7 +24,7 @@ void CCamera::Initialize(GLFWwindow* a_window)
 /// Is responsible for the camera movement.
 /// </summary>
 /// <param name="deltaTime">Time in seconds since last frame</param>
-void CCamera::Run(float a_deltaTime)
+void CCamera::MoveCamera(float a_deltaTime)
 {
     //Make velocity independant from frame rate
     m_fVelocity = m_fSpeed * a_deltaTime;
@@ -98,7 +98,3 @@ void CCamera::ProcessMouseMovement(float a_xposition, float a_yposition)
     m_cameraFront = glm::normalize(m_front);
 }
 
-void CCamera::Finalize()
-{
-
-}

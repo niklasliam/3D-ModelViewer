@@ -109,7 +109,7 @@ void CMesh::Initialize()
 }
 
 //Render the configured main object
-void CMesh::Run()
+void CMesh::RenderAndConfigure()
 {
 	//Activate VAO
 	glBindVertexArray(m_iVAO);
@@ -183,7 +183,7 @@ void CMesh::CreateLightCube()
 /// <summary>
 /// To render the light cube.
 /// </summary>
-void CMesh::RunLightCube()
+void CMesh::RenderAndConfigureLightCube()
 {
 	//Activate light cube VAO
 	glBindVertexArray(m_iLightVAO);

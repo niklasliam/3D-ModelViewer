@@ -57,7 +57,7 @@ int32_t CEngine::Initialize(void)
 
 int32_t CEngine::Run(void)
 {
-    if (m_pViewport != nullptr) if (m_pViewport->Run() < 0) 
+    if (m_pViewport != nullptr) if (m_pViewport->CreateWindow() < 0) 
     {
         CErrorHandler::ErrorMessage(3, "Viewport wasn't able to run!");
         return -3;
@@ -218,7 +218,7 @@ int32_t CEngine::Run(void)
         //Draw Skybox
         if (m_pSkyBoxShader != nullptr && m_pSkybox != nullptr)
         {         
-            m_pSkybox->Run(*m_pSkyBoxShader, *m_pCamera, m_iSkyboxTexture, m_iScreenWidth, m_iScreenHeight);
+            m_pSkybox->Render(*m_pSkyBoxShader, *m_pCamera, m_iSkyboxTexture, m_iScreenWidth, m_iScreenHeight);
         }
         else
         {
@@ -227,14 +227,14 @@ int32_t CEngine::Run(void)
         }
 
 
-        if (m_pShader != nullptr) m_pShader->Run();
+        if (m_pShader != nullptr) m_pShader->Activate();
         else 
         {
             CErrorHandler::ErrorMessage(25, "Couldn't initialize Camera!");
             return -25;
         }
 
-        if (m_pTexture != nullptr) m_pTexture->Run();
+        if (m_pTexture != nullptr) m_pTexture->ActivateTextures();
         else
         {
             CErrorHandler::ErrorMessage(26, "Couldn't run the texture!");
@@ -255,14 +255,14 @@ int32_t CEngine::Run(void)
             glUniform3f(m_iObjectColor, 1, 1, 1);
         }
 
-        if (m_pCamera != nullptr) m_pCamera->Run(m_fDeltaTime);
+        if (m_pCamera != nullptr) m_pCamera->MoveCamera(m_fDeltaTime);
         else
         {
             CErrorHandler::ErrorMessage(27, "Couldn't run the camera!");
             return -27;
         }
 
-        if (m_pTransform != nullptr) m_pTransform->Run(*m_pShader, *m_pCamera);
+        if (m_pTransform != nullptr) m_pTransform->Calculate(*m_pShader, *m_pCamera);
         else
         {
             CErrorHandler::ErrorMessage(28, "Couldn't run the transform!");
@@ -270,7 +270,7 @@ int32_t CEngine::Run(void)
         }
 
         //Draw Mesh
-        if (m_pMesh != nullptr) m_pMesh->Run();
+        if (m_pMesh != nullptr) m_pMesh->RenderAndConfigure();
         else
         {
             CErrorHandler::ErrorMessage(29, "Couldn't run the mesh!");
@@ -279,7 +279,7 @@ int32_t CEngine::Run(void)
         glUseProgram(m_pShader->GetProgramID());
 
 
-        if (m_pLight != nullptr) m_pLight->Run(*m_pShader, *m_pCamera, m_iScreenWidth, m_iScreenHeight);
+        if (m_pLight != nullptr) m_pLight->RenderAndUpdate(*m_pShader, *m_pCamera, m_iScreenWidth, m_iScreenHeight);
         else
         {
             CErrorHandler::ErrorMessage(33, "Couldn't run light");
