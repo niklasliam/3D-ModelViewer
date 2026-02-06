@@ -49,7 +49,7 @@ int32_t CEngine::Initialize(void)
     if (m_pViewport != nullptr) m_pViewport->Initialize(); 
     else
     {
-        CErrorHandler::ErrorMessage(2, "Couldn't initialize Viewport!");
+        CErrorHandler::ErrorMessage(2, M_S_INIVIEW_CMD);
         return -2;
     }
 }
@@ -59,7 +59,7 @@ int32_t CEngine::Run(void)
 {
     if (m_pViewport != nullptr) if (m_pViewport->CreateWindow() < 0) 
     {
-        CErrorHandler::ErrorMessage(3, "Viewport wasn't able to run!");
+        CErrorHandler::ErrorMessage(3, M_S_RUNVIEW_CMD);
         return -3;
     }
        
@@ -73,9 +73,9 @@ int32_t CEngine::Run(void)
     if (m_pShader != nullptr)
     {
         //Read vertex and fragment shader files and compile them
-        if (!m_pShader->LoadFromFiles("../shaders/default.vert", "../shaders/default.frag"))
+        if (!m_pShader->LoadFromFiles(M_S_SHDRVRT_CMD, M_S_SHDRFRG_CMD))
         {
-            CErrorHandler::ErrorMessage(6, "Failed to load main object shader!");
+            CErrorHandler::ErrorMessage(6, M_S_MAINSHD_CMD);
             return -6;
         }
     }
@@ -83,7 +83,7 @@ int32_t CEngine::Run(void)
     if (m_pShader != nullptr) m_pShader->Initialize();
     else
     {
-        CErrorHandler::ErrorMessage(9, "Couldn't initialize shader!");
+        CErrorHandler::ErrorMessage(9, M_S_INISHDR_CMD);
         return -9;
     }
 
@@ -92,7 +92,7 @@ int32_t CEngine::Run(void)
     if (m_pMesh != nullptr) m_pMesh->Initialize();
     else
     {
-        CErrorHandler::ErrorMessage(11, "Couldn't initialize mesh!");
+        CErrorHandler::ErrorMessage(11, M_S_INIMESH_CMD);
         return -11;
     }
     
@@ -101,7 +101,7 @@ int32_t CEngine::Run(void)
     if (m_pLight != nullptr) m_pLight->Initialize();
     else
     {
-        CErrorHandler::ErrorMessage(12, "Couldn't initialize light!");
+        CErrorHandler::ErrorMessage(12, M_S_INILGHT_CMD);
         return -12;
     }
     
@@ -109,16 +109,16 @@ int32_t CEngine::Run(void)
    if (m_pSkyBoxShader == nullptr) m_pSkyBoxShader = new CShader();
    if (m_pSkyBoxShader != nullptr)
    {
-       if (!m_pSkyBoxShader->LoadFromFiles("../shaders/skybox.vert", "../shaders/skybox.frag"))
+       if (!m_pSkyBoxShader->LoadFromFiles(M_S_SKBXVRT_CMD, M_S_SKBXFRG_CMD))
        {
-           CErrorHandler::ErrorMessage(13, "Failed to load skybox shader!");
+           CErrorHandler::ErrorMessage(13, M_S_SKBXSHD_CMD);
            return -13;
        }
        m_pSkyBoxShader->Initialize();
    }
    else
    {
-       CErrorHandler::ErrorMessage(14, "Couldn't initialize skybox shader!");
+       CErrorHandler::ErrorMessage(14, M_S_INISKBX_CMD);
        return -14;
    }
 
@@ -127,7 +127,7 @@ int32_t CEngine::Run(void)
    if (m_pSkybox != nullptr) m_pSkybox->Initialize();
    else
    {
-       CErrorHandler::ErrorMessage(15, "Couldn't initialize skybox!");
+       CErrorHandler::ErrorMessage(15, M_S_INISKYB_CMD);
        return -15;
    }
 
@@ -137,14 +137,14 @@ int32_t CEngine::Run(void)
    if(m_pTexture != nullptr) m_iSkyboxTexture = m_pTexture->LoadSkybox();
    else
    {
-       CErrorHandler::ErrorMessage(17, "Couldn't load skybox texture!");
+       CErrorHandler::ErrorMessage(17, M_S_SKBXTXT_CMD);
        return -17;
    }
 
    if (m_pTexture != nullptr) m_pTexture->Initialize();
    else 
    {
-       CErrorHandler::ErrorMessage(20, "Couldn't initialize the texture!");
+       CErrorHandler::ErrorMessage(20, M_S_INITTXT_CMD);
        return -20;
    }
  
@@ -153,7 +153,7 @@ int32_t CEngine::Run(void)
    if (m_pTransform != nullptr) m_pTransform->Initialize();
    else
    {
-       CErrorHandler::ErrorMessage(21, "Couldn't initialize the transform!");
+       CErrorHandler::ErrorMessage(21, M_S_INITRNS_CMD);
        return -21;
    }
 
@@ -163,7 +163,7 @@ int32_t CEngine::Run(void)
     if (m_pViewport != nullptr)  pGLFWWindow = m_pViewport->GetGLFWWindow();
     else
     {
-        CErrorHandler::ErrorMessage(22, "Couldn't fetch GLFWWindow!");
+        CErrorHandler::ErrorMessage(22, M_S_GLFWWND_CMD);
         return -22;
     }
 
@@ -174,7 +174,7 @@ int32_t CEngine::Run(void)
     if (m_pCamera != nullptr) m_pCamera->Initialize(pGLFWWindow);
     else
     {
-        CErrorHandler::ErrorMessage(23, "Couldn't initialize Camera!");
+        CErrorHandler::ErrorMessage(23, M_S_INITCAM_CMD);
         return -23;
     }
 
@@ -222,7 +222,7 @@ int32_t CEngine::Run(void)
         }
         else
         {
-            CErrorHandler::ErrorMessage(24, "Couldn't run the skybox!");
+            CErrorHandler::ErrorMessage(24, M_S_RUNSKBX_CMD);
             return -24;
         }
 
@@ -230,42 +230,42 @@ int32_t CEngine::Run(void)
         if (m_pShader != nullptr) m_pShader->Activate();
         else 
         {
-            CErrorHandler::ErrorMessage(25, "Couldn't initialize Camera!");
+            CErrorHandler::ErrorMessage(25, M_S_INITCAM_CMD);
             return -25;
         }
 
         if (m_pTexture != nullptr) m_pTexture->ActivateTextures();
         else
         {
-            CErrorHandler::ErrorMessage(26, "Couldn't run the texture!");
+            CErrorHandler::ErrorMessage(26, M_S_RUNTEXT_CMD);
             return -26;
         }
 
         if (m_pShader != nullptr)
         {
             //Set Uniform, let sampler know wich texture to bind
-            m_iFirstTexture = glGetUniformLocation(m_pShader->GetProgramID(), "ourTexture1");
+            m_iFirstTexture = glGetUniformLocation(m_pShader->GetProgramID(), M_S_TEXTUONE_CMD);
             glUniform1i(m_iFirstTexture, 0);
 
-            m_iSecondTexture = glGetUniformLocation(m_pShader->GetProgramID(), "ourTexture2");
+            m_iSecondTexture = glGetUniformLocation(m_pShader->GetProgramID(), M_S_TEXTUTWO_CMD);
             glUniform1i(m_iSecondTexture, 1);
 
             //Set object color 
-            m_iObjectColor = glGetUniformLocation(m_pShader->GetProgramID(), "objectColor");
+            m_iObjectColor = glGetUniformLocation(m_pShader->GetProgramID(), M_S_TEXTOBJT_CMD);
             glUniform3f(m_iObjectColor, 1, 1, 1);
         }
 
         if (m_pCamera != nullptr) m_pCamera->MoveCamera(m_fDeltaTime);
         else
         {
-            CErrorHandler::ErrorMessage(27, "Couldn't run the camera!");
+            CErrorHandler::ErrorMessage(27, M_S_RUNCAME_CMD);
             return -27;
         }
 
         if (m_pTransform != nullptr) m_pTransform->Calculate(*m_pShader, *m_pCamera);
         else
         {
-            CErrorHandler::ErrorMessage(28, "Couldn't run the transform!");
+            CErrorHandler::ErrorMessage(28, M_S_RUNTRNS_CMD);
             return -28;
         }
 
@@ -273,7 +273,7 @@ int32_t CEngine::Run(void)
         if (m_pMesh != nullptr) m_pMesh->RenderAndConfigure();
         else
         {
-            CErrorHandler::ErrorMessage(29, "Couldn't run the mesh!");
+            CErrorHandler::ErrorMessage(29, M_S_RUNMESH_CMD);
             return -29;
         }
         glUseProgram(m_pShader->GetProgramID());
@@ -282,7 +282,7 @@ int32_t CEngine::Run(void)
         if (m_pLight != nullptr) m_pLight->RenderAndUpdate(*m_pShader, *m_pCamera, m_iScreenWidth, m_iScreenHeight);
         else
         {
-            CErrorHandler::ErrorMessage(33, "Couldn't run light");
+            CErrorHandler::ErrorMessage(33, M_S_RUNLGHT_CMD);
             return -33;
         }
 

@@ -28,8 +28,8 @@ int32_t CTexture::Initialize(void)
 
     //Load the image file (and rotate correctly)
     stbi_set_flip_vertically_on_load(true);
-    m_cFirstTextureData = stbi_load("../textures/container.jpg", &m_iWidth, &m_iHeight, &m_iChannels, 0);
-    m_cSecondTextureData = stbi_load("../textures/awesomeface.png", &m_iWidth, &m_iHeight, &m_iChannels, 0);
+    m_cFirstTextureData = stbi_load(M_S_CONTXT_CMD, &m_iWidth, &m_iHeight, &m_iChannels, 0);
+    m_cSecondTextureData = stbi_load(M_S_AWETXT_CMD, &m_iWidth, &m_iHeight, &m_iChannels, 0);
 
     //Bind the first texture
     glBindTexture(GL_TEXTURE_2D, m_iFirstTexture);
@@ -40,7 +40,7 @@ int32_t CTexture::Initialize(void)
     }
     else
     {
-        CErrorHandler::ErrorMessage(18, "Couldn't load first texture!");
+        CErrorHandler::ErrorMessage(18, M_S_FRSTTXT_CMD);
         return -18;
     }
 
@@ -57,7 +57,7 @@ int32_t CTexture::Initialize(void)
     }
     else
     {
-        CErrorHandler::ErrorMessage(19, "Couldn't load the second texture!");
+        CErrorHandler::ErrorMessage(19, M_S_SCNDTXT_CMD);
         return -19;
     }
 
@@ -104,7 +104,7 @@ int32_t CTexture::LoadSkybox(void)
         }
         else
         {
-            CErrorHandler::ErrorMessage(16, "Couldn't initialize skybox shader!");
+            CErrorHandler::ErrorMessage(16, M_S_INISKBX_CMD);
             stbi_image_free(m_cSkyboxTextureData);
             return -16;
         }

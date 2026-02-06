@@ -83,7 +83,7 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	glGetShaderiv(m_iVertexShader, GL_COMPILE_STATUS, &m_iSuccess);
 	if (!m_iSuccess) {
 		glGetShaderInfoLog(m_iVertexShader, 512, nullptr, m_cInfoLog);
-		CErrorHandler::ErrorMessage(7, "Vertex Shader Compile Failed!");
+		CErrorHandler::ErrorMessage(7, M_S_VRTSHDR_CMD);
 		return -7;
 	}
 
@@ -100,7 +100,7 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	glGetShaderiv(m_iFragmentShader, GL_COMPILE_STATUS, &m_iSuccess);
 	if (!m_iSuccess) {
 		glGetShaderInfoLog(m_iFragmentShader, 512, nullptr, m_cInfoLog);
-		CErrorHandler::ErrorMessage(8, "Fragment Shader Compile Failed!");
+		CErrorHandler::ErrorMessage(8, M_S_FRGSHDR_CMD);
 		return -8;
 	}
 

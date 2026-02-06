@@ -23,6 +23,7 @@
 #include <string>
 #include <vector>
 #include <cstdint>
+using namespace std;
 
 #pragma once
 class CTexture
@@ -86,7 +87,15 @@ private:
 		"../textures/skybox/front.jpg",
 		"../textures/skybox/back.jpg"
 	};
-};
 
+	/// <summary>
+	/// The text displays:
+	/// </summary>
+	const char* M_S_CONTXT_CMD = ("../textures/container.jpg");
+	const char* M_S_AWETXT_CMD = ("../textures/awesomeface.png");
+	const string M_S_FRSTTXT_CMD = string("Couldn't load first texture!");
+	const string M_S_SCNDTXT_CMD = string("Couldn't load the second texture!");
+	const string M_S_INISKBX_CMD = string("Couldn't initialize skybox shader!");
+};
 
 #endif // !TEXTURE_H

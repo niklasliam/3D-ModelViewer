@@ -38,8 +38,8 @@ void CTransform::Calculate(const CShader& a_shader, const CCamera& a_camera)
     m_projection = glm::perspective(glm::radians(45.0f), m_fAspect, 0.1f, 100.0f);
 
     //Send these three matrixes to shader
-    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "model"), 1, GL_FALSE, glm::value_ptr(m_model));
-    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(m_view));
-    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(m_projection));
+    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), M_S_MODEL_CMD), 1, GL_FALSE, glm::value_ptr(m_model));
+    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), M_S_VIEW_CMD), 1, GL_FALSE, glm::value_ptr(m_view));
+    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), M_S_PROJCT_CMD), 1, GL_FALSE, glm::value_ptr(m_projection));
 
 }

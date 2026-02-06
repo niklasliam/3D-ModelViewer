@@ -68,6 +68,10 @@ private:
 	/// The calculated frame values.
 	/// </summary>
 	float m_fAspect = 0;
+
+	const char* M_S_MODEL_CMD = ("model");
+	const char* M_S_VIEW_CMD = ("view");
+	const char* M_S_PROJCT_CMD = ("projection");
 };
 
 

@@ -21,9 +21,11 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 
+#include<string>
 #include<cstdint>
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+using namespace std;
 
 #pragma once
 class CViewport
@@ -40,6 +42,13 @@ private:
     /// Pointer for the GLFW window.
     /// </summary>
     GLFWwindow* m_pWindow = nullptr;
+
+    /// <summary>
+    /// The text displays:
+    /// </summary>
+    const char* M_S_MDLVWER_CMD = ("3D-ModelViewer");
+    const string M_S_WNDWFLD_CMD = string("Window creation has failed!");
+    const string M_S_GLADERR_CMD = string("Glad couldn't be used!");
 };
 
 

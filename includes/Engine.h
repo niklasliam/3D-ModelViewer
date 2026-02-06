@@ -30,7 +30,9 @@
 #include "Camera.h"
 #include "SkyBox.h"
 #include "Light.h"
+#include <string>
 #include <cstdint>
+using namespace std;
 
 #pragma once
 class CEngine
@@ -129,6 +131,37 @@ private:
 
 	static void MouseCallback(GLFWwindow* a_window, double a_xposition, double a_yposition);
 	static void FramebufferSizeCallback(GLFWwindow* a_window, int32_t a_width, int32_t a_height);
+
+	/// <summary>
+	/// The text displays:
+	/// </summary>
+	const string M_S_INIVIEW_CMD = string("Couldn't initialize Viewport!");
+	const string M_S_RUNVIEW_CMD = string("Viewport wasn't able to run!");
+	const string M_S_SHDRVRT_CMD = string("../shaders/default.vert");
+	const string M_S_SHDRFRG_CMD = string("../shaders/default.frag");
+	const string M_S_MAINSHD_CMD = string("Failed to load main object shader!");
+	const string M_S_INISHDR_CMD = string("Couldn't initialize shader!");
+	const string M_S_INIMESH_CMD = string("Couldn't initialize mesh!");
+	const string M_S_INILGHT_CMD = string("Couldn't initialize light!");
+	const string M_S_SKBXVRT_CMD = string("../shaders/skybox.vert");
+	const string M_S_SKBXFRG_CMD = string("../shaders/skybox.frag");
+	const string M_S_SKBXSHD_CMD = string("Failed to load skybox shader!");
+	const string M_S_INISKBX_CMD = string("Couldn't initialize skybox shader!");
+	const string M_S_INISKYB_CMD = string("Couldn't initialize skybox!");
+	const string M_S_SKBXTXT_CMD = string("Couldn't load skybox texture!");
+	const string M_S_INITTXT_CMD = string("Couldn't initialize the texture!");
+	const string M_S_INITRNS_CMD = string("Couldn't initialize the transform!");
+	const string M_S_GLFWWND_CMD = string("Couldn't fetch GLFWWindow!");
+	const string M_S_INITCAM_CMD = string("Couldn't initialize Camera!");
+	const string M_S_RUNSKBX_CMD = string("Couldn't run the skybox!");
+	const string M_S_RUNTEXT_CMD = string("Couldn't run the texture!");
+	const char* M_S_TEXTUONE_CMD = ("ourTexture1");
+	const char* M_S_TEXTUTWO_CMD = ("ourTexture2");
+	const char* M_S_TEXTOBJT_CMD = ("objectColor");
+	const string M_S_RUNCAME_CMD = string("Couldn't run the camera!");
+	const string M_S_RUNTRNS_CMD = string("Couldn't run the transform!");
+	const string M_S_RUNMESH_CMD = string("Couldn't run the mesh!");
+	const string M_S_RUNLGHT_CMD = string("Couldn't run light");
 };
 
 #endif // !VIEWPORT_H

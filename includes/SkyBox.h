@@ -61,6 +61,10 @@ private:
 	/// Indices for skybox and rendering.
 	/// </summary>
 	std::vector<uint32_t> m_iSkyboxIndices;
+
+	const char* M_S_VIEW_CMD = ("view");
+	const char* M_S_PROJCT_CMD = ("projection");
+	const char* M_S_SKYBOX_CMD = ("skybox");
 };
 
 

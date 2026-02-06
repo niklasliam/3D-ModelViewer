@@ -80,13 +80,13 @@ void CSkyBox::Render(CShader& a_shader, const CCamera& a_camera, GLuint a_cubema
                                            (float)a_screenHeight, 0.1f, 100.0f);
 
     //Pass on matrixes to shader
-    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "view"), 1, GL_FALSE, glm::value_ptr(view));
-    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), "projection"), 1, GL_FALSE, glm::value_ptr(projection));
+    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), M_S_VIEW_CMD), 1, GL_FALSE, glm::value_ptr(view));
+    glUniformMatrix4fv(glGetUniformLocation(a_shader.GetProgramID(), M_S_PROJCT_CMD), 1, GL_FALSE, glm::value_ptr(projection));
 
     //Bind cube map texture
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_CUBE_MAP, a_cubemapTexture);
-    glUniform1i(glGetUniformLocation(a_shader.GetProgramID(), "skybox"), 0);
+    glUniform1i(glGetUniformLocation(a_shader.GetProgramID(), M_S_SKYBOX_CMD), 0);
 
     //Draw
     glBindVertexArray(m_iVAO);

@@ -5,8 +5,8 @@
 * Author : Niklas Mosbach
 *
 * Description:
-* This header is responsible for loading, compiling and linking the vertex- and fragment shader.
-* It manages the shader ID's and shader program.
+* This header is responsible for loading, compiling and linking the vertex- and 
+* fragment shader. It manages the shader ID's and shader program.
 *
 * These coded instructions, statements, and computer programs contain
 * proprietary information of the author and are protected by Federal
@@ -26,6 +26,7 @@
 #include <cstdint>
 #include <iostream>
 #include <string>
+using namespace std;
 
 #pragma once
 class CShader
@@ -67,6 +68,12 @@ private:
 	/// <param name="a_path">The path for the data</param>
 	/// <returns>The data contains as string</returns>
 	std::string LoadFile(const std::string& a_path);
+
+	/// <summary>
+	/// The text displays:
+	/// </summary>
+	const string M_S_VRTSHDR_CMD = string("Vertex Shader Compile Failed!");
+	const string M_S_FRGSHDR_CMD = string("Fragment Shader Compile Failed!");
 };
 
 

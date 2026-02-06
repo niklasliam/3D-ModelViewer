@@ -30,7 +30,9 @@
 #include "Shader.h"
 #include "Mesh.h"
 #include "Camera.h"
+#include <string>
 #include <cstdint>
+using namespace std;
 
 #pragma once
 class CLight
@@ -56,6 +58,21 @@ private:
     /// Pointer for the mesh object.
     /// </summary>
     CMesh* m_pLightCube = nullptr;
+
+    /// <summary>
+    /// The text displays:
+    /// </summary>
+    const string M_S_SHDRVRT_CMD = string("../shaders/light.vert");
+    const string M_S_SHDRFRG_CMD = string("../shaders/light.frag");
+    const char* M_S_LGHTPOS_CMD = ("lightPos");
+    const char* M_S_VIEWPOS_CMD = ("viewPos");
+    const char* M_S_LGHTCLR_CMD = ("lightColor");
+    const char* M_S_MODEL_CMD = ("model");
+    const char* M_S_VIEW_CMD = ("view");
+    const char* M_S_PROJCT_CMD = ("projection");
+    const string M_S_LGHTSHD_CMD = string("Light shader is invalid!");
+    const string M_S_CMPLGHT_CMD = string("Couldn't compile light shader ID!");
+    const string M_S_DRWLGHT_CMD = string("Couldn't draw light cube with light shader");
 };
 
 #endif // !LIGHT_H

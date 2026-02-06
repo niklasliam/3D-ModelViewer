@@ -26,12 +26,12 @@ void CViewport::Initialize(void)
 int32_t CViewport::CreateWindow(void)
 {
     //Create the application window with an own name
-    m_pWindow = glfwCreateWindow(1700, 900, "3D-ModelViewer", nullptr, nullptr);
+    m_pWindow = glfwCreateWindow(1700, 900, M_S_MDLVWER_CMD, nullptr, nullptr);
 
     //Errorhandling if window failed to be created
     if (m_pWindow == nullptr)
     {
-        CErrorHandler::ErrorMessage(4, "Window creation has failed!");
+        CErrorHandler::ErrorMessage(4, M_S_WNDWFLD_CMD);
         glfwTerminate();
         return -4;
     }
@@ -42,7 +42,7 @@ int32_t CViewport::CreateWindow(void)
     //If possible, use glad to load OpenGL functions
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
     {
-        CErrorHandler::ErrorMessage(5, "Glad couldn't be used!");
+        CErrorHandler::ErrorMessage(5, M_S_GLADERR_CMD);
         glfwTerminate();
         return -5;
     }
