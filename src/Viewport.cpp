@@ -13,8 +13,8 @@ void CViewport::Initialize(void)
 	glfwInit(); 
 
 	//Configurations to be able to use OpenGL version 4.5
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 5);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, M_I_VALUE_FOUR);
+	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, M_I_VALUE_FIVE);
 
     //Use the core profile of OpenGL
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -26,7 +26,7 @@ void CViewport::Initialize(void)
 int32_t CViewport::CreateWindow(void)
 {
     //Create the application window with an own name
-    m_pWindow = glfwCreateWindow(1700, 900, M_S_MDLVWER_CMD, nullptr, nullptr);
+    m_pWindow = glfwCreateWindow(M_I_VALUE_ONE_SEVEN_ZERO_ZERO, M_I_VALUE_NINEHUNDRED, M_S_MDLVWER_CMD, nullptr, nullptr);
 
     //Errorhandling if window failed to be created
     if (m_pWindow == nullptr)
@@ -46,7 +46,7 @@ int32_t CViewport::CreateWindow(void)
         glfwTerminate();
         return -5;
     }
-    return 0;
+    return M_I_VALUE_ZERO;
 }
 
 /// <summary>
@@ -58,5 +58,5 @@ int32_t CViewport::Finalize(void)
     glfwDestroyWindow(m_pWindow);
     //End the GLFW library 
 	glfwTerminate(); 
-	return 0;
+	return M_I_VALUE_ZERO;
 }

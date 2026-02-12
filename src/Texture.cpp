@@ -15,27 +15,27 @@
 int32_t CTexture::Initialize(void) 
 {
     //Create the new textures and bind them as active
-    glGenTextures(1, &m_iFirstTexture);
+    glGenTextures(M_I_VALUE_ONE, &m_iFirstTexture);
     glBindTexture(GL_TEXTURE_2D, m_iFirstTexture);
     //Wrapping and filtering configurations 
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 
-    glGenTextures(1, &m_iSecondTexture);
+    glGenTextures(M_I_VALUE_ONE, &m_iSecondTexture);
     glBindTexture(GL_TEXTURE_2D, m_iSecondTexture);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
     //Load the image file (and rotate correctly)
     stbi_set_flip_vertically_on_load(true);
-    m_cFirstTextureData = stbi_load(M_S_CONTXT_CMD, &m_iWidth, &m_iHeight, &m_iChannels, 0);
-    m_cSecondTextureData = stbi_load(M_S_AWETXT_CMD, &m_iWidth, &m_iHeight, &m_iChannels, 0);
+    m_cFirstTextureData = stbi_load(M_S_CONTXT_CMD, &m_iWidth, &m_iHeight, &m_iChannels, M_I_VALUE_ZERO);
+    m_cSecondTextureData = stbi_load(M_S_AWETXT_CMD, &m_iWidth, &m_iHeight, &m_iChannels, M_I_VALUE_ZERO);
 
     //Bind the first texture
     glBindTexture(GL_TEXTURE_2D, m_iFirstTexture);
     if (m_cFirstTextureData)
     {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, m_iWidth, m_iHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, m_cFirstTextureData);
+        glTexImage2D(GL_TEXTURE_2D, M_I_VALUE_ZERO, GL_RGB, m_iWidth, m_iHeight, M_I_VALUE_ZERO, GL_RGB, GL_UNSIGNED_BYTE, m_cFirstTextureData);
         glGenerateMipmap(GL_TEXTURE_2D);
     }
     else
@@ -49,10 +49,10 @@ int32_t CTexture::Initialize(void)
     if (m_cSecondTextureData)
     {
         GLenum format;
-        if (m_iChannels == 4) format = GL_RGBA;
+        if (m_iChannels == M_I_VALUE_FOUR) format = GL_RGBA;
         else format = GL_RGB;
 
-        glTexImage2D(GL_TEXTURE_2D, 0, format, m_iWidth, m_iHeight, 0, format, GL_UNSIGNED_BYTE, m_cSecondTextureData);
+        glTexImage2D(GL_TEXTURE_2D, M_I_VALUE_ZERO, format, m_iWidth, m_iHeight, M_I_VALUE_ZERO, format, GL_UNSIGNED_BYTE, m_cSecondTextureData);
         glGenerateMipmap(GL_TEXTURE_2D);
     }
     else
@@ -64,7 +64,7 @@ int32_t CTexture::Initialize(void)
     //Clean up the image data
     stbi_image_free(m_cFirstTextureData);
     stbi_image_free(m_cSecondTextureData);
-    return 0;
+    return M_I_VALUE_ZERO;
 }
 
 /// <summary>
@@ -89,17 +89,17 @@ void CTexture::ActivateTextures(void)
 int32_t CTexture::LoadSkybox(void)
 {
     //Create cumbe map texture object
-    glGenTextures(1, &m_iSkyboxTexture);
+    glGenTextures(M_I_VALUE_ONE, &m_iSkyboxTexture);
     //Bind the cubmap
     glBindTexture(GL_TEXTURE_CUBE_MAP, m_iSkyboxTexture);
 
     //Load the image and save it for every side of the cubmap
-    for (unsigned int i = 0; i < m_faces.size(); i++)
+    for (unsigned int i = M_I_VALUE_ZERO; i < m_faces.size(); i++)
     {
-        m_cSkyboxTextureData = stbi_load(m_faces[i].c_str(), &m_iWidth, &m_iHeight, &m_iChannels, 0);
+        m_cSkyboxTextureData = stbi_load(m_faces[i].c_str(), &m_iWidth, &m_iHeight, &m_iChannels, M_I_VALUE_ZERO);
         if (m_cSkyboxTextureData)
         {
-            glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, 0, GL_RGB, m_iWidth, m_iHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, m_cSkyboxTextureData);
+            glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, M_I_VALUE_ZERO, GL_RGB, m_iWidth, m_iHeight, M_I_VALUE_ZERO, GL_RGB, GL_UNSIGNED_BYTE, m_cSkyboxTextureData);
             stbi_image_free(m_cSkyboxTextureData);
         }
         else
@@ -124,7 +124,7 @@ int32_t CTexture::LoadSkybox(void)
 /// </summary>
 void CTexture::Finalize(void)
 {
-    glDeleteTextures(1, &m_iFirstTexture);
-    glDeleteTextures(1, &m_iSecondTexture);
-    glDeleteTextures(1, &m_iSkyboxTexture);
+    glDeleteTextures(M_I_VALUE_ONE, &m_iFirstTexture);
+    glDeleteTextures(M_I_VALUE_ONE, &m_iSecondTexture);
+    glDeleteTextures(M_I_VALUE_ONE, &m_iSkyboxTexture);
 }

@@ -162,6 +162,15 @@ private:
 	const string M_S_RUNTRNS_CMD = string("Couldn't run the transform!");
 	const string M_S_RUNMESH_CMD = string("Couldn't run the mesh!");
 	const string M_S_RUNLGHT_CMD = string("Couldn't run light");
+
+	/// <summary>
+	/// For the value 0.
+	/// </summary>
+	const static int32_t M_I_VALUE_ZERO = 0;
+	/// <summary>
+	/// For the value 1.
+	/// </summary>
+	const static int32_t M_I_VALUE_ONE = 1;
 };
 
 #endif // !VIEWPORT_H

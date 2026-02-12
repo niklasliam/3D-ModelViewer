@@ -74,6 +74,10 @@ private:
 	/// </summary>
 	const string M_S_VRTSHDR_CMD = string("Vertex Shader Compile Failed!");
 	const string M_S_FRGSHDR_CMD = string("Fragment Shader Compile Failed!");
+	const string M_S_LNKSHDR_CMD = string("Linking shader program was unsuccessfull!");
+
+	const int32_t M_I_INFO_LOG_VALUE = 512;
+	const int32_t M_I_VALUE_ONE = 1;
 };
 
 

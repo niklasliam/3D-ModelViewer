@@ -72,6 +72,47 @@ private:
 	const char* M_S_MODEL_CMD = ("model");
 	const char* M_S_VIEW_CMD = ("view");
 	const char* M_S_PROJCT_CMD = ("projection");
+
+	/// <summary>
+	/// For the value 0.
+	/// </summary>
+	const int32_t M_I_VALUE_ZERO = 0;
+	/// <summary>
+	/// For the value 600.
+	/// </summary>
+	const int32_t M_I_VALUE_SIXHUNDRED = 600;
+	/// <summary>
+	/// For the value 1.
+	/// </summary>
+	const int32_t M_I_VALUE_EIGHTHUNDRED = 800;
+	/// <summary>
+	/// For the value 1.
+	/// </summary>
+	const int32_t M_I_VALUE_ONE = 1;
+	/// <summary>
+	/// For the float value 0.
+	/// </summary>
+	const float M_I_FLOAT_VALUE_ZERO = 0.0f;
+	/// <summary>
+	/// For the float value 0.1.
+	/// </summary>
+	const float M_I_FLOAT_VALUE_ZERO_ONE = 0.1f;
+	/// <summary>
+	/// For the float value 0.5.
+	/// </summary>
+	const float M_I_FLOAT_VALUE_ZERO_FIVE = 0.5f;
+	/// <summary>
+	/// For the float value 1.
+	/// </summary>
+	const float M_I_FLOAT_VALUE_ONE = 1.0f;
+	/// <summary>
+	/// For the float value 45.
+	/// </summary>
+	const float M_I_FLOAT_VALUE_FOUR_FIVE = 45.0f;
+	/// <summary>
+	/// For the float value 100.
+	/// </summary>
+	const float M_I_FLOAT_VALUE_HUNDRED = 100.0f;
 };
 
 

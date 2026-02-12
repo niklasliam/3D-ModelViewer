@@ -49,6 +49,27 @@ private:
     const char* M_S_MDLVWER_CMD = ("3D-ModelViewer");
     const string M_S_WNDWFLD_CMD = string("Window creation has failed!");
     const string M_S_GLADERR_CMD = string("Glad couldn't be used!");
+
+    /// <summary>
+    /// For the value 0.
+    /// </summary>
+    const int32_t M_I_VALUE_ZERO = 0;
+    /// <summary>
+    /// For the value 4.
+    /// </summary>
+    const int32_t M_I_VALUE_FOUR = 4;
+    /// <summary>
+    /// For the value 5.
+    /// </summary>
+    const int32_t M_I_VALUE_FIVE = 5;
+    /// <summary>
+    /// For the value 900.
+    /// </summary>
+    const int32_t M_I_VALUE_NINEHUNDRED = 900;
+    /// <summary>
+    /// For the value 1700.
+    /// </summary>
+    const int32_t M_I_VALUE_ONE_SEVEN_ZERO_ZERO = 1700;
 };
 
 

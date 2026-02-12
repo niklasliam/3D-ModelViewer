@@ -23,8 +23,8 @@ int32_t CShader::Initialize(void)
 	glGetProgramiv(m_iShaderProgram, GL_LINK_STATUS, &m_iSuccess);
 	if (!m_iSuccess)
 	{
-		glGetProgramInfoLog(m_iShaderProgram, 512, nullptr, m_cInfoLog);
-		CErrorHandler::ErrorMessage(10, "Linking shader program was unsuccessfull!");
+		glGetProgramInfoLog(m_iShaderProgram, M_I_INFO_LOG_VALUE, nullptr, m_cInfoLog);
+		CErrorHandler::ErrorMessage(10, M_S_LNKSHDR_CMD);
 		return -10;
 	}
 	return 0;
@@ -74,7 +74,7 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	m_iVertexShader = glCreateShader(GL_VERTEX_SHADER);
 
 	//Load code into shader
-	glShaderSource(m_iVertexShader, 1, &vShaderCode, nullptr);
+	glShaderSource(m_iVertexShader, M_I_VALUE_ONE, &vShaderCode, nullptr);
 
 	//Compile on GPU
 	glCompileShader(m_iVertexShader);
@@ -82,7 +82,7 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	//Check if shader was compiled successfully
 	glGetShaderiv(m_iVertexShader, GL_COMPILE_STATUS, &m_iSuccess);
 	if (!m_iSuccess) {
-		glGetShaderInfoLog(m_iVertexShader, 512, nullptr, m_cInfoLog);
+		glGetShaderInfoLog(m_iVertexShader, M_I_INFO_LOG_VALUE, nullptr, m_cInfoLog);
 		CErrorHandler::ErrorMessage(7, M_S_VRTSHDR_CMD);
 		return -7;
 	}
@@ -91,7 +91,7 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	m_iFragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 
 	//Load code into shader
-	glShaderSource(m_iFragmentShader, 1, &fShaderCode, nullptr);
+	glShaderSource(m_iFragmentShader, M_I_VALUE_ONE, &fShaderCode, nullptr);
 
 	//Compile on GPU
 	glCompileShader(m_iFragmentShader);
@@ -99,7 +99,7 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	//Check if shader was compiled successfully
 	glGetShaderiv(m_iFragmentShader, GL_COMPILE_STATUS, &m_iSuccess);
 	if (!m_iSuccess) {
-		glGetShaderInfoLog(m_iFragmentShader, 512, nullptr, m_cInfoLog);
+		glGetShaderInfoLog(m_iFragmentShader, M_I_INFO_LOG_VALUE, nullptr, m_cInfoLog);
 		CErrorHandler::ErrorMessage(8, M_S_FRGSHDR_CMD);
 		return -8;
 	}

@@ -41,21 +41,99 @@ private:
 
 	/// <summary>
 	/// Vertex data of the main object.
+	/// Every vertex consists of 11 floats.
 	/// </summary>
-	std::vector<float> m_fVertices;
+	std::vector<float> m_fVertices =
+	{
+		//Back 
+		-0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f,   1.0f, 0.0f, 0.0f,   0.0f, 0.0f,
+		 0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,
+		 0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f,   0.0f, 0.0f, 1.0f,   1.0f, 1.0f,
+		-0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f,
+
+		//Front 
+		-0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f,   1.0f, 0.0f, 1.0f,   0.0f, 0.0f,
+		 0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f,   0.0f, 1.0f, 1.0f,   1.0f, 0.0f,
+		 0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f,   1.0f, 1.0f, 1.0f,   1.0f, 1.0f,
+		-0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f,   1.0f, 1.0f, 1.0f,   0.0f, 1.0f,
+
+		//Left 
+		-0.5f, -0.5f, -0.5f,  -1.0f,  0.0f,  0.0f,   0.0f, 1.0f, 1.0f,   0.0f, 0.0f,
+		-0.5f,  0.5f, -0.5f,  -1.0f,  0.0f,  0.0f,   0.5f, 1.0f, 1.0f,   1.0f, 0.0f,
+		-0.5f,  0.5f,  0.5f,  -1.0f,  0.0f,  0.0f,   1.0f, 0.5f, 1.0f,   1.0f, 1.0f,
+		-0.5f, -0.5f,  0.5f,  -1.0f,  0.0f,  0.0f,   1.0f, 0.0f, 1.0f,   0.0f, 1.0f,
+
+		//Right 
+		 0.5f, -0.5f, -0.5f,   1.0f,  0.0f,  0.0f,   1.0f, 0.5f, 0.0f,   0.0f, 0.0f,
+		 0.5f,  0.5f, -0.5f,   1.0f,  0.0f,  0.0f,   1.0f, 0.5f, 0.5f,   1.0f, 0.0f,
+		 0.5f,  0.5f,  0.5f,   1.0f,  0.0f,  0.0f,   1.0f, 1.0f, 0.5f,   1.0f, 1.0f,
+		 0.5f, -0.5f,  0.5f,   1.0f,  0.0f,  0.0f,   1.0f, 0.0f, 0.5f,   0.0f, 1.0f,
+
+		 //Bottom
+		 -0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f,   0.5f, 0.5f, 0.5f,   0.0f, 0.0f,
+		  0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f,   0.5f, 0.5f, 1.0f,   1.0f, 0.0f,
+		  0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f,   1.0f, 0.5f, 1.0f,   1.0f, 1.0f,
+		 -0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f,   1.0f, 0.5f, 0.5f,   0.0f, 1.0f,
+
+		 //Top 
+		 -0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f,   0.5f, 1.0f, 0.5f,   0.0f, 0.0f,
+		  0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f,   1.0f, 1.0f, 0.5f,   1.0f, 0.0f,
+		  0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f,   1.0f, 1.0f, 1.0f,   1.0f, 1.0f,
+		 -0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f,   0.5f, 1.0f, 1.0f,   0.0f, 1.0f
+	};
+
 	/// <summary>
 	/// Vertex data of the lighting object.
 	/// </summary>
-	std::vector<float> m_fLightVertices;
+	std::vector<float> m_fLightVertices
+	{
+	-0.5f, -0.5f, -0.5f,
+	 0.5f, -0.5f, -0.5f,
+	 0.5f,  0.5f, -0.5f,
+	-0.5f,  0.5f, -0.5f,
+	-0.5f, -0.5f,  0.5f,
+	 0.5f, -0.5f,  0.5f,
+	 0.5f,  0.5f,  0.5f,
+	-0.5f,  0.5f,  0.5f
+	};
 
 	/// <summary>
 	/// Indices for the main object.
 	/// </summary>
-	std::vector<uint32_t> m_iIndices;
+	std::vector<uint32_t> m_iIndices =
+	{
+		//Back
+		0, 1, 2, 2, 3, 0,
+		//Front
+		4, 5, 6, 6, 7, 4,
+		//Left
+		8, 9,10,10,11, 8,
+		//Right
+	   12,13,14,14,15,12,
+	   //Bottom
+	   16,17,18,18,19,16,
+	   //Top
+	   20,21,22,22,23,20
+	};
+
 	/// <summary>
 	/// Indices for the lighting object.
 	/// </summary>
-	std::vector<uint32_t> m_iLightIndices;
+	std::vector<uint32_t> m_iLightIndices =
+	{
+		//Back
+		0,1,2,2,3,0,
+		//Front
+		4,5,6,6,7,4,
+		//Left
+		0,4,7,7,3,0,
+		//Right
+		1,5,6,6,2,1,
+		//Bottom
+		0,1,5,5,4,0,
+		//Top
+		3,2,6,6,7,3
+	};
 
 	/// <summary>
 	/// Vertex array object for the main object.
@@ -81,6 +159,39 @@ private:
 	/// Element buffer object for the lighting object.
 	/// </summary>
 	uint32_t m_iLightEBO = 0;
+
+	/// <summary>
+	/// For the value 0.
+	/// </summary>
+	const int32_t M_I_VALUE_ZERO = 0;
+	/// <summary>
+	/// For the value 1.
+	/// </summary>
+	const int32_t M_I_VALUE_ONE = 1;
+	/// <summary>
+	/// For the value 2.
+	/// </summary>
+	const int32_t M_I_VALUE_TWO = 2;
+	/// <summary>
+	/// For the value 3.
+	/// </summary>
+	const int32_t M_I_VALUE_THREE = 3;
+	/// <summary>
+	/// For the value 6.
+	/// </summary>
+	const int32_t M_I_VALUE_SIX = 6;
+	/// <summary>
+	/// For the value 9.
+	/// </summary>
+	const int32_t M_I_VALUE_NINE = 9;
+	/// <summary>
+	/// For the value 11.
+	/// </summary>
+	const int32_t M_I_VALUE_ELEVEN = 11;
+	/// <summary>
+	/// For the offset of the current binded elemnt buffer
+	/// </summary>
+	inline static constexpr const void* DRAW_OFFSET_ZERO = nullptr;
 };
 
 

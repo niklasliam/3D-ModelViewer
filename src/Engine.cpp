@@ -34,9 +34,9 @@ void CEngine::MouseCallback(GLFWwindow* a_window, double a_xposition, double a_y
 void CEngine::FramebufferSizeCallback(GLFWwindow* a_window, int32_t a_width, int32_t a_height)
 {
     //Errorhandling if window height happened to be 0
-    if (a_height == 0) return;
+    if (a_height == M_I_VALUE_ZERO) return;
     //Newly set the viewable area inside of the window
-    glViewport(0, 0, a_width, a_height);
+    glViewport(M_I_VALUE_ZERO, M_I_VALUE_ZERO, a_width, a_height);
 }
 
 int32_t CEngine::Initialize(void)
@@ -191,9 +191,9 @@ int32_t CEngine::Run(void)
     //Get the current window stats and save them
     glfwGetFramebufferSize(pGLFWWindow, &m_iScreenWidth, &m_iScreenHeight);
     //Screenheight cant be 0
-    if (m_iScreenHeight == 0) m_iScreenHeight = 1;
+    if (m_iScreenHeight == M_I_VALUE_ZERO) m_iScreenHeight = M_I_VALUE_ONE;
     //Set the viewable OpenGL area to the window size
-    glViewport(0, 0, m_iScreenWidth, m_iScreenHeight);
+    glViewport(M_I_VALUE_ZERO, M_I_VALUE_ZERO, m_iScreenWidth, m_iScreenHeight);
     
 
     while (!glfwWindowShouldClose(pGLFWWindow))
@@ -245,14 +245,14 @@ int32_t CEngine::Run(void)
         {
             //Set Uniform, let sampler know wich texture to bind
             m_iFirstTexture = glGetUniformLocation(m_pShader->GetProgramID(), M_S_TEXTUONE_CMD);
-            glUniform1i(m_iFirstTexture, 0);
+            glUniform1i(m_iFirstTexture, M_I_VALUE_ZERO);
 
             m_iSecondTexture = glGetUniformLocation(m_pShader->GetProgramID(), M_S_TEXTUTWO_CMD);
-            glUniform1i(m_iSecondTexture, 1);
+            glUniform1i(m_iSecondTexture, M_I_VALUE_ONE);
 
             //Set object color 
             m_iObjectColor = glGetUniformLocation(m_pShader->GetProgramID(), M_S_TEXTOBJT_CMD);
-            glUniform3f(m_iObjectColor, 1, 1, 1);
+            glUniform3f(m_iObjectColor, M_I_VALUE_ONE, M_I_VALUE_ONE, M_I_VALUE_ONE);
         }
 
         if (m_pCamera != nullptr) m_pCamera->MoveCamera(m_fDeltaTime);
@@ -289,7 +289,7 @@ int32_t CEngine::Run(void)
         //Background drawing (no buffering)
         glfwSwapBuffers(pGLFWWindow);
     }
-    return 0;
+    return M_I_VALUE_ZERO;
 }
 
 int32_t CEngine::Finalize(void)
@@ -355,5 +355,5 @@ int32_t CEngine::Finalize(void)
         m_pTransform = nullptr;
     }
 
-	return 0;
+	return M_I_VALUE_ZERO;
 }

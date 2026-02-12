@@ -6,71 +6,14 @@
 /// </summary>
 void CMesh::Initialize()
 {
-	//Every vertex consists of 11 floats
-	m_fVertices = 
-	{
-		//Back 
-		-0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f,   1.0f, 0.0f, 0.0f,   0.0f, 0.0f,
-		 0.5f, -0.5f, -0.5f,   0.0f,  0.0f, -1.0f,   0.0f, 1.0f, 0.0f,   1.0f, 0.0f,
-		 0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f,   0.0f, 0.0f, 1.0f,   1.0f, 1.0f,
-		-0.5f,  0.5f, -0.5f,   0.0f,  0.0f, -1.0f,   1.0f, 1.0f, 0.0f,   0.0f, 1.0f,
-
-		//Front 
-		-0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f,   1.0f, 0.0f, 1.0f,   0.0f, 0.0f,
-		 0.5f, -0.5f,  0.5f,   0.0f,  0.0f,  1.0f,   0.0f, 1.0f, 1.0f,   1.0f, 0.0f,
-		 0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f,   1.0f, 1.0f, 1.0f,   1.0f, 1.0f,
-		-0.5f,  0.5f,  0.5f,   0.0f,  0.0f,  1.0f,   1.0f, 1.0f, 1.0f,   0.0f, 1.0f,
-
-		//Left 
-		-0.5f, -0.5f, -0.5f,  -1.0f,  0.0f,  0.0f,   0.0f, 1.0f, 1.0f,   0.0f, 0.0f,
-		-0.5f,  0.5f, -0.5f,  -1.0f,  0.0f,  0.0f,   0.5f, 1.0f, 1.0f,   1.0f, 0.0f,
-		-0.5f,  0.5f,  0.5f,  -1.0f,  0.0f,  0.0f,   1.0f, 0.5f, 1.0f,   1.0f, 1.0f,
-		-0.5f, -0.5f,  0.5f,  -1.0f,  0.0f,  0.0f,   1.0f, 0.0f, 1.0f,   0.0f, 1.0f,
-
-		//Right 
-		 0.5f, -0.5f, -0.5f,   1.0f,  0.0f,  0.0f,   1.0f, 0.5f, 0.0f,   0.0f, 0.0f,
-		 0.5f,  0.5f, -0.5f,   1.0f,  0.0f,  0.0f,   1.0f, 0.5f, 0.5f,   1.0f, 0.0f,
-		 0.5f,  0.5f,  0.5f,   1.0f,  0.0f,  0.0f,   1.0f, 1.0f, 0.5f,   1.0f, 1.0f,
-		 0.5f, -0.5f,  0.5f,   1.0f,  0.0f,  0.0f,   1.0f, 0.0f, 0.5f,   0.0f, 1.0f,
-
-		 //Bottom
-		 -0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f,   0.5f, 0.5f, 0.5f,   0.0f, 0.0f,
-		  0.5f, -0.5f, -0.5f,   0.0f, -1.0f,  0.0f,   0.5f, 0.5f, 1.0f,   1.0f, 0.0f,
-		  0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f,   1.0f, 0.5f, 1.0f,   1.0f, 1.0f,
-		 -0.5f, -0.5f,  0.5f,   0.0f, -1.0f,  0.0f,   1.0f, 0.5f, 0.5f,   0.0f, 1.0f,
-
-		 //Top 
-		 -0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f,   0.5f, 1.0f, 0.5f,   0.0f, 0.0f,
-		  0.5f,  0.5f, -0.5f,   0.0f,  1.0f,  0.0f,   1.0f, 1.0f, 0.5f,   1.0f, 0.0f,
-		  0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f,   1.0f, 1.0f, 1.0f,   1.0f, 1.0f,
-		 -0.5f,  0.5f,  0.5f,   0.0f,  1.0f,  0.0f,   0.5f, 1.0f, 1.0f,   0.0f, 1.0f
-	};
-
-	//The indices
-	m_iIndices =
-	{
-		//Back
-		0, 1, 2, 2, 3, 0,       
-		//Front
-		4, 5, 6, 6, 7, 4, 
-		//Left
-		8, 9,10,10,11, 8,  
-		//Right
-	   12,13,14,14,15,12,       
-	   //Bottom
-	   16,17,18,18,19,16,     
-	   //Top
-	   20,21,22,22,23,20        
-	};
-
 	//Vertex array object saves the layout
-	glGenVertexArrays(1, &m_iVAO);
+	glGenVertexArrays(M_I_VALUE_ONE, &m_iVAO);
 
 	//Vertex buffer object saves the vertex data
-	glGenBuffers(1, &m_iVBO);
+	glGenBuffers(M_I_VALUE_ONE, &m_iVBO);
 
 	//Vertex buffer elements for indices
-	glGenBuffers(1, &m_iEBO);
+	glGenBuffers(M_I_VALUE_ONE, &m_iEBO);
 
 	//Activate the VAO
 	glBindVertexArray(m_iVAO);
@@ -88,24 +31,24 @@ void CMesh::Initialize()
 
 	//Tell OpenGL how to interprete the 11 float values
 	//Position 
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 11 * sizeof(float), (void*)0);
-	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, M_I_VALUE_ELEVEN * sizeof(float), (void*)M_I_VALUE_ZERO);
+	glEnableVertexAttribArray(M_I_VALUE_ZERO);
 
 	//Normal 
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 11 * sizeof(float), (void*)(3 * sizeof(float)));
-	glEnableVertexAttribArray(1);
+	glVertexAttribPointer(M_I_VALUE_ONE, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_THREE * sizeof(float)));
+	glEnableVertexAttribArray(M_I_VALUE_ONE);
 
 	//Color 
-	glVertexAttribPointer(2, 3, GL_FLOAT, GL_FALSE, 11 * sizeof(float), (void*)(6 * sizeof(float)));
-	glEnableVertexAttribArray(2);
+	glVertexAttribPointer(M_I_VALUE_TWO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_SIX * sizeof(float)));
+	glEnableVertexAttribArray(M_I_VALUE_TWO);
 
 	//Texcoords 
-	glVertexAttribPointer(3, 2, GL_FLOAT, GL_FALSE, 11 * sizeof(float), (void*)(9 * sizeof(float)));
-	glEnableVertexAttribArray(3);
+	glVertexAttribPointer(M_I_VALUE_THREE, M_I_VALUE_TWO, GL_FLOAT, GL_FALSE, M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_NINE * sizeof(float)));
+	glEnableVertexAttribArray(M_I_VALUE_THREE);
 
 	//Unbind
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	glBindVertexArray(0);
+	glBindBuffer(GL_ARRAY_BUFFER, M_I_VALUE_ZERO);
+	glBindVertexArray(M_I_VALUE_ZERO);
 }
 
 //Render the configured main object
@@ -115,10 +58,10 @@ void CMesh::RenderAndConfigure()
 	glBindVertexArray(m_iVAO);
 
 	//Draw the triangles
-	glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(m_iIndices.size()), GL_UNSIGNED_INT, 0);
+	glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(m_iIndices.size()), GL_UNSIGNED_INT, DRAW_OFFSET_ZERO);
 
 	//Deactivate VAO
-	glBindVertexArray(0);
+	glBindVertexArray(M_I_VALUE_ZERO);
 }
 
 /// <summary>
@@ -127,40 +70,12 @@ void CMesh::RenderAndConfigure()
 /// </summary>
 void CMesh::CreateLightCube()
 {
-	m_fLightVertices = 
-	{
-	-0.5f, -0.5f, -0.5f, 
-	 0.5f, -0.5f, -0.5f, 
-	 0.5f,  0.5f, -0.5f, 
-	-0.5f,  0.5f, -0.5f, 
-	-0.5f, -0.5f,  0.5f,
-	 0.5f, -0.5f,  0.5f, 
-	 0.5f,  0.5f,  0.5f, 
-	-0.5f,  0.5f,  0.5f  
-	};
-
-	m_iLightIndices = 
-	{
-		//Back
-		0,1,2,2,3,0,
-		//Front
-		4,5,6,6,7,4,  
-		//Left
-		0,4,7,7,3,0,  
-		//Right
-		1,5,6,6,2,1,  
-		//Bottom
-		0,1,5,5,4,0,  
-		//Top
-		3,2,6,6,7,3  
-	};
-
 	//Vertex array object saves the layout
-	glGenVertexArrays(1, &m_iLightVAO);
+	glGenVertexArrays(M_I_VALUE_ONE, &m_iLightVAO);
 	//Vertex buffer object saves the vertex data
-	glGenBuffers(1, &m_iLightVBO);
+	glGenBuffers(M_I_VALUE_ONE, &m_iLightVBO);
 
-	glGenBuffers(1, &m_iLightEBO);
+	glGenBuffers(M_I_VALUE_ONE, &m_iLightEBO);
 
 	//Activate the VAO
 	glBindVertexArray(m_iLightVAO);
@@ -173,11 +88,11 @@ void CMesh::CreateLightCube()
 
 	glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_iLightIndices.size() * sizeof(uint32_t), m_iLightIndices.data(), GL_STATIC_DRAW);
 	// Position
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
-	glEnableVertexAttribArray(0);
+	glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, M_I_VALUE_THREE * sizeof(float), (void*)M_I_VALUE_ZERO);
+	glEnableVertexAttribArray(M_I_VALUE_ZERO);
 
 	//Unbind
-	glBindVertexArray(0);
+	glBindVertexArray(M_I_VALUE_ZERO);
 }
 
 /// <summary>
@@ -188,9 +103,9 @@ void CMesh::RenderAndConfigureLightCube()
 	//Activate light cube VAO
 	glBindVertexArray(m_iLightVAO);
 	//Draw the 36 vertices
-	glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(m_iLightIndices.size()), GL_UNSIGNED_INT, 0);
+	glDrawElements(GL_TRIANGLES, static_cast<GLsizei>(m_iLightIndices.size()), GL_UNSIGNED_INT, DRAW_OFFSET_ZERO);
 	//Unbind
-	glBindVertexArray(0);
+	glBindVertexArray(M_I_VALUE_ZERO);
 }
 
 /// <summary>
@@ -198,10 +113,10 @@ void CMesh::RenderAndConfigureLightCube()
 /// </summary>
 void CMesh::Finalize()
 {
-	glDeleteVertexArrays(1, &m_iVAO);
-	glDeleteBuffers(1, &m_iVBO);
-	glDeleteBuffers(1, &m_iEBO);
-	glDeleteVertexArrays(1, &m_iLightVAO);
-	glDeleteBuffers(1, &m_iLightVBO);
-	glDeleteBuffers(1, &m_iLightEBO);
+	glDeleteVertexArrays(M_I_VALUE_ONE, &m_iVAO);
+	glDeleteBuffers(M_I_VALUE_ONE, &m_iVBO);
+	glDeleteBuffers(M_I_VALUE_ONE, &m_iEBO);
+	glDeleteVertexArrays(M_I_VALUE_ONE, &m_iLightVAO);
+	glDeleteBuffers(M_I_VALUE_ONE, &m_iLightVBO);
+	glDeleteBuffers(M_I_VALUE_ONE, &m_iLightEBO);
 }

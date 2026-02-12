@@ -9,15 +9,15 @@ void CCamera::Initialize(GLFWwindow* a_window)
 {
     m_pWindow = a_window;
 
-    m_cameraPos = glm::vec3(0.0f, 0.0f, 3.0f);
-    m_cameraFront = glm::vec3(0.0f, 0.0f, -1.0f);
-    m_cameraUp = glm::vec3(0.0f, 1.0f, 0.0f);
-    m_fSpeed = 2.5f;
-    m_fYaw = -90.0f;
-    m_fLastX = 1700.0f / 2.0f;
-    m_fLastY = 900.0f / 2.0f;
-    m_fSensitivity = 0.1f;
-    m_fFOV = 45.0f;
+    m_cameraPos = glm::vec3(M_F_ZERO_POSITION_X, M_F_ZERO_POSITION_Y, M_F_THREE_POSITION_Z);
+    m_cameraFront = glm::vec3(M_F_ZERO_POSITION_X, M_F_ZERO_POSITION_Y, M_F_NEGATIVE_ONE_POSITION_Z);
+    m_cameraUp = glm::vec3(M_F_ZERO_POSITION_X, M_F_ONE_POSITION_Y, M_F_ZERO_POSITION_Y);
+    m_fSpeed = M_F_DEFAULT_SPEED_VALUE;
+    m_fYaw = M_F_DEFAULT_YAW_VALUE;
+    m_fLastX = M_F_DEFAULT_LAST_X;
+    m_fLastY = M_F_DEFAULTLASTY;
+    m_fSensitivity = M_F_DEFAULT_SENSITIVITY;
+    m_fFOV = M_F_DEFAULT_FOV;
 }
 
 /// <summary>
@@ -84,8 +84,8 @@ void CCamera::ProcessMouseMovement(float a_xposition, float a_yposition)
     m_fPitch += m_fYoffset;
 
     //Lock pitch so camera cant loop over or under its own "head"
-    if (m_fPitch > 89.0f) m_fPitch = 89.0f;
-    if (m_fPitch < -89.0f) m_fPitch = -89.0f;
+    if (m_fPitch > M_F_POSITIVE_PITCH) m_fPitch = M_F_POSITIVE_PITCH;
+    if (m_fPitch < M_F_NEGATIVE_PITCH) m_fPitch = M_F_NEGATIVE_PITCH;
 
     //Calculate the new front vector
     //X = cos(yaw) * cos(pitch)

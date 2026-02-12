@@ -96,6 +96,19 @@ private:
 	const string M_S_FRSTTXT_CMD = string("Couldn't load first texture!");
 	const string M_S_SCNDTXT_CMD = string("Couldn't load the second texture!");
 	const string M_S_INISKBX_CMD = string("Couldn't initialize skybox shader!");
+
+	/// <summary>
+	/// For the value 0.
+	/// </summary>
+	const int32_t M_I_VALUE_ZERO = 0;
+	/// <summary>
+	/// For the value 1.
+	/// </summary>
+	const int32_t M_I_VALUE_ONE = 1;
+	/// <summary>
+	/// For the value 4.
+	/// </summary>
+	const int32_t M_I_VALUE_FOUR = 4;
 };
 
 #endif // !TEXTURE_H

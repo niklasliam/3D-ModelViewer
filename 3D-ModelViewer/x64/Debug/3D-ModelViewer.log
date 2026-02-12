@@ -2,10 +2,13 @@
   Light.cpp
   Main.cpp
   Mesh.cpp
+C:\Users\-\source\repos\3D-ModelViewer\src\Mesh.cpp(34,111): warning C4312: 'type cast': conversion from 'const int32_t' to 'void *' of greater size
+C:\Users\-\source\repos\3D-ModelViewer\src\Mesh.cpp(91,110): warning C4312: 'type cast': conversion from 'const int32_t' to 'void *' of greater size
   Shader.cpp
 C:\Users\-\source\repos\3D-ModelViewer\src\Shader.cpp(87,10): warning C4305: 'return': truncation from 'int' to 'bool'
 C:\Users\-\source\repos\3D-ModelViewer\src\Shader.cpp(104,10): warning C4305: 'return': truncation from 'int' to 'bool'
   SkyBox.cpp
+C:\Users\-\source\repos\3D-ModelViewer\src\SkyBox.cpp(25,113): warning C4312: 'type cast': conversion from 'const int32_t' to 'void *' of greater size
   Texture.cpp
   Transform.cpp
   Engine.cpp

@@ -66,23 +66,23 @@ private:
 	/// <summary>
 	/// Movement speed of camera.
 	/// </summary>
-	float m_fSpeed = 0;
+	float m_fSpeed = 0.0f;
 	/// <summary>
 	/// Rotation around y-axis.
 	/// </summary>
-	float m_fYaw = 0;
+	float m_fYaw = 0.0f;
 	/// <summary>
 	/// Rotation around x-axis.
 	/// </summary>
-	float m_fPitch = 0;
+	float m_fPitch = 0.0f;
 	/// <summary>
 	/// Last caught curser x position.
 	/// </summary>
-	float m_fLastX = 0;
+	float m_fLastX = 0.0f;
 	/// <summary>
 	/// Last caught curser y position.
 	/// </summary>
-	float m_fLastY = 0;
+	float m_fLastY = 0.0f;
 	/// <summary>
 	/// To check if curser movement is processed for the first time.
 	/// </summary>
@@ -90,28 +90,85 @@ private:
 	/// <summary>
 	/// Sensitivity of curser, for camera rotation. 
 	/// </summary>
-	float m_fSensitivity = 0;
+	float m_fSensitivity = 0.0f;
 	/// <summary>
 	/// Camera movement per frame.
 	/// </summary>
-	float m_fVelocity = 0;
+	float m_fVelocity = 0.0f;
 	/// <summary>
 	/// Curser movement of x-axis, since last frame.
 	/// </summary>
-	float m_fXoffset = 0;
+	float m_fXoffset = 0.0f;
 	/// <summary>
 	/// Curser movement of y-axis, since last frame.
 	/// </summary>
-	float m_fYoffset = 0;
+	float m_fYoffset = 0.0f;
 	/// <summary>
 	/// Field of view from camera.
 	/// </summary>
-	float m_fFOV = 0;
+	float m_fFOV = 0.0f;
 
 	/// <summary>
-	/// Pointer for the GLFW window
+	/// Pointer for the GLFW window.
 	/// </summary>
 	GLFWwindow* m_pWindow = nullptr;
+
+	/// <summary>
+	/// The position for x with the value of 0.
+	/// </summary>
+	const float M_F_ZERO_POSITION_X = 0.0f;
+	/// <summary>
+	/// The position for y with the value of 0.
+	/// </summary>
+	const float M_F_ZERO_POSITION_Y = 0.0f;
+	/// <summary>
+	/// The position for z with the value of 0.
+	/// </summary>
+	const float M_F_ZERO_POSITION_Z = 0.0f;
+	/// <summary>
+	/// The position for y with the value of 1.
+	/// </summary>
+	const float M_F_ONE_POSITION_Y = 1.0f;
+	/// <summary>
+	/// The position for z with the value of 3.
+	/// </summary>
+	const float M_F_THREE_POSITION_Z = 3.0f;
+	/// <summary>
+	/// The position for z with the value of -1.
+	/// </summary>
+	const float M_F_NEGATIVE_ONE_POSITION_Z = -1.0f;
+	/// <summary>
+	/// The default value for speed.
+	/// </summary>
+	const float M_F_DEFAULT_SPEED_VALUE = 2.5f;
+	/// <summary>
+	/// The default value for yaw.
+	/// </summary>
+	const float M_F_DEFAULT_YAW_VALUE = -90.0f;
+	/// <summary>
+	/// The default value for last x position.
+	/// </summary>
+	const float M_F_DEFAULT_LAST_X = 850.0f;
+	/// <summary>
+	/// The default value for last y position.
+	/// </summary>
+	const float M_F_DEFAULTLASTY = 450.0f;
+	/// <summary>
+	/// The default value for the sensitivity.
+	/// </summary>
+	const float M_F_DEFAULT_SENSITIVITY = 0.1f;
+	/// <summary>
+	/// The default value for the field of view.
+	/// </summary>
+	const float M_F_DEFAULT_FOV = 45.0f;
+	/// <summary>
+	/// The positive pitch value.
+	/// </summary>
+	const float M_F_POSITIVE_PITCH = 89.0f;
+	/// <summary>
+	/// The negative pitch value.
+	/// </summary>
+	const float M_F_NEGATIVE_PITCH = -89.0f;
 };
 
 

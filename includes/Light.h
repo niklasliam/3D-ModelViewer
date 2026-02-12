@@ -73,6 +73,43 @@ private:
     const string M_S_LGHTSHD_CMD = string("Light shader is invalid!");
     const string M_S_CMPLGHT_CMD = string("Couldn't compile light shader ID!");
     const string M_S_DRWLGHT_CMD = string("Couldn't draw light cube with light shader");
+
+    /// <summary>
+    /// For the value 0.
+    /// </summary>
+    const int32_t M_I_VALUE_ZERO = 0;
+    /// <summary>
+    /// For the value 1.
+    /// </summary>
+    const static int32_t M_I_VALUE_ONE = 1;
+    /// <summary>
+    /// Default value for the light x position.
+    /// </summary>
+    const float M_F_LIGHT_X_POSITION = 1.2f;
+    /// <summary>
+    /// Default value for the light y position.
+    /// </summary>
+    const float M_F_LIGHT_Y_POSITION = 1.0f;
+    /// <summary>
+    /// Default value for the light y position.
+    /// </summary>
+    const float M_F_LIGHT_Z_POSITION = 2.0f;
+    /// <summary>
+    /// For the float value 1.
+    /// </summary>
+    const float M_I_FLOAT_VALUE_ONE = 1.0f;
+    /// <summary>
+    /// For the float value 0.1.
+    /// </summary>
+    const float M_I_FLOAT_VALUE_ZERO_ONE = 0.1f;
+    /// <summary>
+    /// For the float value 0.2.
+    /// </summary>
+    const float M_I_FLOAT_VALUE_ZERO_TWO = 0.2f;
+    /// <summary>
+    /// For the float value 100.
+    /// </summary>
+    const float M_I_FLOAT_VALUE_HUNDRED = 100.0f;
 };
 
 #endif // !LIGHT_H
