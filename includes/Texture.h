@@ -109,6 +109,14 @@ private:
 	/// For the value 4.
 	/// </summary>
 	const int32_t M_I_VALUE_FOUR = 4;
+
+	//The numbers for the Errors:
+	const static int32_t M_I_MESSAGE_SIXTEEN = 16;
+	const static int32_t M_I_ERROR_SIXTEEN = -16;
+	const static int32_t M_I_MESSAGE_EIGHTTEEN = 18;
+	const static int32_t M_I_ERROR_EIGHTTEEN = -18;
+	const static int32_t M_I_MESSAGE_NINETEEN = 19;
+	const static int32_t M_I_ERROR_NINETEEN = -19;
 };
 
 #endif // !TEXTURE_H

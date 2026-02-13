@@ -110,6 +110,14 @@ private:
     /// For the float value 100.
     /// </summary>
     const float M_I_FLOAT_VALUE_HUNDRED = 100.0f;
+
+    //The numbers for the Errors:
+    const static int32_t M_I_MESSAGE_THIRTY = 30;
+    const static int32_t M_I_ERROR_THIRTY = -30;
+    const static int32_t M_I_MESSAGE_THIRTYONE = 31;
+    const static int32_t M_I_ERROR_THIRTYONE = -31;
+    const static int32_t M_I_MESSAGE_THIRTYTWO = 32;
+    const static int32_t M_I_ERROR_THIRTYTWO = -32;
 };
 
 #endif // !LIGHT_H

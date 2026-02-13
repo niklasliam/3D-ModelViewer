@@ -35,13 +35,14 @@ int32_t CTexture::Initialize(void)
     glBindTexture(GL_TEXTURE_2D, m_iFirstTexture);
     if (m_cFirstTextureData)
     {
-        glTexImage2D(GL_TEXTURE_2D, M_I_VALUE_ZERO, GL_RGB, m_iWidth, m_iHeight, M_I_VALUE_ZERO, GL_RGB, GL_UNSIGNED_BYTE, m_cFirstTextureData);
+        glTexImage2D(GL_TEXTURE_2D, M_I_VALUE_ZERO, GL_RGB, m_iWidth, m_iHeight, 
+        M_I_VALUE_ZERO, GL_RGB, GL_UNSIGNED_BYTE, m_cFirstTextureData);
         glGenerateMipmap(GL_TEXTURE_2D);
     }
     else
     {
-        CErrorHandler::ErrorMessage(18, M_S_FRSTTXT_CMD);
-        return -18;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_EIGHTTEEN, M_S_FRSTTXT_CMD);
+        return M_I_ERROR_EIGHTTEEN;
     }
 
     //Bind the second texture
@@ -52,13 +53,14 @@ int32_t CTexture::Initialize(void)
         if (m_iChannels == M_I_VALUE_FOUR) format = GL_RGBA;
         else format = GL_RGB;
 
-        glTexImage2D(GL_TEXTURE_2D, M_I_VALUE_ZERO, format, m_iWidth, m_iHeight, M_I_VALUE_ZERO, format, GL_UNSIGNED_BYTE, m_cSecondTextureData);
+        glTexImage2D(GL_TEXTURE_2D, M_I_VALUE_ZERO, format, m_iWidth, m_iHeight, 
+        M_I_VALUE_ZERO, format, GL_UNSIGNED_BYTE, m_cSecondTextureData);
         glGenerateMipmap(GL_TEXTURE_2D);
     }
     else
     {
-        CErrorHandler::ErrorMessage(19, M_S_SCNDTXT_CMD);
-        return -19;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_NINETEEN, M_S_SCNDTXT_CMD);
+        return M_I_ERROR_NINETEEN;
     }
 
     //Clean up the image data
@@ -99,14 +101,15 @@ int32_t CTexture::LoadSkybox(void)
         m_cSkyboxTextureData = stbi_load(m_faces[i].c_str(), &m_iWidth, &m_iHeight, &m_iChannels, M_I_VALUE_ZERO);
         if (m_cSkyboxTextureData)
         {
-            glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, M_I_VALUE_ZERO, GL_RGB, m_iWidth, m_iHeight, M_I_VALUE_ZERO, GL_RGB, GL_UNSIGNED_BYTE, m_cSkyboxTextureData);
+            glTexImage2D(GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, M_I_VALUE_ZERO, GL_RGB, 
+            m_iWidth, m_iHeight, M_I_VALUE_ZERO, GL_RGB, GL_UNSIGNED_BYTE, m_cSkyboxTextureData);
             stbi_image_free(m_cSkyboxTextureData);
         }
         else
         {
-            CErrorHandler::ErrorMessage(16, M_S_INISKBX_CMD);
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_SIXTEEN, M_S_INISKBX_CMD);
             stbi_image_free(m_cSkyboxTextureData);
-            return -16;
+            return M_I_ERROR_SIXTEEN;
         }
     }
     //Set filter and maping for cube map

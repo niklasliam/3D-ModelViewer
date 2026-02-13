@@ -34,24 +34,33 @@ int32_t CLight::RenderAndUpdate(CShader& a_mainShader, CCamera& a_camera, int32_
 	glUseProgram(a_mainShader.GetProgramID());
 
 	//Give light position to main shader
-	glUniform3fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_LGHTPOS_CMD), M_I_VALUE_ONE, glm::value_ptr(m_LightPos));
+	glUniform3fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_LGHTPOS_CMD),
+	M_I_VALUE_ONE, glm::value_ptr(m_LightPos));
+
 	//Give view(camera) position to main shader
-	glUniform3fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_VIEWPOS_CMD), M_I_VALUE_ONE, glm::value_ptr(a_camera.GetPosition()));
+	glUniform3fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_VIEWPOS_CMD),
+	M_I_VALUE_ONE, glm::value_ptr(a_camera.GetPosition()));
+
 	//Give light color to main shader
-	glUniform3f(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_LGHTCLR_CMD), M_I_FLOAT_VALUE_ONE, M_I_FLOAT_VALUE_ONE, M_I_FLOAT_VALUE_ONE);
+	glUniform3f(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_LGHTCLR_CMD),
+	M_I_FLOAT_VALUE_ONE, M_I_FLOAT_VALUE_ONE, M_I_FLOAT_VALUE_ONE);
 
 	//Initialize model matrix and pass it on to main shader
-	glm::mat4 model = glm::mat4(1.0f);
-	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_MODEL_CMD), M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(model));
+	glm::mat4 model = glm::mat4(M_I_FLOAT_VALUE_ONE);
+	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_MODEL_CMD),
+	M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(model));
 
 	//Initialize view matrix and pass it on to main shader
 	glm::mat4 view = a_camera.GetViewMatrix();
-	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_VIEW_CMD), M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(view));
+	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_VIEW_CMD), 
+	M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(view));
 
 	//Initialize projection matrix and pass it on to main shader
 	glm::mat4 projection = glm::perspective(glm::radians(a_camera.GetFieldOfView()),
-		(float)a_screenWidth / a_screenHeight, M_I_FLOAT_VALUE_ZERO_ONE, M_I_FLOAT_VALUE_HUNDRED);
-	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_PROJCT_CMD), M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(projection));
+	(float)a_screenWidth / a_screenHeight, M_I_FLOAT_VALUE_ZERO_ONE, M_I_FLOAT_VALUE_HUNDRED);
+
+	glUniformMatrix4fv(glGetUniformLocation(a_mainShader.GetProgramID(), M_S_PROJCT_CMD), 
+	M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(projection));
 
 	//Activate light shader
 	if (m_pLightShader != nullptr) m_pLightShader->Activate();
@@ -73,26 +82,31 @@ int32_t CLight::RenderAndUpdate(CShader& a_mainShader, CCamera& a_camera, int32_
 	//Uniforms will only be set, if light shader is valid
 	if (m_pLightShader == nullptr)
 	{
-		CErrorHandler::ErrorMessage(30, M_S_LGHTSHD_CMD);
-		return -30;
+		CErrorHandler::ErrorMessage(M_I_MESSAGE_THIRTY, M_S_LGHTSHD_CMD);
+		return -M_I_ERROR_THIRTY;
 	}
 	if (m_pLightShader->GetProgramID() == M_I_VALUE_ZERO)
 	{
-		CErrorHandler::ErrorMessage(31, M_S_CMPLGHT_CMD);
-		return -31;
+		CErrorHandler::ErrorMessage(M_I_MESSAGE_THIRTYONE, M_S_CMPLGHT_CMD);
+		return M_I_ERROR_THIRTYONE;
 	}
 
 	//Pass on matrixes to light shader
-	glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), M_S_MODEL_CMD), M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(model));
-	glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), M_S_VIEW_CMD), M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(view));
-	glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), M_S_PROJCT_CMD), M_I_VALUE_ONE, GL_FALSE, glm::value_ptr(projection));
+	glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), M_S_MODEL_CMD), M_I_VALUE_ONE, 
+	GL_FALSE, glm::value_ptr(model));
+
+	glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), M_S_VIEW_CMD), M_I_VALUE_ONE, 
+	GL_FALSE, glm::value_ptr(view));
+
+	glUniformMatrix4fv(glGetUniformLocation(m_pLightShader->GetProgramID(), M_S_PROJCT_CMD), M_I_VALUE_ONE, 
+	GL_FALSE, glm::value_ptr(projection));
 
 	//Draw light cube with current light shader 
 	if (m_pLightCube != nullptr) m_pLightCube->RenderAndConfigure();
 	else
 	{
-		CErrorHandler::ErrorMessage(32, M_S_DRWLGHT_CMD);
-		return -32;
+		CErrorHandler::ErrorMessage(M_I_MESSAGE_THIRTYTWO, M_S_DRWLGHT_CMD);
+		return M_I_ERROR_THIRTYTWO;
 	}
 
 

@@ -78,6 +78,15 @@ private:
 
 	const int32_t M_I_INFO_LOG_VALUE = 512;
 	const int32_t M_I_VALUE_ONE = 1;
+	const int32_t M_I_VALUE_ZERO = 0;
+
+	//The numbers for the Errors:
+	const static int32_t M_I_MESSAGE_SEVEN = 7;
+	const static int32_t M_I_ERROR_SEVEN = -7;
+	const static int32_t M_I_MESSAGE_EIGHT = 8;
+	const static int32_t M_I_ERROR_EIGHT = -8;
+	const static int32_t M_I_MESSAGE_TEN = 10;
+	const static int32_t M_I_ERROR_TEN = -10;
 };
 
 

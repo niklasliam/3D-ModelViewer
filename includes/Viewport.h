@@ -70,6 +70,12 @@ private:
     /// For the value 1700.
     /// </summary>
     const int32_t M_I_VALUE_ONE_SEVEN_ZERO_ZERO = 1700;
+
+    //The numbers for the Errors:
+    const static int32_t M_I_MESSAGE_FOUR = 4;
+    const static int32_t M_I_ERROR_FOUR = -4;
+    const static int32_t M_I_MESSAGE_FIVE = 5;
+    const static int32_t M_I_ERROR_FIVE = -5;
 };
 
 

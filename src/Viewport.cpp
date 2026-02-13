@@ -26,14 +26,15 @@ void CViewport::Initialize(void)
 int32_t CViewport::CreateWindow(void)
 {
     //Create the application window with an own name
-    m_pWindow = glfwCreateWindow(M_I_VALUE_ONE_SEVEN_ZERO_ZERO, M_I_VALUE_NINEHUNDRED, M_S_MDLVWER_CMD, nullptr, nullptr);
+    m_pWindow = glfwCreateWindow(M_I_VALUE_ONE_SEVEN_ZERO_ZERO, 
+    M_I_VALUE_NINEHUNDRED, M_S_MDLVWER_CMD, nullptr, nullptr);
 
     //Errorhandling if window failed to be created
     if (m_pWindow == nullptr)
     {
-        CErrorHandler::ErrorMessage(4, M_S_WNDWFLD_CMD);
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_FOUR, M_S_WNDWFLD_CMD);
         glfwTerminate();
-        return -4;
+        return M_I_ERROR_FOUR;
     }
 
     //The created window gets the needed active OpenGL context
@@ -42,9 +43,9 @@ int32_t CViewport::CreateWindow(void)
     //If possible, use glad to load OpenGL functions
     if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress)))
     {
-        CErrorHandler::ErrorMessage(5, M_S_GLADERR_CMD);
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_FIVE, M_S_GLADERR_CMD);
         glfwTerminate();
-        return -5;
+        return M_I_ERROR_FIVE;
     }
     return M_I_VALUE_ZERO;
 }

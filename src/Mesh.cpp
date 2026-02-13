@@ -31,19 +31,23 @@ void CMesh::Initialize()
 
 	//Tell OpenGL how to interprete the 11 float values
 	//Position 
-	glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, M_I_VALUE_ELEVEN * sizeof(float), (void*)M_I_VALUE_ZERO);
+	glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, 
+	M_I_VALUE_ELEVEN * sizeof(float), (void*)M_I_VALUE_ZERO);
 	glEnableVertexAttribArray(M_I_VALUE_ZERO);
 
 	//Normal 
-	glVertexAttribPointer(M_I_VALUE_ONE, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_THREE * sizeof(float)));
+	glVertexAttribPointer(M_I_VALUE_ONE, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, 
+	M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_THREE * sizeof(float)));
 	glEnableVertexAttribArray(M_I_VALUE_ONE);
 
 	//Color 
-	glVertexAttribPointer(M_I_VALUE_TWO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_SIX * sizeof(float)));
+	glVertexAttribPointer(M_I_VALUE_TWO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, 
+	M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_SIX * sizeof(float)));
 	glEnableVertexAttribArray(M_I_VALUE_TWO);
 
 	//Texcoords 
-	glVertexAttribPointer(M_I_VALUE_THREE, M_I_VALUE_TWO, GL_FLOAT, GL_FALSE, M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_NINE * sizeof(float)));
+	glVertexAttribPointer(M_I_VALUE_THREE, M_I_VALUE_TWO, GL_FLOAT, GL_FALSE, 
+	M_I_VALUE_ELEVEN * sizeof(float), (void*)(M_I_VALUE_NINE * sizeof(float)));
 	glEnableVertexAttribArray(M_I_VALUE_THREE);
 
 	//Unbind
@@ -82,13 +86,16 @@ void CMesh::CreateLightCube()
 	//Bind the VBO data 
 	glBindBuffer(GL_ARRAY_BUFFER, m_iLightVBO);
 	//Upload the vertex data from RAM to GPU
-	glBufferData(GL_ARRAY_BUFFER, m_fLightVertices.size() * sizeof(float), m_fLightVertices.data(), GL_STATIC_DRAW);
+	glBufferData(GL_ARRAY_BUFFER, m_fLightVertices.size() * sizeof(float),
+	m_fLightVertices.data(), GL_STATIC_DRAW);
 
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_iLightEBO);
 
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_iLightIndices.size() * sizeof(uint32_t), m_iLightIndices.data(), GL_STATIC_DRAW);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, m_iLightIndices.size() * sizeof(uint32_t),
+	m_iLightIndices.data(), GL_STATIC_DRAW);
 	// Position
-	glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, M_I_VALUE_THREE * sizeof(float), (void*)M_I_VALUE_ZERO);
+	glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE,
+	M_I_VALUE_THREE * sizeof(float), (void*)M_I_VALUE_ZERO);
 	glEnableVertexAttribArray(M_I_VALUE_ZERO);
 
 	//Unbind

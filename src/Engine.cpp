@@ -49,18 +49,18 @@ int32_t CEngine::Initialize(void)
     if (m_pViewport != nullptr) m_pViewport->Initialize(); 
     else
     {
-        CErrorHandler::ErrorMessage(2, M_S_INIVIEW_CMD);
-        return -2;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_TWO, M_S_INIVIEW_CMD);
+        return M_I_ERROR_TWO;
     }
 }
 
 
 int32_t CEngine::Run(void)
 {
-    if (m_pViewport != nullptr) if (m_pViewport->CreateWindow() < 0) 
+    if (m_pViewport != nullptr) if (m_pViewport->CreateWindow() < M_I_VALUE_ZERO)
     {
-        CErrorHandler::ErrorMessage(3, M_S_RUNVIEW_CMD);
-        return -3;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_THREE, M_S_RUNVIEW_CMD);
+        return M_I_ERROR_THREE;
     }
        
 
@@ -75,16 +75,16 @@ int32_t CEngine::Run(void)
         //Read vertex and fragment shader files and compile them
         if (!m_pShader->LoadFromFiles(M_S_SHDRVRT_CMD, M_S_SHDRFRG_CMD))
         {
-            CErrorHandler::ErrorMessage(6, M_S_MAINSHD_CMD);
-            return -6;
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_SIX, M_S_MAINSHD_CMD);
+            return M_I_ERROR_SIX;
         }
     }
     
     if (m_pShader != nullptr) m_pShader->Initialize();
     else
     {
-        CErrorHandler::ErrorMessage(9, M_S_INISHDR_CMD);
-        return -9;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_NINE, M_S_INISHDR_CMD);
+        return M_I_ERROR_NINE;
     }
 
     m_pMesh = nullptr;
@@ -92,8 +92,8 @@ int32_t CEngine::Run(void)
     if (m_pMesh != nullptr) m_pMesh->Initialize();
     else
     {
-        CErrorHandler::ErrorMessage(11, M_S_INIMESH_CMD);
-        return -11;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_ELEVEN, M_S_INIMESH_CMD);
+        return M_I_ERROR_ELEVEN;
     }
     
     m_pLight = nullptr;
@@ -101,8 +101,8 @@ int32_t CEngine::Run(void)
     if (m_pLight != nullptr) m_pLight->Initialize();
     else
     {
-        CErrorHandler::ErrorMessage(12, M_S_INILGHT_CMD);
-        return -12;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_TWELVE, M_S_INILGHT_CMD);
+        return M_I_ERROR_TWELVE;
     }
     
    m_pSkyBoxShader = nullptr;
@@ -111,15 +111,15 @@ int32_t CEngine::Run(void)
    {
        if (!m_pSkyBoxShader->LoadFromFiles(M_S_SKBXVRT_CMD, M_S_SKBXFRG_CMD))
        {
-           CErrorHandler::ErrorMessage(13, M_S_SKBXSHD_CMD);
-           return -13;
+           CErrorHandler::ErrorMessage(M_I_MESSAGE_THIRTEEN, M_S_SKBXSHD_CMD);
+           return M_I_ERROR_THIRTEEN;
        }
        m_pSkyBoxShader->Initialize();
    }
    else
    {
-       CErrorHandler::ErrorMessage(14, M_S_INISKBX_CMD);
-       return -14;
+       CErrorHandler::ErrorMessage(M_I_MESSAGE_FOURTEEN, M_S_INISKBX_CMD);
+       return -M_I_ERROR_FOURTEEN;
    }
 
    m_pSkybox = nullptr;
@@ -127,8 +127,8 @@ int32_t CEngine::Run(void)
    if (m_pSkybox != nullptr) m_pSkybox->Initialize();
    else
    {
-       CErrorHandler::ErrorMessage(15, M_S_INISKYB_CMD);
-       return -15;
+       CErrorHandler::ErrorMessage(M_I_MESSAGE_FIFTEEN, M_S_INISKYB_CMD);
+       return M_I_ERROR_FIFTEEN;
    }
 
    m_pTexture = nullptr;
@@ -137,15 +137,15 @@ int32_t CEngine::Run(void)
    if(m_pTexture != nullptr) m_iSkyboxTexture = m_pTexture->LoadSkybox();
    else
    {
-       CErrorHandler::ErrorMessage(17, M_S_SKBXTXT_CMD);
-       return -17;
+       CErrorHandler::ErrorMessage(M_I_MESSAGE_SEVENTEEN, M_S_SKBXTXT_CMD);
+       return M_I_ERROR_SEVENTEEN;
    }
 
    if (m_pTexture != nullptr) m_pTexture->Initialize();
    else 
    {
-       CErrorHandler::ErrorMessage(20, M_S_INITTXT_CMD);
-       return -20;
+       CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTY, M_S_INITTXT_CMD);
+       return M_I_ERROR_TWENTY;
    }
  
    m_pTransform = nullptr;
@@ -153,8 +153,8 @@ int32_t CEngine::Run(void)
    if (m_pTransform != nullptr) m_pTransform->Initialize();
    else
    {
-       CErrorHandler::ErrorMessage(21, M_S_INITRNS_CMD);
-       return -21;
+       CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYONE, M_S_INITRNS_CMD);
+       return M_I_ERROR_TWENTYONE;
    }
 
 
@@ -163,8 +163,8 @@ int32_t CEngine::Run(void)
     if (m_pViewport != nullptr)  pGLFWWindow = m_pViewport->GetGLFWWindow();
     else
     {
-        CErrorHandler::ErrorMessage(22, M_S_GLFWWND_CMD);
-        return -22;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYTWO, M_S_GLFWWND_CMD);
+        return M_I_ERROR_TWENTYTWO;
     }
 
 
@@ -174,8 +174,8 @@ int32_t CEngine::Run(void)
     if (m_pCamera != nullptr) m_pCamera->Initialize(pGLFWWindow);
     else
     {
-        CErrorHandler::ErrorMessage(23, M_S_INITCAM_CMD);
-        return -23;
+        CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYTHREE, M_S_INITCAM_CMD);
+        return M_I_ERROR_TWENTYTHREE;
     }
 
     //Save the user pointer to the viewport object
@@ -222,23 +222,23 @@ int32_t CEngine::Run(void)
         }
         else
         {
-            CErrorHandler::ErrorMessage(24, M_S_RUNSKBX_CMD);
-            return -24;
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYFOUR, M_S_RUNSKBX_CMD);
+            return M_I_ERROR_TWENTYFOUR;
         }
 
 
         if (m_pShader != nullptr) m_pShader->Activate();
         else 
         {
-            CErrorHandler::ErrorMessage(25, M_S_INITCAM_CMD);
-            return -25;
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYFIVE, M_S_INITCAM_CMD);
+            return M_I_ERROR_TWENTYFIVE;
         }
 
         if (m_pTexture != nullptr) m_pTexture->ActivateTextures();
         else
         {
-            CErrorHandler::ErrorMessage(26, M_S_RUNTEXT_CMD);
-            return -26;
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYSIX, M_S_RUNTEXT_CMD);
+            return M_I_ERROR_TWENTYSIX;
         }
 
         if (m_pShader != nullptr)
@@ -258,23 +258,23 @@ int32_t CEngine::Run(void)
         if (m_pCamera != nullptr) m_pCamera->MoveCamera(m_fDeltaTime);
         else
         {
-            CErrorHandler::ErrorMessage(27, M_S_RUNCAME_CMD);
-            return -27;
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYSEVEN, M_S_RUNCAME_CMD);
+            return M_I_ERROR_TWENTYSEVEN;
         }
 
         if (m_pTransform != nullptr) m_pTransform->Calculate(*m_pShader, *m_pCamera);
         else
         {
-            CErrorHandler::ErrorMessage(28, M_S_RUNTRNS_CMD);
-            return -28;
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYEIGHT, M_S_RUNTRNS_CMD);
+            return M_I_ERROR_TWENTYEIGHT;
         }
 
         //Draw Mesh
         if (m_pMesh != nullptr) m_pMesh->RenderAndConfigure();
         else
         {
-            CErrorHandler::ErrorMessage(29, M_S_RUNMESH_CMD);
-            return -29;
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTYNINE, M_S_RUNMESH_CMD);
+            return M_I_ERROR_TWENTYNINE;
         }
         glUseProgram(m_pShader->GetProgramID());
 
@@ -282,8 +282,8 @@ int32_t CEngine::Run(void)
         if (m_pLight != nullptr) m_pLight->RenderAndUpdate(*m_pShader, *m_pCamera, m_iScreenWidth, m_iScreenHeight);
         else
         {
-            CErrorHandler::ErrorMessage(33, M_S_RUNLGHT_CMD);
-            return -33;
+            CErrorHandler::ErrorMessage(M_I_MESSAGE_THIRTYTHREE, M_S_RUNLGHT_CMD);
+            return M_I_ERROR_THIRTYTHREE;
         }
 
         //Background drawing (no buffering)

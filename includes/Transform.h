@@ -110,6 +110,10 @@ private:
 	/// </summary>
 	const float M_I_FLOAT_VALUE_FOUR_FIVE = 45.0f;
 	/// <summary>
+	/// For the float value 50.
+	/// </summary>
+	const float M_I_FLOAT_VALUE_FIFTY = 50.0f;
+	/// <summary>
 	/// For the float value 100.
 	/// </summary>
 	const float M_I_FLOAT_VALUE_HUNDRED = 100.0f;

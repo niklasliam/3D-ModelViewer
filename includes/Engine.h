@@ -171,6 +171,50 @@ private:
 	/// For the value 1.
 	/// </summary>
 	const static int32_t M_I_VALUE_ONE = 1;
+
+	//The numbers for the Errors:
+	const static int32_t M_I_MESSAGE_TWO = 2;
+	const static int32_t M_I_ERROR_TWO = -2;
+	const static int32_t M_I_MESSAGE_THREE = 3;
+	const static int32_t M_I_ERROR_THREE = -3;
+	const static int32_t M_I_MESSAGE_SIX = 6;
+	const static int32_t M_I_ERROR_SIX = -6;
+	const static int32_t M_I_MESSAGE_NINE = 9;
+	const static int32_t M_I_ERROR_NINE = -9;
+	const static int32_t M_I_MESSAGE_ELEVEN = 11;
+	const static int32_t M_I_ERROR_ELEVEN = -11;
+	const static int32_t M_I_MESSAGE_TWELVE = 12;
+	const static int32_t M_I_ERROR_TWELVE = -12;
+	const static int32_t M_I_MESSAGE_THIRTEEN = 13;
+	const static int32_t M_I_ERROR_THIRTEEN = -13;
+	const static int32_t M_I_MESSAGE_FOURTEEN = 14;
+	const static int32_t M_I_ERROR_FOURTEEN = -14;
+	const static int32_t M_I_MESSAGE_FIFTEEN = 15;
+	const static int32_t M_I_ERROR_FIFTEEN = -15;
+	const static int32_t M_I_MESSAGE_SEVENTEEN = 17;
+	const static int32_t M_I_ERROR_SEVENTEEN = -17;
+	const static int32_t M_I_MESSAGE_TWENTY = 20;
+	const static int32_t M_I_ERROR_TWENTY = -20;
+	const static int32_t M_I_MESSAGE_TWENTYONE = 21;
+	const static int32_t M_I_ERROR_TWENTYONE = -21;
+	const static int32_t M_I_MESSAGE_TWENTYTWO = 22;
+	const static int32_t M_I_ERROR_TWENTYTWO = -22;
+	const static int32_t M_I_MESSAGE_TWENTYTHREE = 23;
+	const static int32_t M_I_ERROR_TWENTYTHREE = -23;
+	const static int32_t M_I_MESSAGE_TWENTYFOUR = 24;
+	const static int32_t M_I_ERROR_TWENTYFOUR = -24;
+	const static int32_t M_I_MESSAGE_TWENTYFIVE = 25;
+	const static int32_t M_I_ERROR_TWENTYFIVE = -25;
+	const static int32_t M_I_MESSAGE_TWENTYSIX = 26;
+	const static int32_t M_I_ERROR_TWENTYSIX = -26;
+	const static int32_t M_I_MESSAGE_TWENTYSEVEN = 27;
+	const static int32_t M_I_ERROR_TWENTYSEVEN = -27;
+	const static int32_t M_I_MESSAGE_TWENTYEIGHT = 28;
+	const static int32_t M_I_ERROR_TWENTYEIGHT = -28;
+	const static int32_t M_I_MESSAGE_TWENTYNINE = 29;
+	const static int32_t M_I_ERROR_TWENTYNINE = -29;
+	const static int32_t M_I_MESSAGE_THIRTYTHREE = 33;
+	const static int32_t M_I_ERROR_THIRTYTHREE = -33;
 };
 
 #endif // !VIEWPORT_H
