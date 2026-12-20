@@ -39,7 +39,7 @@ class CEngine
 {
 public:
 	int32_t Initialize(void);
-	int32_t Run(void);
+	int32_t Run(bool testFrame = false);
 	int32_t Finalize(void);
 	/// <summary>
 	/// Return the current camera.

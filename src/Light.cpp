@@ -4,13 +4,13 @@
 /// <summary>
 /// Initiate the light source and light cube.
 /// </summary>
-void CLight::Initialize()
+bool CLight::Initialize()
 {
 	//Light shader
 	m_pLightShader = nullptr;
 	if (m_pLightShader == nullptr) m_pLightShader = new CShader();
-	if (m_pLightShader != nullptr) m_pLightShader->LoadFromFiles(M_S_SHDRVRT_CMD, M_S_SHDRFRG_CMD);
-	if (m_pLightShader != nullptr) m_pLightShader->Initialize();
+	if (!m_pLightShader || !m_pLightShader->LoadFromFiles(M_S_SHDRVRT_CMD, M_S_SHDRFRG_CMD)) return false;
+	if (m_pLightShader->Initialize() != 0) return false;
 
 	//Light cube mesh
 	m_pLightCube = nullptr;
@@ -19,6 +19,7 @@ void CLight::Initialize()
 
 	//Initialize stats for the light position
 	m_LightPos = glm::vec3(M_F_LIGHT_X_POSITION, M_F_LIGHT_Y_POSITION, M_F_LIGHT_Z_POSITION);
+    return true;
 }
 
 /// <summary>
@@ -64,8 +65,6 @@ int32_t CLight::RenderAndUpdate(CShader& a_mainShader, CCamera& a_camera, int32_
 
 	//Activate light shader
 	if (m_pLightShader != nullptr) m_pLightShader->Activate();
-	//Draw light cube
-	if (m_pLightCube != nullptr) m_pLightCube->RenderAndConfigureLightCube();
 
 	//Reset model
 	model = glm::mat4(M_I_FLOAT_VALUE_ONE);
@@ -102,7 +101,7 @@ int32_t CLight::RenderAndUpdate(CShader& a_mainShader, CCamera& a_camera, int32_
 	GL_FALSE, glm::value_ptr(projection));
 
 	//Draw light cube with current light shader 
-	if (m_pLightCube != nullptr) m_pLightCube->RenderAndConfigure();
+	if (m_pLightCube != nullptr) m_pLightCube->RenderAndConfigureLightCube();
 	else
 	{
 		CErrorHandler::ErrorMessage(M_I_MESSAGE_THIRTYTWO, M_S_DRWLGHT_CMD);

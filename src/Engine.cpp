@@ -56,8 +56,9 @@ int32_t CEngine::Initialize(void)
 }
 
 
-int32_t CEngine::Run(void)
+int32_t CEngine::Run(bool testFrame)
 {
+    if (testFrame) glfwWindowHint(GLFW_VISIBLE, GLFW_FALSE);
     if (m_pViewport != nullptr) if (m_pViewport->CreateWindow() < M_I_VALUE_ZERO)
     {
         CErrorHandler::ErrorMessage(M_I_MESSAGE_THREE, M_S_RUNVIEW_CMD);
@@ -81,7 +82,7 @@ int32_t CEngine::Run(void)
         }
     }
     
-    if (m_pShader != nullptr) m_pShader->Initialize();
+    if (m_pShader) { if (m_pShader->Initialize() != 0) return M_I_ERROR_NINE; }
     else
     {
         CErrorHandler::ErrorMessage(M_I_MESSAGE_NINE, M_S_INISHDR_CMD);
@@ -99,7 +100,7 @@ int32_t CEngine::Run(void)
     
     m_pLight = nullptr;
     if (m_pLight == nullptr) m_pLight = new CLight();
-    if (m_pLight != nullptr) m_pLight->Initialize();
+    if (m_pLight) { if (!m_pLight->Initialize()) return M_I_ERROR_TWELVE; }
     else
     {
         CErrorHandler::ErrorMessage(M_I_MESSAGE_TWELVE, M_S_INILGHT_CMD);
@@ -115,7 +116,7 @@ int32_t CEngine::Run(void)
            CErrorHandler::ErrorMessage(M_I_MESSAGE_THIRTEEN, M_S_SKBXSHD_CMD);
            return M_I_ERROR_THIRTEEN;
        }
-       m_pSkyBoxShader->Initialize();
+       if (m_pSkyBoxShader->Initialize() != 0) return M_I_ERROR_THIRTEEN;
    }
    else
    {
@@ -135,14 +136,19 @@ int32_t CEngine::Run(void)
    m_pTexture = nullptr;
    if (m_pTexture == nullptr) m_pTexture = new CTexture();
 
-   if(m_pTexture != nullptr) m_iSkyboxTexture = m_pTexture->LoadSkybox();
+   if (m_pTexture)
+   {
+       const auto skybox = m_pTexture->LoadSkybox();
+       if (skybox <= 0) return M_I_ERROR_SEVENTEEN;
+       m_iSkyboxTexture = skybox;
+   }
    else
    {
        CErrorHandler::ErrorMessage(M_I_MESSAGE_SEVENTEEN, M_S_SKBXTXT_CMD);
        return M_I_ERROR_SEVENTEEN;
    }
 
-   if (m_pTexture != nullptr) m_pTexture->Initialize();
+   if (m_pTexture) { const auto result = m_pTexture->Initialize(); if (result != 0) return result; }
    else 
    {
        CErrorHandler::ErrorMessage(M_I_MESSAGE_TWENTY, M_S_INITTXT_CMD);
@@ -187,7 +193,7 @@ int32_t CEngine::Run(void)
     //Tell GLFW to call FramebufferSizeCallback when window size changes
     glfwSetFramebufferSizeCallback(pGLFWWindow, FramebufferSizeCallback);
     //Deactivate the visibility of the user pointer inside of the apllication
-    glfwSetInputMode(pGLFWWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+    if (!testFrame) glfwSetInputMode(pGLFWWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
     //Get the current window stats and save them
     glfwGetFramebufferSize(pGLFWWindow, &m_iScreenWidth, &m_iScreenHeight);
@@ -197,6 +203,7 @@ int32_t CEngine::Run(void)
     glViewport(M_I_VALUE_ZERO, M_I_VALUE_ZERO, m_iScreenWidth, m_iScreenHeight);
     
 
+    int frame = 0;
     while (!glfwWindowShouldClose(pGLFWWindow))
     {
         //Get current time since GLFW start, to calculate tim inbetween frames
@@ -287,7 +294,26 @@ int32_t CEngine::Run(void)
             return M_I_ERROR_THIRTYTHREE;
         }
 
-        //Background drawing (no buffering)
+        // Sample the back buffer after two warm-up frames.
+        if (testFrame && ++frame == 3)
+        {
+            unsigned char rgb[3] = {};
+            glReadBuffer(GL_BACK);
+            int minSum = 765, maxSum = 0;
+            glPixelStorei(GL_PACK_ALIGNMENT, 1);
+            for (int y = 1; y < 16; ++y)
+                for (int x = 1; x < 16; ++x)
+                {
+                    glReadPixels(x * m_iScreenWidth / 16, y * m_iScreenHeight / 16,
+                                 1, 1, GL_RGB, GL_UNSIGNED_BYTE, rgb);
+                    const int sum = rgb[0] + rgb[1] + rgb[2];
+                    if (sum < minSum) minSum = sum;
+                    if (sum > maxSum) maxSum = sum;
+                }
+            std::cout << "Frame RGB sum range " << minSum << " to " << maxSum << std::endl;
+            if (glGetError() != GL_NO_ERROR || maxSum - minSum < 10) return 1;
+            glfwSetWindowShouldClose(pGLFWWindow, GLFW_TRUE);
+        }
         glfwSwapBuffers(pGLFWWindow);
     }
     return M_I_VALUE_ZERO;

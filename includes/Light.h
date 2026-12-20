@@ -38,7 +38,7 @@ using namespace std;
 class CLight
 {
 public:
-    void Initialize();
+    bool Initialize();
     int32_t RenderAndUpdate(CShader& a_mainShader, CCamera& a_camera, int32_t a_screenWidth, int32_t a_screenHeight);
     void Finalize();
 

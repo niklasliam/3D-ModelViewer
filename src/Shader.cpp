@@ -25,7 +25,7 @@ int32_t CShader::Initialize(void)
 	{
 		glGetProgramInfoLog(m_iShaderProgram, M_I_INFO_LOG_VALUE, nullptr, m_cInfoLog);
 		CErrorHandler::ErrorMessage(M_I_MESSAGE_TEN, M_S_LNKSHDR_CMD);
-		return M_I_ERROR_TEN;
+		std::cerr << m_cInfoLog << std::endl; return M_I_ERROR_TEN;
 	}
 	return M_I_VALUE_ZERO;
 }
@@ -46,7 +46,7 @@ void CShader::Activate(void) const
 std::string CShader::LoadFile(const std::string& a_path)
 {
 	//Try to access file through path
-	std::ifstream file(a_path);
+	std::ifstream file(a_path); if (!file) std::cerr << "Cannot read " << a_path << std::endl;
 	//Create a stringstream buffer
 	std::stringstream buffer;
 	//Read all of the content
@@ -84,7 +84,7 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	if (!m_iSuccess) {
 		glGetShaderInfoLog(m_iVertexShader, M_I_INFO_LOG_VALUE, nullptr, m_cInfoLog);
 		CErrorHandler::ErrorMessage(M_I_MESSAGE_SEVEN, M_S_VRTSHDR_CMD);
-		return M_I_ERROR_SEVEN;
+		std::cerr << a_vertexPath << ": " << m_cInfoLog << std::endl; return false;
 	}
 
 	//Create fragment shader
@@ -101,7 +101,7 @@ bool CShader::LoadFromFiles(const std::string& a_vertexPath, const std::string& 
 	if (!m_iSuccess) {
 		glGetShaderInfoLog(m_iFragmentShader, M_I_INFO_LOG_VALUE, nullptr, m_cInfoLog);
 		CErrorHandler::ErrorMessage(M_I_MESSAGE_EIGHT, M_S_FRGSHDR_CMD);
-		return M_I_ERROR_EIGHT;
+		std::cerr << a_fragmentPath << ": " << m_cInfoLog << std::endl; return false;
 	}
 
 	return true;

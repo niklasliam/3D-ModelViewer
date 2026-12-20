@@ -27,13 +27,15 @@ Use Visual Studio 2022 with Desktop development with C++, the v143 toolset and a
 
 1. Clone the repository. It includes GLAD, GLM, stb_image and the GLFW headers.
 2. Get the [GLFW 3.4 Windows 64-bit binaries](https://github.com/glfw/glfw/releases/tag/3.4). From the Visual C++ 2022 library folder, copy **glfw3dll.lib** and **glfw3.dll** into a new **libs** folder beside the solution file.
-3. Open **3D-ModelViewer.sln**, select **Debug | x64** and build. The post-build step copies the DLL beside the executable.
-4. Start with **Ctrl+F5**. Keep the working directory set to the folder containing the .vcxproj file. The viewer resolves shader and texture paths relative to that folder.
+3. Open **3D-ModelViewer.sln**, select **Release | x64** and build. The post-build step copies the DLL beside the executable.
+4. Start with **Ctrl+F5**. The viewer locates shaders and textures relative to the executable. For a portable copy, place the EXE and GLFW DLL in bin/ alongside sibling shaders/ and textures/ folders. Extract the full archive before starting the viewer.
 
 From a Visual Studio Developer PowerShell in the repository root, the equivalent commands are:
 
 ~~~powershell
-msbuild .\3D-ModelViewer.sln /t:Rebuild /p:Configuration=Debug /p:Platform=x64
+msbuild .\3D-ModelViewer.sln /t:Rebuild /p:Configuration=Release /p:Platform=x64
 Set-Location .\3D-ModelViewer
-..\x64\Debug\3D-ModelViewer.exe
+..\x64\Release\3D-ModelViewer.exe
 ~~~
+
+For a hidden rendering check, run the executable with **--test-frame**. It samples 225 pixels after two warm-up frames and fails on a uniform frame or an OpenGL error.
