@@ -2,6 +2,10 @@
 
 **C++20 · OpenGL 4.5 · GLSL · Solo project, third semester**
 
+![A textured cube and a white light marker against a mountain lake skybox](docs/media/scene.png)
+
+[View the 12-second camera demo (MP4, 12.6 MB)](docs/media/viewer-demo.mp4?raw=true)
+
 I built a small real-time renderer to learn how camera motion, lighting and textures work together. Move around a rotating, textured cube and watch the highlight shift as your viewing angle changes. The scene uses [geometry defined in C++](includes/Mesh.h). Loading external model files is outside the scope of this version.
 
 ## Explore the scene
@@ -20,6 +24,10 @@ The [render loop](src/Engine.cpp) updates the camera and draws the scene using s
 - **Camera and motion.** The [camera](src/Camera.cpp) scales movement by frame time so travel speed stays consistent across frame rates. The [model transform](src/Transform.cpp) uses elapsed time to rotate the cube independently of the camera.
 - **Surface lighting.** The [fragment shader](shaders/default.frag) blends two textures in an 80/20 ratio. Ambient light keeps shadowed faces visible, diffuse light depends on the surface normal, and the specular term depends on the viewer's position.
 - **Skybox.** The [skybox pass](src/SkyBox.cpp) keeps the rotation from the view matrix and drops translation. This lets you turn toward a different part of the background without moving closer to it. The pass temporarily disables depth writes and restores the depth state afterward.
+
+![The same cube viewed from above, with its right face lit and its left face in shadow](docs/media/lighting.png)
+
+*The white cube marks the light position. In this view, the face pointing toward it catches more light, while the opposite side stays dim.*
 
 ## Build and run on Windows
 
