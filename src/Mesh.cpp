@@ -32,7 +32,7 @@ void CMesh::Initialize()
 	//Tell OpenGL how to interprete the 11 float values
 	//Position 
 	glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, 
-	M_I_VALUE_ELEVEN * sizeof(float), (void*)M_I_VALUE_ZERO);
+	M_I_VALUE_ELEVEN * sizeof(float), nullptr);
 	glEnableVertexAttribArray(M_I_VALUE_ZERO);
 
 	//Normal 
@@ -95,7 +95,7 @@ void CMesh::CreateLightCube()
 	m_iLightIndices.data(), GL_STATIC_DRAW);
 	// Position
 	glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE,
-	M_I_VALUE_THREE * sizeof(float), (void*)M_I_VALUE_ZERO);
+	M_I_VALUE_THREE * sizeof(float), nullptr);
 	glEnableVertexAttribArray(M_I_VALUE_ZERO);
 
 	//Unbind

@@ -25,7 +25,7 @@ void CSkyBox::Initialize()
     
     glEnableVertexAttribArray(M_I_VALUE_ZERO);
     glVertexAttribPointer(M_I_VALUE_ZERO, M_I_VALUE_THREE, GL_FLOAT, GL_FALSE, 
-    M_I_VALUE_THREE * sizeof(float), (void*)M_I_VALUE_ZERO);
+    M_I_VALUE_THREE * sizeof(float), nullptr);
     //Unbind
     glBindVertexArray(M_I_VALUE_ZERO);
 }

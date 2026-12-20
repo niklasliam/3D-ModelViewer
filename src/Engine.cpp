@@ -52,6 +52,7 @@ int32_t CEngine::Initialize(void)
         CErrorHandler::ErrorMessage(M_I_MESSAGE_TWO, M_S_INIVIEW_CMD);
         return M_I_ERROR_TWO;
     }
+    return M_I_VALUE_ZERO;
 }
 
 

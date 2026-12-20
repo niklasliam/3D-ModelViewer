@@ -42,3 +42,5 @@
 /.vs/3D-ModelViewer
 /x64
 /3D-ModelViewer/x64
+/local-build/
+*.vcxproj.user

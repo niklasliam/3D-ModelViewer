@@ -1,4 +1,0 @@
-﻿  Engine.cpp
-C:\Users\-\source\repos\3D-ModelViewer\src\Engine.cpp(55,1): warning C4715: 'CEngine::Initialize': not all control paths return a value
-  3D-ModelViewer.vcxproj -> C:\Users\-\source\repos\3D-ModelViewer\x64\Debug\3D-ModelViewer.exe
-  0 Datei(en) kopiert
