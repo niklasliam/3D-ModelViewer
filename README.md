@@ -6,7 +6,7 @@
 
 [View the 12-second camera demo (MP4, 12.6 MB)](docs/media/viewer-demo.mp4?raw=true)
 
-I built a small real-time renderer to learn how camera motion, lighting and textures work together. Move around a rotating, textured cube and watch the highlight shift as your viewing angle changes. The scene uses [geometry defined in C++](includes/Mesh.h). Loading external model files is outside the scope of this version.
+I wrote this OpenGL renderer to understand how light moves across a textured surface. Walk around the rotating cube and follow the reflection. The white marker shows where the light is. I defined the [cube geometry in C++](includes/Mesh.h). This version uses a fixed scene.
 
 ## Explore the scene
 
@@ -46,4 +46,9 @@ Set-Location .\3D-ModelViewer
 ..\x64\Release\3D-ModelViewer.exe
 ~~~
 
-For a hidden rendering check, run the executable with **--test-frame**. It samples 225 pixels after two warm-up frames and fails on a uniform frame or an OpenGL error.
+<details>
+<summary>Rendering test</summary>
+
+Run the viewer with `--test-frame` to check the first rendered frames for OpenGL errors or a blank image.
+
+</details>
